@@ -71,7 +71,7 @@ for c in ("A-Za-zÁÉÍÓÚÜÑáéíóúüñ", "A-Za-zÁÉÍÓÚÑáéíóúñ�
     add = UP + (LOW if "a-z" in c else "")
     s = re.sub(re.escape(c) + "(?![áéíóúüñ" + UP[0] + "])", c + add, s)
 
-for part in ("engine_read.py", "engine_check.py"):
+for part in ("engine_read.py", "engine_check.py", "engine_write.py"):
     exec(compile(open(os.path.join(HERE, part), encoding="utf-8").read(), part, "exec"))
 
 open(page, "w", encoding="utf-8").write(s)

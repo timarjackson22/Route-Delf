@@ -129,7 +129,7 @@ if "==FR-SOON==" not in s:
     b = s.find("\n", s.find('const sh = document.getElementById("sheet")', a)) + 1
     s = s[:b] + GUARD + s[b:]
 SOON = '''<script>/* ==FR-SOON-DEF== */
-window.__frSoonRx = /^(leer-add|my-.*|escritura.*|verbos.*|verbo-\\d+|gramatica|g-[a-z]+|guias|guia-.*|recursos|esc|nivel|(a1|a2|b1|b2|c1|c2)-(mock|vocab|examen.*)|examenes|videos|video-.*|palabras?|palabra-.*|visual(\\/.*)?|sinonimos|wordbuilder(\\/.*)?|frases|chuletas|chuleta-.*|plan)$/;
+window.__frSoonRx = /^(leer-add|my-.*|verbos.*|verbo-\\d+|gramatica|g-[a-z]+|guias|guia-.*|recursos|esc|nivel|(a1|a2|b1|b2|c1|c2)-(mock|vocab|examen.*)|examenes|videos|video-.*|palabras?|palabra-.*|visual(\\/.*)?|sinonimos|wordbuilder(\\/.*)?|frases|chuletas|chuleta-.*|plan)$/;
 window.__frSoon = function (h) {
   let soon = window.__frSoonRx.test(h);
   if (!soon && /^repaso-/.test(h)) soon = !/^repaso-(a1|a2|b1|b2|c1|c2|mine|u-.*)$/.test(h);

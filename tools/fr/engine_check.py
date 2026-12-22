@@ -1,6 +1,7 @@
 # Route DELF · engine patches for Check yourself, Quick drill and the feedback on typed answers (run by practice.py)
+import grammar
 js = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
-block = "/* ==FR-ENGINE== */\n" + js + "  /* ==/FR-ENGINE== */\n"
+block = "/* ==FR-ENGINE== */\n  const FRX = " + dumps(grammar.tables(UNITS, READ)) + ";\n" + js + "  /* ==/FR-ENGINE== */\n"
 if "/* ==FR-ENGINE== */" in s:
     a = s.index("/* ==FR-ENGINE== */"); b = s.index("/* ==/FR-ENGINE== */\n", a) + len("/* ==/FR-ENGINE== */\n"); s = s[:a] + block + s[b:]
 else:
@@ -65,3 +66,9 @@ sub('filter((x) => skOkWord(x) && x === x.toLowerCase()', 'filter((x) => skOkWor
 sub('''+ '<p class="muted small">' + esc(d.src || d.tense) + "</p>" + skInput(st);''', '''+ skInput(st);''')
 sub('!/___|[\\/\\d=+→|…\\[\\]]/.test(s)', '!/___|[\\/\\d=+→|…\\[\\]—]/.test(s)')
 sub('words.push([w[0], String(w[1]).split(/[;,]/)[0].trim()]);', 'words.push([w[0], skClean(w[1]).split(/[;,]/)[0].trim()]);')
+# ---- the grammar checker behind Profe's corrections, role-plays, translation and writing: French rules
+sub("  function quickFixes(text) {\n", "  function quickFixes(text) { return frFixes(text);\n")
+sub("  function applyFixes(text, fixes) {\n", "  function applyFixes(text, fixes) { if (fixes.every((f) => typeof f.e === \"number\")) return frApply(text, fixes);\n")
+sub("  function teachChecks(text) {\n", "  function teachChecks(text) { return frFixes(text);\n")
+sub("if (q.length) { let k = -1; m.fx.better =", "if (q.length) { let k = -1; m.fx.better = q.every((f) => typeof f.e === \"number\") ? frApply(m.c, q) :")
+sub("    if (f.es) return f.es;\n", "    if (f.es) return f.es; if (window.__frFixes) { const a = String(f.from || \"\").trim(), b = String(f.to || \"\").trim(); return b && !/leave it out|remove/i.test(b) ? \"On dit « \" + b + \" », pas « \" + a + \" ».\" : \"Ici, on ne dit pas « \" + a + \" ».\"; }\n")

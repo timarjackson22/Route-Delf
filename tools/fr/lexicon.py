@@ -92,6 +92,9 @@ FIX = {"heures": ["heure", "noun", "o'clock; hours"], "marché": ["", "noun", "m
        "personne": ["", "pron", "person; nobody (ne … personne)"], "plus": ["", "adv", "more; (ne … plus = not any more)"], "droit": ["", "adv", "straight (tout droit = straight on)"], "tour": ["", "noun", "tower, tour"]}
 
 WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿœŒ]+")
+import lexicon_more as _m
+ER += "\n" + _m.ER; NOUNS += "\n" + _m.NOUNS; ADJ += "\n" + _m.ADJ
+
 def words(t): return WORD.findall(t)
 
 def plural(w):
