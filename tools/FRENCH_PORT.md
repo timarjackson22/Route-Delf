@@ -13,8 +13,17 @@ Build prompt and decisions: «Route DELF — French A1–C2 copy of Ruta DELE: b
   a dialogue, Mastery (fill-in, multiple choice, translation, correct the mistake), common mistakes, spelling note.
 - DELF A1 exam guide (four tests, timings, pass mark 50/100 with 5/25 per test) and a 10-question mock.
 
+## Phase 2 (A1 practice)
+`tools/fr/practice.py` (last step of rebuild.sh) checks and embeds the practice content, then patches the engine; `engine_*.py` hold
+the patches (each one stops the build if the engine text it expects has changed).
+- ✅ Read & Listen: ten texts (tools/fr/a1_read.py), one kind each: chat, announcement, small ad, email, directions, interview, menu,
+  weather, story, festival. `u` = the unit a text follows: it uses no grammar from later units.
+- ✅ French dictionary for tap-a-word, Verbatim and the read-aloud voice switch: tools/fr/lexicon.py builds `TG` and
+  dictdata/fr-en.json from the lessons' vocabulary, the glossaries, about 120 verbs and the little words. The build stops on a word
+  without a meaning (names go in names.py). It replaces the 6,300-form Spanish `TG`; the Spanish expression bank is off.
+
 ## Open now
-Lessons A1, Mastery, Check yourself (built from the lessons), lesson flashcards, the A1 exam guide, Profe's chat
+Read & Listen (A1), lessons A1, Mastery, Check yourself (built from the lessons), lesson flashcards, the A1 exam guide, Profe's chat
 and his Vocabulary practice, progress, settings, My mistakes.
 
 ## Closed («Coming in French») until their content is French
@@ -22,7 +31,7 @@ and his Vocabulary practice, progress, settings, My mistakes.
 |---|---|---|
 | A2, B1, B2, C1, C2 lessons | #a2-u1 … | units in tools/fr/<level>_part*.py |
 | Quick drill | #drill | its own exercises use Spanish words; switch them to the lessons' vocabulary |
-| Read & Listen | #leer | French texts (tools/content/add_*.py pattern) |
+| Your own texts (paste, link, PDF, photos) | #leer-add | a full French–English dictionary |
 | Writing tasks | #escritura | French DELF writing tasks + the grader's French checks |
 | Grammar, verbs, guides, cheat sheets | #gramatica, #verbos, #guias | French reference pages; French conjugation data |
 | Word bank, synonyms, Word Builder, Survival Kit, picture dictionary, videos | #palabras … | French word lists |
