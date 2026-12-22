@@ -1,11 +1,10 @@
 # Route DELF · engine patches for Translate (run by practice.py)
-import a1_trans
-for u, L in a1_trans.TR.items():
-    assert 1 <= u <= len(UNITS)
-    for x in L:
-        assert len(x) == 3 and all(y.strip() for y in x) and "||" not in x[1], x
-        need_words(f"translation, unit {u}", x[1].split("|"))
-data("FR_TR", {str(k): v for k, v in a1_trans.TR.items()})
+TR = content.trans()
+for lv, B in TR.items():
+    for u, L in B.items():
+        assert 1 <= int(u) <= len(content.units(lv)), (lv, u)
+        for x in L: need_words(f"translation {lv}, unit {u}", x[1].split("|"))
+data("FR_TR", TR)
 sub("  function adReadings(w) {\n", "  function adReadings(w) { return frReadings(w);\n")
 sub("  function adTags(es) {\n", "  function adTags(es) { return frTags(es);\n")
 sub("    if (AD_BANK[lv]) return AD_BANK[lv];\n", "    if (AD_BANK[lv]) return AD_BANK[lv]; return (AD_BANK[lv] = frTrBank(lv));\n")
@@ -15,8 +14,8 @@ sub('''    const q = (w) => "«" + w + "»";
     if (x.type === "verb") {''', '''    if (x.type === "fr") return x.why + (level >= 2 && x.clue ? " 💡 Clue: " + x.clue + "." : ""); const q = (w) => "«" + w + "»";
     if (x.type === "verb") {''')
 sub("  function adMainKey(it, chk) {\n", "  function adMainKey(it, chk) { const f0 = (chk && chk.issues || [])[0], fk = f0 && { \"pas-de\": \"g:neg\", ne: \"g:neg\", geo: \"g:place\", contraction: \"g:place\", participle: \"v:perf\", \"etre-past\": \"v:perf\", infinitive: \"v:near\" }[f0.rule]; return fk || it.tags.find((t) => FR_TAG[t]) || it.topic || \"d:\" + it.dir;\n")
-sub('''    if (!k) return ""; const [a, b, c] = k.split(":");''', '''    if (!k) return ""; if (FR_TAG[k]) return FR_TAG[k]; { const m = /^t:a1-(\\d+)$/.exec(k), u = m && LV.a1 && LV.a1.units[+m[1]]; if (u) return "Unit " + (+m[1] + 1) + ": " + u.t; } const [a, b, c] = k.split(":");''')
-sub("else { const B = adBank(PR.lv), set = new Set(); B.forEach((it) => it.tags.forEach((k) => /^(v|g|r|t):/.test(k) && set.add(k))); (AD_GT[PR.lv] || []).forEach(", "else { const B = adBank(PR.lv).filter((it) => it.ui < frReach()), set = new Set(); B.forEach((it) => it.tags.forEach((k) => /^(v|g|r|t):/.test(k) && set.add(k))); [].forEach(")
+sub('''    if (!k) return ""; const [a, b, c] = k.split(":");''', '''    if (!k) return ""; if (FR_TAG[k]) return FR_TAG[k]; { const m = /^t:([abc][12])-(\\d+)$/.exec(k), u = m && LV[m[1]] && LV[m[1]].units[+m[2]]; if (u) return (m[1] === "a1" ? "" : m[1].toUpperCase() + " ") + "Unit " + (+m[2] + 1) + ": " + u.t; } const [a, b, c] = k.split(":");''')
+sub("else { const B = adBank(PR.lv), set = new Set(); B.forEach((it) => it.tags.forEach((k) => /^(v|g|r|t):/.test(k) && set.add(k))); (AD_GT[PR.lv] || []).forEach(", "else { const B = adBank(PR.lv).filter((it) => it.ui < frReach(PR.lv)), set = new Set(); B.forEach((it) => it.tags.forEach((k) => /^(v|g|r|t):/.test(k) && set.add(k))); [].forEach(")
 sub('const lv = PRL || curLvl(), st = adSt(kind, lv);\n', 'const lv0 = PRL || curLvl(), lv = kind === "tr" && !adBank(lv0).length ? "a1" : lv0, st = adSt(kind, lv);\n')
 sub("const curLvl = () => learnerLevel(pageCtx());", 'const curLvl = () => { const l = learnerLevel(pageCtx()); try { if (LV[l] && !(LV[l].units || []).length) return "a1"; } catch (e) {} return l; };')
 # the gaps shown as a clue: «?» stays with its word
@@ -31,7 +30,7 @@ s = s.replace('"The French sentence is negative (no…)."', '"The French sentenc
 # Profe's list of synonyms is still the other language's: silent here (the AI second look stays)
 sub("judge: usJudge, word: usWord, ask: usAsk", "judge: () => null, word: () => null, ask: usAsk")
 # for tools/fr/check_fixes.js and tests
-sub("  /* ---------- choosing the next item ---------- */\n  function adWeak", "  window.__adEn = { check: (s2, it) => adCheckEn(s2, it), why: (x, it, l) => adWhyEn(x, it, l), bank: () => adBank(\"a1\"), pick: () => frPickTr(\"a1\") };\n  /* ---------- choosing the next item ---------- */\n  function adWeak")
+sub("  /* ---------- choosing the next item ---------- */\n  function adWeak", "  window.__adEn = { check: (s2, it) => adCheckEn(s2, it), why: (x, it, l) => adWhyEn(x, it, l), bank: (l) => adBank(l || \"a1\"), pick: (l) => frPickTr(l || \"a1\") };\n  /* ---------- choosing the next item ---------- */\n  function adWeak")
 # «half past eight» = «eight thirty»
 sub("  const adEnNum = (x) => String(x).replace(", "  const adEnNum = (x) => String(x).replace(/\\b(half|a quarter|quarter) past ([a-z]+|\\d{1,2})\\b/gi, (m, f, h) => h + (/half/i.test(f) ? \" thirty\" : \" fifteen\")).replace(")
 # words the learner can say

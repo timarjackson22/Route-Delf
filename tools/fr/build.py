@@ -3,10 +3,11 @@
 
 Writes everything between the markers /* ==FR-COURSE== */ … /* ==/FR-COURSE== */
 (on the first run it replaces the six COURSE.push blocks of the Spanish course).
-A1 = tools/fr/a1_part1.py + a1_part2.py; A2–C2 are shells until their units are written.
+content.py lists the finished levels; the others are shells until their units are written.
 """
 import json, re, sys, runpy, os
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
+import content
 page = sys.argv[1] if len(sys.argv) > 1 else "index.html"
 s = open(page, encoding="utf-8").read()
 
@@ -70,15 +71,17 @@ MOCK_A1 = [
   ["Hier, j'___ un film.", ["ai vu", "vais voir", "vois"], 0],
   ["70 =", ["septante", "soixante-dix", "soixante et dix"], 1]]
 
-L = [
-  dict(id="a1", name="A1", label="Découverte", hours="≈ 60–100", desc="Introduce yourself, ask and answer simple personal questions, and handle everyday situations when people speak slowly and clearly.", lang="Explanations in English",
-       units=units("a1_part1.py", "a1_part2.py"), exam=EXAM_A1, mock=MOCK_A1),
-  dict(id="a2", name="A2", label="Survie", hours="≈ 150–200", desc="Coming soon: everyday exchanges, the past and the future, short texts about familiar topics.", lang="Explanations in English", units=[], exam=exam_shell("A2", "≈ 1 h 40 + speaking 6–8 min", "50 / 100, at least 5 / 25 in each test"), mock=[]),
-  dict(id="b1", name="B1", label="Seuil", hours="≈ 350–400", desc="Coming soon: travel, work and opinions; follow the main points of clear speech.", lang="Explanations in English", units=[], exam=exam_shell("B1", "≈ 1 h 45 + speaking 15 min", "50 / 100, at least 5 / 25 in each test"), mock=[]),
-  dict(id="b2", name="B2", label="Avancé", hours="≈ 550–650", desc="Coming soon: argue a point of view, understand longer texts and debates.", lang="Explications surtout en français", units=[], exam=exam_shell("B2", "≈ 2 h 30 + speaking 20 min", "50 / 100, at least 5 / 25 in each test"), mock=[]),
-  dict(id="c1", name="C1", label="Autonome (DALF)", hours="≈ 800–1 000", desc="Coming soon: complex texts, synthesis and structured argument (DALF C1).", lang="Explications en français", units=[], exam=exam_shell("C1", "≈ 4 h + speaking 30 min", "50 / 100, at least 5 / 25 in each test"), mock=[]),
-  dict(id="c2", name="C2", label="Maîtrise (DALF)", hours="≈ 1 000+", desc="Coming soon: near-native precision (DALF C2).", lang="Explications en français", units=[], exam=exam_shell("C2", "≈ 3 h 30 + speaking 30 min", "50 / 100, at least 10 / 50 in each test"), mock=[]),
-]
+META = {   # name, label, hours, language of the explanations
+  "a1": ("Découverte", "≈ 60–100", "Explanations in English"), "a2": ("Survie", "≈ 150–200", "Explanations in English"), "b1": ("Seuil", "≈ 350–400", "Explanations in English"),
+  "b2": ("Avancé", "≈ 550–650", "Explications surtout en français"), "c1": ("Autonome", "≈ 800–1 000", "Explications en français"), "c2": ("Maîtrise", "≈ 1 000+", "Explications en français")}
+SOON = {"a2": "everyday exchanges, the past and the future.", "b1": "travel, work and opinions.", "b2": "argue a point of view, understand longer texts and debates.", "c1": "complex texts, synthesis and structured argument (DALF C1).", "c2": "near-native precision (DALF C2)."}
+L = []
+for lv in content.ORDER:
+    label, hours, lang = META[lv]; d = dict(id=lv, name=lv.upper(), label=label, hours=hours, lang=lang)
+    if lv == "a1": d.update(desc="Introduce yourself, ask and answer simple personal questions, and handle everyday situations when people speak slowly and clearly.", units=units(f"{lv}_part1.py", f"{lv}_part2.py"), exam=EXAM_A1, mock=MOCK_A1)
+    elif lv in content.LESSONS: E = content.exam(lv); d.update(desc=E["INFO"]["desc"], units=units(f"{lv}_part1.py", f"{lv}_part2.py"), exam=E["EXAM"], mock=E["MOCK"])
+    else: d.update(desc="Coming soon: " + SOON[lv], units=[], exam=exam_shell(lv.upper(), "", ""), mock=[])
+    L.append(d)
 
 js = "/* ==FR-COURSE== */\n" + "".join("COURSE.push(" + json.dumps(l, ensure_ascii=False) + ");\n" for l in L) + "/* ==/FR-COURSE== */"
 a, b = s.find("/* ==FR-COURSE== */"), s.find("/* ==/FR-COURSE== */")
@@ -97,4 +100,4 @@ if m and not s[m.start():m.start() + 40].startswith("const LXS = {};"):
     s = s.replace("const LXS = {};", "const LXS = {};", 1)
 open(page, "w", encoding="utf-8").write(s)
 n = sum(len(l["units"]) for l in L)
-print(f"French course embedded: {n} units (A1 {len(L[0]['units'])})")
+print(f"French course embedded: {n} units (" + ", ".join(f"{l['name']} {len(l['units'])}" for l in L) + ")")

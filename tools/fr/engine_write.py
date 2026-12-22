@@ -1,12 +1,11 @@
 # Route DELF · engine patches for the writing tasks: French tasks and phrases, a grader for French (run by practice.py)
-import a1_write
-for x in a1_write.W:
-    x.setdefault("lvl", "a1"); x.setdefault("source", None)
+WT = content.write()
+for x in WT:
     fields = [x["es"], x["source"] or "", x["model"], x.get("form", "")] + [p["es"] for p in x["points"]] + [p[0] for p in x["phrases"]]
     need_words("writing " + x["id"], [re.sub(r"(?<=\w)\(e\)", "", f) for f in fields])
     n = len(re.findall(r"[A-Za-zÀ-ÿœŒ]+", x["model"]))
     if not x["words"][0] <= n <= x["words"][1]: stop(f"writing {x['id']}: the model has {n} words, the task asks for {x['words']}")
-data("WTASKS", a1_write.W)
+data("WTASKS", WT)
 rx(r'const WCRIT = \[\[.*?\]\];', '''const WCRIT = [["ade", "Task", "Réalisation de la tâche", "every point covered, the right kind of text, tu or vous, and the length"], ["coh", "Organisation", "Cohérence et cohésion", "a clear order, and linking words"], ["cor", "Grammar and spelling", "Morphosyntaxe", "verb endings, agreement, articles, accents"], ["alc", "Vocabulary and range", "Lexique", "different words and structures for the level"]];''', '"Réalisation de la tâche"')
 rx(r'const WCONN = \{ a1: .*?\] \};', '''const WCONN = { a1: ["et", "mais", "aussi", "ou", "parce que", "d'abord", "ensuite", "enfin", "alors"], a2: ["puis", "après", "avant", "quand", "donc", "comme", "c'est pour ça que", "pendant que"], b1: ["pourtant", "cependant", "même si", "grâce à", "à cause de", "d'un côté", "de l'autre", "par exemple", "en conclusion", "pour finir"], b2: ["en revanche", "par conséquent", "étant donné que", "bien que", "malgré", "en effet", "c'est-à-dire", "d'ailleurs", "alors que", "de plus"], c1: ["certes", "or", "ainsi", "de surcroît", "quant à", "dès lors", "autrement dit", "en somme", "à cet égard", "en raison de"], c2: ["force est de constater", "il n'en demeure pas moins", "à l'instar de", "en dernier ressort", "quand bien même", "à l'aune de", "somme toute", "tant s'en faut"] };''', '"parce que", "d\'abord"')
 rx(r'const WTN = \{.*?\};', '''const WTN = { pres: "present", perf: "passé composé", near: "aller + infinitive", impf: "imparfait", fut: "futur", cond: "polite form (je voudrais)", subj: "subjonctif" };''', 'perf: "passé composé"')
@@ -37,8 +36,8 @@ s = s.replace(', and do not remove subject pronouns (yo, nosotros). A better', '
 # the pages
 sub('const cur = lv || WR_LV || curLvl() || "a2"; WR_LV = cur;', 'const cur0 = lv || WR_LV || curLvl() || "a1", cur = !lv && !WTASKS.some((t) => t.lvl === cur0) ? "a1" : cur0; WR_LV = cur;')
 sub('(Expresión escrita)</span></h1>', '(Production écrite)</span></h1>')
-sub('DELF-style writing tasks for every level. Write in <b>Practice</b> mode (hints, no clock) or <b>Exam</b> mode (real time limit, no help). Profe grades every text on the four DELF criteria and gives you corrections and ways to improve.', 'The DELF A1 writing paper has two parts in 30 minutes: a <b>form</b> to fill in, and a <b>message</b> of about 40 words. Write in <b>Practice</b> mode (hints, no clock) or <b>Exam</b> mode (a clock, no help). Every text is marked out of 25 on four points taken from the DELF marking grid, with corrections and a model answer.')
-sub('''<div class="wlist">' + list.map(''', '''<div class="wlist">' + (list.length ? "" : '<p class="muted">Writing tasks for ' + cur.toUpperCase() + " come with its lessons. A1 is ready now.</p>") + list.map(''')
+sub('DELF-style writing tasks for every level. Write in <b>Practice</b> mode (hints, no clock) or <b>Exam</b> mode (real time limit, no help). Profe grades every text on the four DELF criteria and gives you corrections and ways to improve.', '\' + FR_WLEAD[cur] + \' Write in <b>Practice</b> mode (hints, no clock) or <b>Exam</b> mode (a clock, no help). Every text is marked out of 25 on four points taken from the DELF marking grid, with corrections and a model answer.')
+sub('''<div class="wlist">' + list.map(''', '''<div class="wlist">' + (list.length ? "" : '<p class="muted">Writing tasks for ' + cur.toUpperCase() + " come with its lessons. The levels before it are ready.</p>") + list.map(''')
 sub('''" register" + "</span>" + (best != null''', '''" register" + (t.u ? " · after Unit " + t.u : "") + "</span>" + (best != null''')
 sub('text: S.wd[id] || "" };', 'text: S.wd[id] || T.form || "" };')
 sub('<span class="muted">(Lee)</span>', '<span class="muted">(Lisez)</span>'); sub('(En tu texto debes)', '(Dans votre texte)'); sub('<span class="muted">(La tarea)</span>', '<span class="muted">(La consigne)</span>'); sub('<span class="muted">(Frases útiles)</span>', '<span class="muted">(Phrases utiles)</span>')
@@ -47,7 +46,7 @@ sub('(Criterios DELF)', '(Critères)'); sub('(Corrección frase a frase)', '(Cor
 sub('''      '<details class="wmine"><summary>Your text</summary>''', '''      (T.model ? '<details class="wmine"><summary>A model answer <span class="muted">(Un exemple)</span></summary><div class="wbetter" lang="fr">' + esc(T.model).replace(/\\n/g, "<br>") + '</div><button class="btn small" data-act="say" data-t="' + esc(T.model) + '">🔊 Listen</button></details>' : "") + '<details class="wmine"><summary>Your text</summary>''')
 sub("(Expresión escrita) by level", "(Production écrite) by level")
 sub('WR.phase = "setup"; WR.text = ""; wStore();', 'WR.phase = "setup"; WR.text = (WTASKS.find((x) => x.id === WR.id) || {}).form || ""; wStore();')
-sub('T0 = WTASKS.filter((t) => t.lvl === cl), T =', 'T0 = WTASKS.filter((t) => t.lvl === cl && (cl !== "a1" || t.u <= frReach())), T =')
+sub('T0 = WTASKS.filter((t) => t.lvl === cl), T =', 'T0 = WTASKS.filter((t) => t.lvl === cl && t.u <= frReach(cl)), T =')
 sub('pre + (/^[A-ZÁÉÍÓÚÑÀÂÇÈÊËÎÏÔÛÙŒÆ]/.test(f.from) ? f.to', 'pre + (/^[A-ZÁÉÍÓÚÑÀÂÇÈÊËÎÏÔÛÙŒÆ]/.test(f.from) && f.from.toLowerCase() !== f.to ? f.to')
 # the task's own model sets how many linking words and tenses are expected (Writing page too, not only the shared grader)
 sub("    const A = wAnalyze(T, text);\n    const tb = resolveTB()", "    const A = wAnalyze(T, text); if (T.model) { const Am = wAnalyze(Object.assign({}, T, { model: \"\" }), T.model); A.E = Object.assign({}, A.E, { conn: Math.min(A.E.conn, Am.conn.length), tenses: Math.min(A.E.tenses, Am.tenses.length) }); }\n    const tb = resolveTB()")

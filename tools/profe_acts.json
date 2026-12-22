@@ -1848,5 +1848,17 @@
  "wod-save": {
   "voice": "unsuitable",
   "why": "save the word of the day (a tap target on Home)"
+ },
+ "fv-lv": {
+  "voice": "unsuitable",
+  "why": "verb list filter: level"
+ },
+ "fv-type": {
+  "voice": "unsuitable",
+  "why": "verb list filter: type of verb"
+ },
+ "fv-mood": {
+  "voice": "unsuitable",
+  "why": "verb page: which group of tenses is shown"
  }
 }

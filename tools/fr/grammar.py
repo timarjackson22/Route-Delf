@@ -3,9 +3,9 @@ import re
 import lexicon
 GENDER = """m:ami,homme,jour,midi,mois,an,anniversaire,nom,prénom,mail,courriel,message,pays,centre,train,bus,métro,avion,taxi,char,hôtel,restaurant,cinéma,magasin,euro,dollar,prix,chat,chien,film,sport,football,foot,tennis,piano,jeu,soleil,vent,nuage,degré,croissant,chocolat,sandwich,sucre,menu,travail,problème,pied,étage,passeport,frigo,cadeau,loisir,ski,yoga,ticket,accent,âge,garçon,vélo,rendez-vous
 f:amie,heure,minute,journée,soirée,nuit,année,date,fois,adresse,plage,campagne,montagne,mer,chose,équipe,pluie,chance,visite,addition,taille,langue,nationalité,profession,classe,question,réponse,réservation,robe,veste,réunion,glace,lettre,école,université,eau"""
-NOT_SURE = "médecin peu collègue enfant petit petite poste fin personne élève livre voie place cours lieu".split()   # both genders, or two words with one spelling
+NOT_SURE = "médecin peu collègue enfant petit petite poste fin personne élève livre voie place cours lieu autre généraliste pour contre tout".split()   # both genders, or two words with one spelling
 
-def tables(units, texts):
+def tables(units, texts, content=None):
     g = {}
     def put(w):
         for m in re.finditer(r"\b(un|une|le|la) ([a-zà-ÿœ-]+)", w): g.setdefault(m[2], set()).add("m" if m[1] in ("un", "le") else "f")
@@ -18,7 +18,7 @@ def tables(units, texts):
     for ln in GENDER.split("\n"):
         k, ws = ln.split(":")
         for w in ws.split(","): G[w] = k
-    for w in NOT_SURE: G.pop(w, None)
+    for w in NOT_SURE + [w for w in G if w.endswith(("iste", "logue"))]: G.pop(w, None)     # un ou une journaliste, collègue…
     V, P = {}, {}
     for v, _, pres, pp, more in lexicon.verbs(): V[v] = pres; P[v] = pp
     A = {}

@@ -103,7 +103,46 @@ def plural(w):
     if re.search("al$", w): return w[:-2] + "aux"
     return w + "s"
 
-def build(units, texts):
+def glossaries():
+    """<lv>_words.py: W = "form/form2=pos=English" lines (the first form is the dictionary form)"""
+    import os, runpy
+    here, G = os.path.dirname(os.path.abspath(__file__)), {}
+    for lv in ("a2", "b1", "b2", "c1", "c2"):
+        f = os.path.join(here, lv + "_words.py")
+        if not os.path.exists(f): continue
+        for ln in runpy.run_path(f)["W"].strip().split("\n"):
+            fs, pos, en = ln.split("=", 2); fs = [x.strip().lower() for x in fs.split("/")]
+            for x in fs: G.setdefault(x, ["" if x == fs[0] else fs[0], pos.strip(), en.strip(), -1])
+    return G
+
+def verb_forms():
+    """every conjugated form in verbdata/fr-verbs.json → (infinitive, English); commoner verbs first"""
+    import json, os
+    V = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "verbdata", "fr-verbs.json"), encoding="utf-8"))
+    F = {}
+    for r in sorted(V, key=lambda r: r[4]):
+        inf = r[0].split()[-1] if r[0].startswith("se ") else re.sub("^s['’]", "", r[0]); t = r[9]
+        fs = [inf] + [x for k in ("pres", "impf", "fut", "cond", "subj", "ps", "si", "imp") for x in str(t.get(k) or "").split("|")] + [t.get("ppr") or ""]
+        pp = t.get("pp") or ""; fs += [pp, pp + "e", pp if pp.endswith("s") else pp + "s", pp + "es"] if pp else []
+        for x in fs:
+            for y in words(x)[-1:]: F.setdefault(y.lower(), (inf, r[1]))
+    return F
+
+def french(units, texts, more=()):
+    """the French sentences a learner can tap: examples, dialogues, tables, exercises; the texts; the practice files"""
+    for u in units:
+        for z in u["e"]: yield z[0]
+        for z in u["d"]["l"]: yield z[1]
+        for q in u["x"]: yield q[0].split("(")[0]; yield q[1].replace("|", " ")
+        for q in u["tr"]: yield q[1]
+        for q in u["fix"]: yield q[1]
+    for x in texts:
+        for p in x["paras"]:
+            for z in p["s"]: yield z[0]
+        for q in x["q"]: yield q[0]; yield from q[1]
+    yield from more
+
+def build(units, texts, more=()):
     T = {}
     def put(f, lem, pos, en):
         f = f.lower()
@@ -143,10 +182,20 @@ def build(units, texts):
                 for w in grp["w"]: head(w[0], w[1])
         for x in read:
             for g in x.get("gl", []): head(g[0], g[1])
-    for v, g, pres, pp, more in verbs():
+    for v, g, pres, pp, extra in verbs():
         put(v, v, "verb", g)
-        for f in pres + more: put(f, v, "verb", g)
+        for f in pres + extra: put(f, v, "verb", g)
         for f in (pp, pp + "e", pp if pp.endswith("s") else pp + "s", pp + "es"): put(f, v, "verb", g)
+    # above A1: a glossary per level (<lv>_words.py), then every form of the 658 verbs of the verb pages, both only for words the content uses
+    GL, FV = glossaries(), verb_forms()
+    for w in sorted({w.lower() for z in french(units, texts, more) for w in words(z)}):
+        if w in T: continue
+        if w in GL: T[w] = GL[w]
+        elif w in FV: T[w] = ["" if FV[w][0] == w else FV[w][0], "verb", FV[w][1], -1]
+        else:                                       # a regular plural or feminine of a word we know
+            for c in (w[:-1] if w.endswith("s") else "", w[:-3] + "al" if w.endswith("aux") else "", w[:-1] if w.endswith("x") else "", w[:-1] if w.endswith("e") else "", w[:-2] if w.endswith("es") else ""):
+                e = c and (T.get(c) or GL.get(c) or (["", "verb", FV[c][1]] if c in FV and w.endswith(("s", "e")) else None))
+                if e and len(c) > 2: T[w] = [e[0] or c, e[1], e[2], -1]; break
     return T
 
 def lex_json(T):

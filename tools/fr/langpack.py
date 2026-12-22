@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Route DELF language pack (re-runnable): storage of its own, French voices and mic, France / Québec, branding."""
-import sys, re
+import os, sys, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
+import content
 p = sys.argv[1] if len(sys.argv) > 1 else "index.html"
 s = open(p, encoding="utf-8").read()
 n0 = s
@@ -129,7 +131,7 @@ if "==FR-SOON==" not in s:
     b = s.find("\n", s.find('const sh = document.getElementById("sheet")', a)) + 1
     s = s[:b] + GUARD + s[b:]
 SOON = '''<script>/* ==FR-SOON-DEF== */
-window.__frSoonRx = /^(leer-add|my-.*|verbos.*|verbo-\\d+|gramatica|g-[a-z]+|guias|guia-.*|recursos|esc|nivel|(a1|a2|b1|b2|c1|c2)-(mock|vocab|examen.*)|examenes|videos|video-.*|palabras?|palabra-.*|visual(\\/.*)?|sinonimos|wordbuilder(\\/.*)?|frases|chuletas|chuleta-.*|plan)$/;
+window.__frSoonRx = /^(''' + content.soon() + r''')$/;
 window.__frSoon = function (h) {
   let soon = window.__frSoonRx.test(h);
   if (!soon && /^repaso-/.test(h)) soon = !/^repaso-(a1|a2|b1|b2|c1|c2|mine|u-.*)$/.test(h);
@@ -137,7 +139,7 @@ window.__frSoon = function (h) {
   const app = document.getElementById("app");
   app.innerHTML = '<div class="stack fr-soon"><p class="eyebrow">Route DELF</p><h1>Coming in French</h1>' +
     '<p>This part of the app is being written in French. Until it is ready this page stays closed, so everything you study here is French.</p>' +
-    '<p><b>Ready now:</b> the A1 lessons (vocabulary, grammar with the reasons, examples, dialogues and Mastery exercises), Read &amp; Listen, the Quick drill, Check yourself, the writing tasks, the lesson flashcards, the DELF A1 exam guide, and Profe’s chat, role-plays and translation.</p>' +
+    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator, Read &amp; Listen, the Quick drill, Check yourself, the writing tasks, the flashcards, the exam guides, and Profe’s chat, role-plays and translation.</p>' +
     '<p><a class="btn" href="#curso">Go to the lessons</a></p></div>';
   try { window.scrollTo(0, 0); } catch (e) {}
   return true;
@@ -159,7 +161,6 @@ s = s.replace('greet = hr < 12 ? "¡Buenos días!" : hr < 19 ? "¡Buenas tardes!
 s = s.replace('sal = hr < 12 ? "¡Buenos días" : hr < 19 ? "¡Buenas tardes" : "¡Buenas noches"', 'sal = hr < 18 ? "Bonjour" : "Bonsoir"')
 for a, b in (('"Tu ruta"', '"Ta route"'), ('"¡A practicar!"', '"On pratique !"'), ('"La biblioteca"', '"La bibliothèque"')):
     s = s.replace(a, b)
-s = s.replace("|drill|plan)$/;", "|drill|plan|hoy|(a2|b1|b2|c1|c2)-u\\d+)$/;")
 open(p, "w", encoding="utf-8").write(s)
 print("greetings" + ("" if s != n5 else ": already current"))
 s = open(p, encoding="utf-8").read(); s2 = s.replace("Palabra del día · Word of the day", "Mot du jour · Word of the day")

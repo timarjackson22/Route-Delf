@@ -2,12 +2,14 @@
 // Run from the repo root: node tools/fr/check_fixes.js   (reads the functions and tables out of index.html; no browser)
 const fs = require("fs"), s = fs.readFileSync("index.html", "utf8");
 const a = s.indexOf("/* ==FR-ENGINE== */"), b = s.indexOf("/* ==/FR-ENGINE== */"), ti = s.indexOf("const TG = "), tj = s.indexOf(";\n", ti);
-const ctx = "const S={};const window={};const skNA=(x)=>String(x).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');const skShuf=(x)=>x;" + s.slice(ti, tj + 1) + s.slice(a, b);
+const ctx = "const document={addEventListener(){}},CONJ={},LV={};const S={};const window={};const skNA=(x)=>String(x).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');const skShuf=(x)=>x;" + s.slice(ti, tj + 1) + s.slice(a, b);
 const F = new Function(ctx + ";return {frFixes,frApply,frSpell,frTenses};")();
 const { execSync } = require("child_process");
 const good = JSON.parse(execSync("python3 tools/fr/sentences.py", { maxBuffer: 1e8 }).toString());
 let bad = 0;
-good.forEach((x) => { const f = F.frFixes(x, { write: 1 }); if (f.length) { bad++; console.log("FALSE  " + x + "  →  " + f.map((y) => y.from + " → " + y.to + " [" + y.rule + "]").join("; ")); } const sp = F.frSpell(x); if (sp.length) { bad++; console.log("SPELL  " + x + "  →  " + sp.map((y) => y.from + " → " + y.to).join("; ")); } });
+// spoken French shown as spoken French (level B2 and up): right as speech, and the checker is right to mention «ne» in writing
+const SPOKEN = /j'ai pas (eu le temps|faim)|salut, on a pas encore/i;
+good.forEach((x) => { const f = F.frFixes(x, { write: 1 }).filter((y) => !(y.rule === "ne" && SPOKEN.test(x))); if (f.length) { bad++; console.log("FALSE  " + x + "  →  " + f.map((y) => y.from + " → " + y.to + " [" + y.rule + "]").join("; ")); } const sp = F.frSpell(x); if (sp.length) { bad++; console.log("SPELL  " + x + "  →  " + sp.map((y) => y.from + " → " + y.to).join("; ")); } });
 const MIST = [["Je ai un chat.", "J'ai un chat."], ["Je habite à Lyon.", "J'habite à Lyon."], ["Le hôtel est grand.", "L'hôtel est grand."], ["Ce est mon frère.", "C'est mon frère."], ["Je vais à le marché.", "Je vais au marché."], ["C'est le livre de le professeur.", "C'est le livre du professeur."],
   ["Je suis 30 ans.", "J'ai 30 ans."], ["Elle est vingt-deux ans.", "Elle a vingt-deux ans."], ["Il est faim.", "Il a faim."], ["Je parles français.", "Je parle français."], ["Nous parle anglais.", "Nous parlons anglais."], ["Tu a deux frères.", "Tu as deux frères."], ["Je manger une pomme.", "Je mange une pomme."], ["Je as un chien.", "J'ai un chien."],
   ["Ils est professeurs.", "Ils sont professeurs."], ["Je ne veux pas un café.", "Je ne veux pas de café."], ["Il n'a pas une amie.", "Il n'a pas d'amie."], ["Je ne mange pas de la viande.", "Je ne mange pas de viande."], ["Je suis Canadien.", "Je suis canadien."], ["Je travaille le Lundi.", "Je travaille le lundi."], ["Je suis un professeur.", "Je suis professeur."],

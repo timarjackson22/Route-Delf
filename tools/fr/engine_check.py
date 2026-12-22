@@ -1,7 +1,7 @@
 # Route DELF · engine patches for Check yourself, Quick drill and the feedback on typed answers (run by practice.py)
 import grammar
-js = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
-block = "/* ==FR-ENGINE== */\n  const FRX = " + dumps(grammar.tables(UNITS, READ)) + ";\n  const FR_TR = {};\n" + js + "  /* ==/FR-ENGINE== */\n"
+js = "".join(open(os.path.join(HERE, x), encoding="utf-8").read() for x in ("engine.js", "engine_verbs.js"))
+block = "/* ==FR-ENGINE== */\n  const FRX = " + dumps(grammar.tables(UNITS, READ, content)) + ";\n  const FR_TR = {};\n" + js + "  /* ==/FR-ENGINE== */\n"
 if "/* ==FR-ENGINE== */" in s:
     a = s.index("/* ==FR-ENGINE== */"); b = s.index("/* ==/FR-ENGINE== */\n", a) + len("/* ==/FR-ENGINE== */\n"); s = s[:a] + block + s[b:]
 else:
@@ -48,18 +48,18 @@ for a, b in [('"¡Qué bien" + name + "! "', '"Bravo" + name + " ! "'), ('"¡Bue
 # ---- Quick drill: only what the learner has met, French labels, no picture focus (the picture dictionary comes in phase 5)
 sub(', ["rea", "Reading"], ["pic", "Pictures"]]; window.__qd', ', ["rea", "Reading"]]; window.__qd')
 sub('const lv = qdLv(), f = S.qdF || "mix"; let skp', 'if (S.qdF === "pic") S.qdF = "mix"; const lv = qdLv(), f = S.qdF || "mix"; let skp')
-sub('try { L.units.forEach((u) => (u.v || []).forEach((g) => (g.w || []).forEach((w) => { if (w[0] && w[1] && w[0].length < 26', 'try { L.units.slice(0, cl === "a1" ? frReach() : 99).forEach((u) => (u.v || []).forEach((g) => (g.w || []).forEach((w) => { if (w[0] && w[1] && skGlossRow(w) && w[0].length < 26')
-sub('if (!lv.includes(x.lvl) || x.cat === "mine") return; x.paras', 'if (!lv.includes(x.lvl) || x.cat === "mine" || (cl === "a1" && (x.u || 1) > frReach())) return; x.paras')
+sub('try { L.units.forEach((u) => (u.v || []).forEach((g) => (g.w || []).forEach((w) => { if (w[0] && w[1] && w[0].length < 26', 'try { L.units.slice(0, frReach(cl)).forEach((u) => (u.v || []).forEach((g) => (g.w || []).forEach((w) => { if (w[0] && w[1] && skGlossRow(w) && w[0].length < 26')
+sub('if (!lv.includes(x.lvl) || x.cat === "mine") return; x.paras', 'if (!lv.includes(x.lvl) || x.cat === "mine" || (x.u || 1) > frReach(x.lvl)) return; x.paras')
 sub('''sents.push([s[0], s[1]]); })); }); } catch (e) {}
     return { words''', '''sents.push([s[0], s[1]]); })); }); } catch (e) {}
-    try { L.units.slice(0, cl === "a1" ? frReach() : 99).forEach((u) => (u.e || []).forEach((s) => { const n = s[0].split(/\\s+/).length; if (n >= 3 && n <= 9 && !/[«»"“”:;()\\d—–\\/]/.test(s[0] + s[1])) sents.push([s[0], s[1]]); })); } catch (e) {} /* and the lessons' examples */
+    try { L.units.slice(0, frReach(cl)).forEach((u) => (u.e || []).forEach((s) => { const n = s[0].split(/\\s+/).length; if (n >= 3 && n <= 9 && !/[«»"“”:;()\\d—–\\/]/.test(s[0] + s[1])) sents.push([s[0], s[1]]); })); } catch (e) {} /* and the lessons' examples */
     return { words''')
 sub('L.units.forEach((u, i) => { const id = lv + "-u" + (i + 1), T = skTopic(id); if (!T) return; T.allWords.forEach((w) => words.push([w[0], w[1], id])); T.secs.forEach((_, si) => { const C = skGen(T, si, r); C.R.concat(C.S, C.P).forEach((d) => all.push(Object.assign(d, { src: id, si, lvl: lv }))); }); });\n    skAccents(words, r).forEach((d) => all.push(Object.assign(d, { lvl: lv })));\n    let list = skShuf(all.filter((d) => SK_T[d.type] && !',
-    'L.units.forEach((u, i) => { if (lv === "a1" && i >= frReach()) return; const id = lv + "-u" + (i + 1), T = skTopic(id); if (!T) return; T.allWords.forEach((w) => words.push([w[0], w[1], id])); T.secs.forEach((_, si) => { const C = skGen(T, si, r); C.R.concat(C.S, C.P).forEach((d) => all.push(Object.assign(d, { src: id, si, lvl: lv }))); }); });\n    skAccents(words, r).forEach((d) => all.push(Object.assign(d, { lvl: lv })));\n    let list = skShuf(all.filter((d) => SK_T[d.type] && !')
+    'L.units.forEach((u, i) => { if (i >= frReach(lv)) return; const id = lv + "-u" + (i + 1), T = skTopic(id); if (!T) return; T.allWords.forEach((w) => words.push([w[0], w[1], id])); T.secs.forEach((_, si) => { const C = skGen(T, si, r); C.R.concat(C.S, C.P).forEach((d) => all.push(Object.assign(d, { src: id, si, lvl: lv }))); }); });\n    skAccents(words, r).forEach((d) => all.push(Object.assign(d, { lvl: lv })));\n    let list = skShuf(all.filter((d) => SK_T[d.type] && !')
 sub('const toks = e.s[0].replace(/[¿¡]/g, "").split(/\\s+/); st.pool', 'const toks = e.s[0].replace(/\\s+([?!;:])/g, "").split(/\\s+/); st.pool')
 s = s.replace('.replace(/[.!?¿¡,]/g, "").toLowerCase().split(/\\s+/)).slice(0, 2)', '.replace(/[.!?¿¡,]/g, "").trim().toLowerCase().split(/\\s+/)).slice(0, 2)')
 sub('<a class="btn primary" href="#hoy">Today’s session</a><button class="btn" data-act="dr-again">Another drill</button>', '<button class="btn primary" data-act="dr-again">Another drill</button><a class="btn" href="#practicar">All practice</a>')
-sub('"</button>").join("") + "</div></div>" +\n      \'<div class="drtop">', '"</button>").join("") + "</div>" + (lv === "a1" ? \'<p class="small muted" style="text-align:center;margin:6px 0 0">Words and sentences from Units 1–\' + frReach() + ", as far as you have got in the lessons.</p>" : "") + "</div>" +\n      \'<div class="drtop">')
+sub('"</button>").join("") + "</div></div>" +\n      \'<div class="drtop">', '"</button>").join("") + "</div>" + (L && L.units.length ? \'<p class="small muted" style="text-align:center;margin:6px 0 0">Words and sentences from Units 1–\' + frReach(lv) + ", as far as you have got in the " + lv.toUpperCase() + " lessons.</p>" : "") + "</div>" +\n      \'<div class="drtop">')
 sub('Listen for the stressed syllable — it changes the meaning.', 'Listen to the vowel and to the end of the word: that is where the difference is.')
 sub('Listen to where the stress falls, then pick how it is written.', 'Listen to the vowels, then pick how it is written.')
 sub('filter((x) => skOkWord(x) && x === x.toLowerCase()', 'filter((x) => skOkWord(x) && TG[x] && x === x.toLowerCase()')

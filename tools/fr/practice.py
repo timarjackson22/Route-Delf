@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Route DELF: the A1 practice material and the French half of the engine that serves it (re-runnable; run by rebuild.sh).
+"""Route DELF: the practice material of every finished level (content.py) and the French half of the engine that serves it (re-runnable; run by rebuild.sh).
 
-Content, each in its own file:  a1_read.py  (Read & Listen)
-Shared:                         lexicon.py + names.py  (what every word means: tap-a-word, Verbatim, voice switching)
+Shared: lexicon.py + names.py  (what every word means: tap-a-word, Verbatim, voice switching)
 Every file is checked before anything is written: a wrong answer index, a word without a meaning or a missing English stops the build."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
-import a1_part1, a1_part2, a1_read, lexicon
+import content, lexicon
 from names import NAMES
 page = sys.argv[1] if len(sys.argv) > 1 else "index.html"
 s = open(page, encoding="utf-8").read(); s0 = s
-UNITS = a1_part1.U + a1_part2.U
+UNITS = content.all_units()
 dumps = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 def stop(msg): raise SystemExit("practice.py: " + msg)
 
@@ -43,12 +42,12 @@ def need_words(where, sentences):
     miss = lexicon.missing(TG, sentences, NAMES)
     if miss: stop(f"{where}: no meaning for " + "; ".join(f"{w} («{x}»)" for w, x in list(miss.items())[:12]))
 
-READ = a1_read.R
+READ = content.read()
 TG = lexicon.build(UNITS, READ)
 ids = set()
 for x in READ:
     assert x["id"] not in ids, x["id"]; ids.add(x["id"])
-    assert 1 <= x["u"] <= len(UNITS) and x["lvl"] == "a1", x["id"]
+    assert 1 <= x["u"] <= len(content.units(x["lvl"])), x["id"]
     for p in x["paras"]:
         for z in p["s"]: assert z[0].strip() and z[1].strip(), (x["id"], z)
     assert len(x["q"]) >= 3, x["id"]
@@ -58,6 +57,7 @@ for x in READ:
 # ---------------------------------------------------------------- 2. data
 data("LISTEN", READ)
 data("TG", TG)
+data("VOCAB", {lv: [{"t": u["t"], "en": u["s"], "w": [w for g in u["v"] for w in g["w"] if len(w[0]) > 1]} for u in content.units(lv)] for lv in content.LESSONS})   # the Vocabulary page of a level: its lessons' lists
 data("PANAMA_W", {"words": [], "extra": []})
 titles = {x["id"]: x["en"] for x in READ}
 i = s.index('id="pv-titles">') + len('id="pv-titles">'); j = s.index("</script>", i); s = s[:i] + dumps(titles) + s[j:]
@@ -71,8 +71,16 @@ for c in ("A-Za-zÁÉÍÓÚÜÑáéíóúüñ", "A-Za-zÁÉÍÓÚÑáéíóúñ�
     add = UP + (LOW if "a-z" in c else "")
     s = re.sub(re.escape(c) + "(?![áéíóúüñ" + UP[0] + "])", c + add, s)
 
-for part in ("engine_read.py", "engine_check.py", "engine_write.py", "engine_roleplay.py", "engine_trans.py"):
+# pages built before the levels above A1: the same patches in their A1-only form
+for a, b in (('cl === "a1" ? frReach() : 99', 'frReach(cl)'), ('(cl === "a1" && (x.u || 1) > frReach())', '(x.u || 1) > frReach(x.lvl)'), ('if (lv === "a1" && i >= frReach()) return;', 'if (i >= frReach(lv)) return;'),
+             ("(lv === \"a1\" ? '<p class", "(L && L.units.length ? '<p class"), ('+ frReach() + ", as far as you have got in the lessons', '+ frReach(lv) + ", as far as you have got in the " + lv.toUpperCase() + " lessons'),
+             ('(cl !== "a1" || r.u <= frReach())', 'r.u <= frReach(cl)'), ('(cl !== "a1" || t.u <= frReach())', 't.u <= frReach(cl)'), ('lv === "a1" ? frReach() : 99', 'frReach(lv)'), ('it.ui < frReach())', 'it.ui < frReach(PR.lv))'),
+             ('bank: () => adBank("a1"), pick: () => frPickTr("a1")', 'bank: (l) => adBank(l || "a1"), pick: (l) => frPickTr(l || "a1")'), ("come with its lessons. A1 is ready now.", "come with its lessons. The levels before it are ready."),
+             ("/^t:a1-(\\d+)$/", "/^t:([abc][12])-(\\d+)$/"), ('u = m && LV.a1 && LV.a1.units[+m[1]]; if (u) return "Unit " + (+m[1] + 1)', 'u = m && LV[m[1]] && LV[m[1]].units[+m[2]]; if (u) return (m[1] === "a1" ? "" : m[1].toUpperCase() + " ") + "Unit " + (+m[2] + 1)'),
+             ("The DELF A1 writing paper has two parts in 30 minutes: a <b>form</b> to fill in, and a <b>message</b> of about 40 words. Write in", "' + FR_WLEAD[cur] + ' Write in")): s = s.replace(a, b)
+
+for part in ("engine_read.py", "engine_check.py", "engine_write.py", "engine_roleplay.py", "engine_trans.py", "engine_verbs.py", "engine_exam.py"):
     exec(compile(open(os.path.join(HERE, part), encoding="utf-8").read(), part, "exec"))
 
 open(page, "w", encoding="utf-8").write(s)
-print(f"A1 practice: {len(READ)} texts · dictionary {len(TG)} forms" + ("" if s != s0 else " (already current)"))
+print(f"practice ({', '.join(content.PRACTICE)}): {len(READ)} texts · dictionary {len(TG)} forms" + ("" if s != s0 else " (already current)"))
