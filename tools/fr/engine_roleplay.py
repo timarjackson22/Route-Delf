@@ -34,3 +34,6 @@ sub('''const KEY = { "ordering food|order food|food''', '''const KEY = { "orderi
 sub('"café|restaurant|fast-food|fonda|bill|pizza"', '"café|market"'); sub('"taxi|directions|Metro|bus"', '"the way|station"'); sub('"shop|clothes|supermarket|market"', '"market"')
 sub('    const t = " " + nrm(said) + " ", n = nrm(k);\n', '    const t = " " + nrm(said) + " " + nrm(said).replace(/\'/g, "\' ") + " ", n = nrm(k); /* l\'eau counts for «eau» */\n')
 sub("const missing = (groups, said) => groups.filter(", "const missing = (groups, said) => frDunno(said) ? groups : groups.filter(")
+
+# a rejected form is matched as written, up to the end of its last word: «j'offrirai» is not found inside «j'offrirais» (they only sound alike)
+sub("if (!hasKey(said, k, true)) continue;", "if (!frRejKey(said, k)) continue;")

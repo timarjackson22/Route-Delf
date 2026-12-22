@@ -36,3 +36,31 @@ The A1 files are the model: read their header and two items of each, and keep ev
 - RP: 8 role-plays, 5–7 steps: the DELF speaking situations of the level (from B1: solve a problem, persuade, defend a view), `accept` keys generous (stems).
 - TR: 10–12 sentences per unit, unit → [[English, "answer|other answer", rule]]; every natural variant.
 Check: `python3 tools/fr/check_practice.py <level>` prints OK.
+
+## 4. Survival kit: `kit.py` → `CATS`, `PATS`
+Everyday sentence patterns, each shown in several tenses, for the Library page and its flashcards.
+- `CATS = {"cortesia": ["Courtesy and greetings", "Politesse et salutations"], …}`: keep these keys (the engine's) and English names, give the French name:
+  cortesia Courtesy and greetings · identidad Introducing yourself · deseos Wants, needs and wishes · gustos Likes and preferences · capacidad Ability and knowing · obligacion Obligation and advice · planes Plans and suggestions · pedir Asking, offering, favours · preguntas Everyday questions · ubicacion Where things are · tiempo Time and duration · rutina Habits and routine · opinion Opinions and agreeing · sentimientos Feelings and states · pasado Telling what happened · futuro Future and predictions · comparar Comparing · causa Reasons and purpose · condicion Conditions · contraste Contrast · compras Shopping and money · comida Eating out · direcciones Directions and transport · telefono Phone and messages · problemas Problems and apologies · conversacion Keeping a conversation going · trabajo Work and study · clima Weather · permiso Permission and rules · salud Health · otros Talking about others
+- `PATS = [{"c": "cortesia", "l": "a1", "es": "Comment vas-tu ? / Comment allez-vous ?", "en": "How are you?", "tip": "one short English note: when to use it, tu or vous, a trap", "v": [["pres", "French sentence", "English"], …]}, …]`
+  (`es` is the engine's name for the target language: it holds the French pattern.) Tense tags: pres present · imp imperative · fut future (futur simple or aller + infinitive) · perf passé composé · impf imparfait · cond conditional · subj subjunctive · pqp pluperfect. 5–7 patterns per category (about 180), 3–4 sentences each in different tenses where the pattern allows it naturally; level a1–b2 = the lowest level at which the pattern is taught.
+  Real everyday French, sentences you would actually say, each different from the others.
+
+## 5. Word builder: `wordbuilder.py` → `WB` (list of dicts)
+Two groups: `g="en"` English → French patterns (-tion, -ty → -té, -ous → -eux, -ic → -ique, -ism/-ist → -isme/-iste, -ment, -ly → -ment, -er/-or → -eur, prefixes, false friends) and `g="es"` French word families (feminine jobs -eur/-euse/-rice, -erie/-ier shops and people, -ette small things, in-/im-/dé- opposites, re- again, verb → noun -age/-ment/-ation, adjective → noun -esse/-té/-eur, adjective → adverb -ment).
+Model of one dict, with every field: `/tmp/claude-0/s/917490401066/scratchpad/wb.js` (Spanish data; copy the structure, never the content). `id` a short key, `t` title, `ex` one pair, `lv`, optional `adj=1` (adjectives), `mode="false"` only for the false friends if the model has it (copy how it does it), `use` = the end of the prompt «Use it …», `how` / `lim` / `sp` English paragraphs (how it works and WHY, limits, spelling and gender), `pts` 3–5 short points `"r|Rule: *example*"` (r rule, s spelling, g gender, w watch out, x never, t tip), `e` = lines `source | target | English | French sentence | its English | optional note`, with the changing part in [brackets]. 12–16 lines each.
+
+## 6. Synonyms and antonyms: `synonyms.py` → `SA = [["content", "happy, pleased", "a1", "adj", "heureux|joyeux", "triste|malheureux"], …]`
+word, English, level (a1–c1), adj / verb / noun / adv / prep, synonyms, antonyms (either may be ""). About 420 entries: a1 70, a2 100, b1 110, b2 80, c1 60. Adjectives in the masculine singular, nouns with their article, verbs in the infinitive. Only real equivalents a teacher would accept, at the learner's level or one above, commonest first, at most 5.
+
+## 7. Cheat sheets: `cheats.py` → `CH = {"<guide id>": {"mem": "…", "tips": ["…", "…"]}, …}` for the 18 ids of guides_1.py and guides_2.py
+`mem` = one memory aid in English, 25–60 words, with French examples in «…»; `tips` = 2–3 exam tips: how the point is tested or marked in the DELF / DALF and what to do.
+
+## 8. Grammar hub: `gram_<name>.py` → one dict per part of speech
+`D = {"guide": {"what": …, "rules": [{"t", "d", "ex", "exEn"}], "mistakes": [{"wrong", "right", "why"}]}, "items": [{…}]}`. One file each:
+`gram_noms`, `gram_articles`, `gram_pronoms`, `gram_determinants`, `gram_nombres`, `gram_adjectifs`, `gram_adverbes`, `gram_interjections`, `gram_prepositions`, `gram_conjonctions`, `gram_connecteurs`, `gram_pronominaux` (reflexive verbs).
+- `guide.what` 40–70 words, English; 9–11 `rules`, each with its WHY (30–70 words); 8 `mistakes` English speakers really make, `why` one line.
+- `items`, the most used first (your own judgement of everyday use): `w` the French word, `en` its meaning, `type` (a short English label, 4–12 different ones per file, so the learner can filter), `lvl` "A1"…"C2", `use` one or two English sentences (how it behaves, a trap, tu / vous, register), `ex` a natural everyday French sentence of our own, `exEn`. Optional `latam` = a Québec note (the key keeps the engine's name), only where Québec really differs.
+- Extra keys: nouns `g` ("m", "f", "mf", "m-pl", "f-pl") and `pl` (the plural), `w` without article; adjectives `w` = masculine singular, `fem` when it differs; pronominal verbs `w` = "se lever", `en` "to get up".
+- How many: noms 400, articles all (about 12–15), pronoms 80, determinants 60, nombres 90, adjectifs 160, adverbes 150, interjections 90, prepositions 90, conjonctions 80, connecteurs 110, pronominaux 120. Never pad with odd words: stop earlier if the everyday words run out.
+- «guillemets» for French words inside English text, straight apostrophes, a space before ? ! : ; in French.
+Check: `python3 tools/fr/check_gram.py <name>` prints OK.

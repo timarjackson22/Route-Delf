@@ -9,7 +9,8 @@ have = lambda part: os.path.exists(os.path.join(content.HERE, f"{lv}_{part}.py")
 def strs(o):
     if isinstance(o, str): yield o
     elif isinstance(o, dict):
-        for v in o.values(): yield from strs(v)
+        for k, v in o.items():
+            if k != "kw": yield from strs(v)       # kw = search keys, written without accents
     elif isinstance(o, (list, tuple)):
         for v in o: yield from strs(v)
 U = content.units(lv); R = content.load(lv + "_read")["R"] if have("read") else []

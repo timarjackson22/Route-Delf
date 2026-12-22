@@ -67,3 +67,5 @@ sub('if (pt[0] === "d" && pt.length === 2) {', 'if (false) { /* gustar-type verb
 sub('&& !(toks[i] in CFN) && i + 1 < ws.length && single(i + 1)', '&& !(toks[i] in CFN) && !TG[toks[i]] && i + 1 < ws.length && single(i + 1)')
 # French texts keep their own quotation marks « … »
 sub('{ t.nodeValue = t.nodeValue.replace(/«\\s?/g, "“").replace(/\\s?»/g, "”"); return false; }', 'return false; /* Route DELF: « … » are the quotation marks of the language */')
+
+sub("/^\\s*(Publicado por|Respuesta de|Posted by|Reply from)", "/^\\s*(Publi[ée]e? par|Réponse de|Posted by|Reply from)")

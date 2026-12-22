@@ -51,3 +51,10 @@ sub('pre + (/^[A-ZÁÉÍÓÚÑÀÂÇÈÊËÎÏÔÛÙŒÆ]/.test(f.from) ? f.to',
 # the task's own model sets how many linking words and tenses are expected (Writing page too, not only the shared grader)
 sub("    const A = wAnalyze(T, text);\n    const tb = resolveTB()", "    const A = wAnalyze(T, text); if (T.model) { const Am = wAnalyze(Object.assign({}, T, { model: \"\" }), T.model); A.E = Object.assign({}, A.E, { conn: Math.min(A.E.conn, Am.conn.length), tenses: Math.min(A.E.tenses, Am.tenses.length) }); }\n    const tb = resolveTB()")
 sub("for sentence-by-sentence corrections and a model answer.", "for a full correction of every sentence and an improved version of your text.")
+
+sub(".wsource { border-left", ".wsource p { white-space: pre-line } .wsource { border-left")
+# the exam counts «l'eau» and «c'est» as one word (a word = what stands between two spaces)
+s = s.replace("+/g) || [], wc = words.length, N = wnorm(text)", "+/g) || [], wc = frWc(text), N = wnorm(text)")
+sub("const informal = (N.match(/ (tu|te|t|toi|", "const informal = (N.match(/ (tu|te|t(?! (?:il|elle|on) )|toi|")
+# reports, articles and speeches at C1–C2 may never say «vous»: there, formal means no «tu»
+sub('informal >= 2 && formal === 0) && formal >= 1', 'informal >= 2 && formal === 0) && (formal >= 1 || (/^c/.test(T.lvl) && !informal))')

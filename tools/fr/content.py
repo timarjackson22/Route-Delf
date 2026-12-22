@@ -7,9 +7,9 @@ import os, runpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = ("a1", "a2", "b1", "b2", "c1", "c2")
 LESSONS = ORDER
-PRACTICE = ("a1",)
-PAPERS = ("a1", "a2", "b1", "b2")
-GUIDES = ()
+PRACTICE = ORDER
+PAPERS = ORDER
+GUIDES = (1, 2)
 _C = {}
 def load(name):
     if name not in _C: _C[name] = runpy.run_path(os.path.join(HERE, name + ".py"))
@@ -22,11 +22,24 @@ def read(): return [x for lv in PRACTICE for x in _per(lv, "read", "R")]
 def write(): return [dict(x, lvl=lv, source=x.get("source")) for lv in PRACTICE for x in _per(lv, "write", "W")]
 def roleplay(): return [dict(x, lvl=lv) for lv in PRACTICE for x in _per(lv, "roleplay", "RP")]
 def trans(): return {lv: {str(k): v for k, v in _per(lv, "trans", "TR").items()} for lv in PRACTICE}
+def strs(o):
+    """every text inside a piece of content, except the search keys (written without accents)"""
+    if isinstance(o, str): yield o
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            if k not in ("kw", "keys", "id"): yield from strs(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o: yield from strs(v)
+def other_texts():
+    """tasks, role-plays, translations, papers and guides: their words get a meaning too"""
+    return list(strs([write(), roleplay(), trans(), [load(lv + "_papers")["EXAMS"] for lv in PAPERS], [[s.get("e"), s.get("rows")] for g in guides() for s in g["sec"]]]))
 def guides(): return [g for n in GUIDES for g in load(f"guides_{n}")["G"]]
+GRAMMAR = True   # the Grammar hub (gram_*.py)
 def soon():
     """the addresses that stay «Coming in French»: everything not finished above (langpack.py closes them)"""
     L, X = [l for l in ORDER if l not in LESSONS], [l for l in ORDER if l not in PAPERS]
-    out = [r"leer-add", r"my-.*", r"verbos-reflexivos", r"gramatica", r"g-[a-z]+", r"recursos", r"esc", r"nivel", r"videos", r"video-.*", r"palabras?", r"palabra-.*", r"visual(\/.*)?", r"sinonimos", r"wordbuilder(\/.*)?", r"frases", r"plan", r"hoy"]
+    out = [r"leer-add", r"my-.*", r"esc", r"videos", r"video-.*", r"palabra"]
+    if not GRAMMAR: out += [r"verbos-reflexivos", r"gramatica", r"g-[a-z]+"]
     if not GUIDES: out += [r"guias", r"guia-.*", r"chuletas", r"chuleta-.*"]
     if not PAPERS: out += [r"examenes"]
     if X: out += [f"({'|'.join(X)})-examen.*"]

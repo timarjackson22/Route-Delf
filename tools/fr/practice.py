@@ -33,17 +33,19 @@ def rx(pat, new, mark):
     """the same with a regular expression; `mark` = text that shows it is done"""
     global s
     if new in s: return
-    if mark in s: pat = re.escape(new[:24]) + ".*?" + re.escape(new[-24:].rstrip("\n"))   # an older version of our own text
-    s, n = re.subn(pat, lambda m: new.rstrip("\n") if mark in m.group(0) else new, s, count=1, flags=re.S)
+    m0 = re.search(pat, s, flags=re.S)
+    if mark in s and not (m0 and mark in m0.group(0)): pat = re.escape(new[:24]) + ".*?" + re.escape(new[-24:].rstrip("\n"))   # an older version of our own text
+    s, n = re.subn(pat, lambda m: new if m.group(0).endswith("\n") else new.rstrip("\n"), s, count=1, flags=re.S)
     if not n: stop("engine pattern not found: " + pat[:90])
 
 # ---------------------------------------------------------------- 1. content checks
+MISS = []
 def need_words(where, sentences):
     miss = lexicon.missing(TG, sentences, NAMES)
-    if miss: stop(f"{where}: no meaning for " + "; ".join(f"{w} («{x}»)" for w, x in list(miss.items())[:12]))
+    if miss: MISS.append(f"{where}: no meaning for " + "; ".join(f"{w} («{x[:50]}»)" for w, x in list(miss.items())[:12]))
 
 READ = content.read()
-TG = lexicon.build(UNITS, READ)
+TG = lexicon.build(UNITS, READ, content.other_texts())
 ids = set()
 for x in READ:
     assert x["id"] not in ids, x["id"]; ids.add(x["id"])
@@ -79,8 +81,9 @@ for a, b in (('cl === "a1" ? frReach() : 99', 'frReach(cl)'), ('(cl === "a1" && 
              ("/^t:a1-(\\d+)$/", "/^t:([abc][12])-(\\d+)$/"), ('u = m && LV.a1 && LV.a1.units[+m[1]]; if (u) return "Unit " + (+m[1] + 1)', 'u = m && LV[m[1]] && LV[m[1]].units[+m[2]]; if (u) return (m[1] === "a1" ? "" : m[1].toUpperCase() + " ") + "Unit " + (+m[2] + 1)'),
              ("The DELF A1 writing paper has two parts in 30 minutes: a <b>form</b> to fill in, and a <b>message</b> of about 40 words. Write in", "' + FR_WLEAD[cur] + ' Write in")): s = s.replace(a, b)
 
-for part in ("engine_read.py", "engine_check.py", "engine_write.py", "engine_roleplay.py", "engine_trans.py", "engine_verbs.py", "engine_exam.py"):
+for part in ("engine_read.py", "engine_check.py", "engine_write.py", "engine_roleplay.py", "engine_trans.py", "engine_verbs.py", "engine_exam.py", "engine_guides.py", "engine_words.py", "engine_library.py", "engine_conj.py", "engine_grammar.py", "engine_mark.py"):
     exec(compile(open(os.path.join(HERE, part), encoding="utf-8").read(), part, "exec"))
 
+if MISS: stop(f"{len(MISS)} texts with words nobody explains (add them to <lv>_words.py):\n" + "\n".join(MISS))
 open(page, "w", encoding="utf-8").write(s)
 print(f"practice ({', '.join(content.PRACTICE)}): {len(READ)} texts · dictionary {len(TG)} forms" + ("" if s != s0 else " (already current)"))
