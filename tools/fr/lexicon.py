@@ -93,7 +93,7 @@ FIX = {"heures": ["heure", "noun", "o'clock; hours"], "marché": ["", "noun", "m
 
 WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿœŒ]+")
 import lexicon_more as _m
-ER += "\n" + _m.ER; NOUNS += "\n" + _m.NOUNS; ADJ += "\n" + _m.ADJ
+ER += "\n" + _m.ER; NOUNS += "\n" + _m.NOUNS; ADJ += "\n" + _m.ADJ; FIX.update(_m.FIX)
 
 def words(t): return WORD.findall(t)
 

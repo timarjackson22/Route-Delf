@@ -1,7 +1,7 @@
 # Route DELF · engine patches for Check yourself, Quick drill and the feedback on typed answers (run by practice.py)
 import grammar
 js = open(os.path.join(HERE, "engine.js"), encoding="utf-8").read()
-block = "/* ==FR-ENGINE== */\n  const FRX = " + dumps(grammar.tables(UNITS, READ)) + ";\n" + js + "  /* ==/FR-ENGINE== */\n"
+block = "/* ==FR-ENGINE== */\n  const FRX = " + dumps(grammar.tables(UNITS, READ)) + ";\n  const FR_TR = {};\n" + js + "  /* ==/FR-ENGINE== */\n"
 if "/* ==FR-ENGINE== */" in s:
     a = s.index("/* ==FR-ENGINE== */"); b = s.index("/* ==/FR-ENGINE== */\n", a) + len("/* ==/FR-ENGINE== */\n"); s = s[:a] + block + s[b:]
 else:
