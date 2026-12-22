@@ -21,16 +21,19 @@ the patches (each one stops the build if the engine text it expects has changed)
 - ✅ French dictionary for tap-a-word, Verbatim and the read-aloud voice switch: tools/fr/lexicon.py builds `TG` and
   dictdata/fr-en.json from the lessons' vocabulary, the glossaries, about 120 verbs and the little words. The build stops on a word
   without a meaning (names go in names.py). It replaces the 6,300-form Spanish `TG`; the Spanish expression bank is off.
+- ✅ Check yourself and Quick drill (engine_check.py + engine.js). Phase 1 left Spanish drills in Check yourself (papa / papá, stressed
+  syllables, tildes, «yo / tú» conjugation, Spanish exam texts in the chapter challenge); they are now French: sound pairs (tu / tout,
+  deux / douze, français / française), accents with the reason, misspellings, French persons. No syllable or stress drills: French always
+  stresses the last sounded syllable. Quick drill uses units 1…`frReach()` = the highest unit opened, so nothing is asked before it is taught.
 
 ## Open now
-Read & Listen (A1), lessons A1, Mastery, Check yourself (built from the lessons), lesson flashcards, the A1 exam guide, Profe's chat
+Quick drill, Read & Listen (A1), lessons A1, Mastery, Check yourself (built from the lessons), lesson flashcards, the A1 exam guide, Profe's chat
 and his Vocabulary practice, progress, settings, My mistakes.
 
 ## Closed («Coming in French») until their content is French
 | Module | Route | What it needs |
 |---|---|---|
 | A2, B1, B2, C1, C2 lessons | #a2-u1 … | units in tools/fr/<level>_part*.py |
-| Quick drill | #drill | its own exercises use Spanish words; switch them to the lessons' vocabulary |
 | Your own texts (paste, link, PDF, photos) | #leer-add | a full French–English dictionary |
 | Writing tasks | #escritura | French DELF writing tasks + the grader's French checks |
 | Grammar, verbs, guides, cheat sheets | #gramatica, #verbos, #guias | French reference pages; French conjugation data |

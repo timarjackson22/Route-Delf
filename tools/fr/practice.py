@@ -71,7 +71,8 @@ for c in ("A-Za-zÁÉÍÓÚÜÑáéíóúüñ", "A-Za-zÁÉÍÓÚÑáéíóúñ�
     add = UP + (LOW if "a-z" in c else "")
     s = re.sub(re.escape(c) + "(?![áéíóúüñ" + UP[0] + "])", c + add, s)
 
-exec(open(os.path.join(HERE, "engine_read.py"), encoding="utf-8").read())
+for part in ("engine_read.py", "engine_check.py"):
+    exec(compile(open(os.path.join(HERE, part), encoding="utf-8").read(), part, "exec"))
 
 open(page, "w", encoding="utf-8").write(s)
 print(f"A1 practice: {len(READ)} texts · dictionary {len(TG)} forms" + ("" if s != s0 else " (already current)"))

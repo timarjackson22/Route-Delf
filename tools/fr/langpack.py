@@ -129,7 +129,7 @@ if "==FR-SOON==" not in s:
     b = s.find("\n", s.find('const sh = document.getElementById("sheet")', a)) + 1
     s = s[:b] + GUARD + s[b:]
 SOON = '''<script>/* ==FR-SOON-DEF== */
-window.__frSoonRx = /^(leer-add|my-.*|escritura.*|verbos.*|verbo-\\d+|gramatica|g-[a-z]+|guias|guia-.*|recursos|esc|nivel|(a1|a2|b1|b2|c1|c2)-(mock|vocab|examen.*)|examenes|videos|video-.*|palabras?|palabra-.*|visual(\\/.*)?|sinonimos|wordbuilder(\\/.*)?|frases|chuletas|chuleta-.*|drill|plan)$/;
+window.__frSoonRx = /^(leer-add|my-.*|escritura.*|verbos.*|verbo-\\d+|gramatica|g-[a-z]+|guias|guia-.*|recursos|esc|nivel|(a1|a2|b1|b2|c1|c2)-(mock|vocab|examen.*)|examenes|videos|video-.*|palabras?|palabra-.*|visual(\\/.*)?|sinonimos|wordbuilder(\\/.*)?|frases|chuletas|chuleta-.*|plan)$/;
 window.__frSoon = function (h) {
   let soon = window.__frSoonRx.test(h);
   if (!soon && /^repaso-/.test(h)) soon = !/^repaso-(a1|a2|b1|b2|c1|c2|mine|u-.*)$/.test(h);
@@ -137,7 +137,7 @@ window.__frSoon = function (h) {
   const app = document.getElementById("app");
   app.innerHTML = '<div class="stack fr-soon"><p class="eyebrow">Route DELF</p><h1>Coming in French</h1>' +
     '<p>This part of the app is being written in French. Until it is ready this page stays closed, so everything you study here is French.</p>' +
-    '<p><b>Ready now:</b> the A1 lessons (vocabulary, grammar with the reasons, examples, dialogues and Mastery exercises), Read &amp; Listen, Check yourself, the lesson flashcards, the DELF A1 exam guide, and Profe’s chat.</p>' +
+    '<p><b>Ready now:</b> the A1 lessons (vocabulary, grammar with the reasons, examples, dialogues and Mastery exercises), Read &amp; Listen, the Quick drill, Check yourself, the lesson flashcards, the DELF A1 exam guide, and Profe’s chat.</p>' +
     '<p><a class="btn" href="#curso">Go to the lessons</a></p></div>';
   try { window.scrollTo(0, 0); } catch (e) {}
   return true;
