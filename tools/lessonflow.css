@@ -1,0 +1,118 @@
+/* word meanings */
+.lf-pop { position: fixed; z-index: 60; padding: 10px 12px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); animation: lfin .14s ease-out }
+@keyframes lfin { from { opacity: 0; transform: translateY(4px) } }
+.lf-pw { display: flex; align-items: center; gap: 8px } .lf-pw b { font-size: 1.1rem; color: var(--es-ink, #1d4fb8) } .lf-x { margin-left: auto; border: 0; background: none; color: var(--muted); font-size: 1rem; cursor: pointer }
+.lf-pm { margin: 4px 0 8px; font-size: .95rem; line-height: 1.4 } .lf-pr { display: flex; gap: 6px; flex-wrap: wrap }
+::highlight(lf-word) { background-color: color-mix(in srgb, #f6c344 55%, transparent) }
+#app [lang="es"], #app .es-w, #app .drsay, #app .sk-card2 { -webkit-tap-highlight-color: transparent }
+/* page mode: the lesson's own blocks, a screenful at a time (pages follow the content's structure; nothing is cut) */
+body.paged:not(.pg-measure) .pg-off { display: none !important }
+html:has(body.paged:not(.pg-measure)), body.paged:not(.pg-measure) { overflow: hidden; overscroll-behavior: none } /* page view: the screen itself never slides */
+body.paged:not(.pg-measure) #app { padding-bottom: 0 } body.paged #app .pg-tall { overflow-y: auto; overscroll-behavior: contain }
+body.paged #app > .stack { animation: none }
+body.paged #app > .stack.pg-in-r { animation: pgInR .26s cubic-bezier(.2,.7,.2,1) } body.paged #app > .stack.pg-in-l { animation: pgInL .26s cubic-bezier(.2,.7,.2,1) }
+@keyframes pgInR { from { opacity: .35; transform: translateX(18px) } } @keyframes pgInL { from { opacity: .35; transform: translateX(-18px) } }
+@media (prefers-reduced-motion: reduce) { body.paged #app > .stack.pg-in-r, body.paged #app > .stack.pg-in-l { animation: none } }
+body.paged:not(.pg-measure) #app .pg-first { margin-top: 0 !important } body.paged:not(.pg-measure) #app section.block.pg-first > .shead { margin-top: 0 }
+body.paged #app .jump { display: none } /* the page bar replaces the section buttons */
+.lf-nav { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 12; width: min(560px, calc(100% - 24px)); display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); box-shadow: 0 6px 24px rgba(20,40,80,.10); color: var(--ink) }
+.lf-nav button { flex: none; width: 44px; height: 44px; border-radius: 16px; border: 0; background: transparent; color: var(--cobalt); display: grid; place-items: center; cursor: pointer; padding: 0 }
+.lf-nav button:hover:not([disabled]) { background: color-mix(in srgb, var(--cobalt) 10%, transparent) } .lf-nav button[disabled] { color: var(--muted); opacity: .35; cursor: default }
+.lf-nav button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px }
+.lf-nav svg { width: 22px; height: 22px }
+.lf-mid { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 5px; align-items: center }
+.lf-lab { font-size: .8rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.lf-num { font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap }
+.lf-bar { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden } .lf-bar i { display: block; height: 100%; background: var(--cobalt); border-radius: 3px; transition: width .3s }
+.lf-hint { grid-column: 1 / -1; font-size: .72rem; color: var(--muted); animation: lfpulse 2.4s ease-in-out 3 } @keyframes lfpulse { 50% { opacity: .45 } }
+@media (prefers-reduced-motion: reduce) { .lf-hint { animation: none } .lf-bar i { transition: none } }
+body.paged.ra-on .lf-nav { display: none } /* while reading, the player's own arrows turn the pages */
+body.paged .tabbar { display: none !important } body.paged.tabs-peek .tabbar { display: flex !important } body.paged.tabs-peek .lf-nav { display: none }
+body.paged #lf-cont, .lf-cont { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 12; margin: 0; max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: .78rem; color: var(--muted); background: color-mix(in srgb, var(--surface) 85%, transparent); padding: 3px 12px; border-radius: 99px }
+body:not(.paged) #lf-cont, body.mastery-on #lf-cont, body.tabs-peek #lf-cont { display: none }
+body.paged #tabpeek { display: none !important } /* v424: it sat on the pager's edge (S24 screenshot 14 Dec); page view has its own controls */
+/* v261: Read aloud in the top bar — restored (v241 dropped these rules, so the button showed a bare, oversized icon). Same height as the other top buttons, solid colour so it stands out. */
+.nb-ra { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; min-width: 34px; padding: 0 12px 0 9px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #2f6bff, #1d4fe0); color: #fff; font: inherit; font-weight: 700; font-size: .8rem; line-height: 1; cursor: pointer; flex: none; white-space: nowrap; box-shadow: 0 2px 8px rgba(29, 79, 224, .35) }
+.nb-ra svg { width: 17px; height: 17px; flex: none } .nb-ra:active { transform: scale(.95) }
+.nb-ra.on { background: linear-gradient(180deg, #ffb020, #f08c00); color: #1b1300; box-shadow: 0 2px 8px rgba(240, 140, 0, .35) }
+.nb-ra-eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 14px; height: 13px; flex: none } .nb-ra-eq b { flex: 1; background: currentColor; border-radius: 1px; animation: nbeq 0.9s ease-in-out infinite } .nb-ra-eq b:nth-child(2) { animation-delay: -.3s } .nb-ra-eq b:nth-child(3) { animation-delay: -.6s }
+@keyframes nbeq { 0%, 100% { height: 30% } 50% { height: 100% } }
+@media (prefers-reduced-motion: reduce) { .nb-ra-eq b { animation: none; height: 70% } }
+.nb-ra + .nb-tools { margin-left: 6px }
+@media (max-width: 440px) { .nb-ra { width: 34px; padding: 0; gap: 0 } .nb-ra span { display: none } } /* phones: icon only, a circle like its neighbours */
+body.mastery-on #nb-ra { display: none !important }
+/* top-bar tools on lessons; Profe's floating button tucked away during lessons and drills */
+.nb-tools { display: inline-flex; gap: 6px; margin-left: auto; align-items: center } .nb-tools button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0 }
+.nb-tools svg { width: 20px; height: 20px } .nb-tools .nb-profe { font-weight: 800; color: #fff; background: var(--cobalt); border-color: transparent } .nb-tools button[aria-pressed="true"] { border-color: var(--cobalt) }
+body.lf-quiet #tutor-fab, body.lf-quiet .tutor-fab { display: none !important }
+body.lf-quiet.tabs-peek #tutor-fab:not([hidden]) { display: inline-flex !important } /* Profe comes back with the bottom menu */
+/* Mastery exercises full screen */
+#s-pra.m-full { position: fixed; inset: 0; z-index: 70; margin: 0; overflow-y: auto; background: var(--bg, #eef3f9); padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(30px + env(safe-area-inset-bottom, 0px)); max-width: none }
+#s-pra.m-full > * { max-width: 720px; margin-left: auto; margin-right: auto }
+.m-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px } .m-bar b { font-size: 1.05rem }
+body.mastery-on header.top, body.mastery-on .tabbar, body.mastery-on #tabpeek, body.mastery-on .lf-nav, body.mastery-on #ra-bar { display: none !important }
+body.mastery-on #s-pra .shead h2 { display: none }
+body.mastery-on { overflow: hidden } body.mastery-on #app, body.mastery-on main { visibility: hidden }
+#s-pra.m-full .shead { justify-content: flex-end } #s-pra.m-full .m-bar { position: sticky; top: 0; z-index: 2; padding: 6px 0; background: var(--bg, #eef3f9) }
+/* v316: the sticky bar is a full-width frosted strip (it covered only the middle; the card's top showed beside it) */
+#s-pra.m-full > .m-bar { max-width: none; width: auto; margin: calc(-10px - env(safe-area-inset-top, 0px)) -16px 12px; padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px; background: color-mix(in srgb, var(--bg, #eef3f9) 86%, transparent); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); box-shadow: 0 .5px 0 rgba(0,0,0,.12); justify-content: center }
+/* ---- design-system refinements (premium audit, 16 Nov 2026) ---- */
+/* word lists on wider screens: two columns of compact rows instead of one row stretched across the page */
+@media (min-width: 720px) {
+  #app table.vocab { display: block; border: 0; background: transparent }
+  #app table.vocab thead { display: block } #app table.vocab thead tr { display: flex; gap: 18px; padding: 0 4px 6px; border: 0; background: transparent }
+  #app table.vocab thead th { padding: 0; background: transparent; border: 0 } #app table.vocab thead th:empty { display: none }
+  #app table.vocab tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  #app table.vocab tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 48px }
+  #app table.vocab tbody td { border: 0 !important; padding: 8px 12px !important; width: auto !important } #app table.vocab tbody td.sp { padding: 0 !important }
+  #app table.vocab tbody tr.gp-now, #app table.vocab tbody tr.ra-now { border-color: var(--saffron) }
+}
+/* accessibility: level badges and labels meet 4.5:1 */
+.lvb2 { background: color-mix(in srgb, var(--lc) 72%, #000) }
+.here { background: #8a5a00; color: #fff }
+.pbadges > div:not(.on) { opacity: 1 } .pbadges > div:not(.on) > span:first-child { opacity: .45; filter: grayscale(1) } .pbadges > div:not(.on) b { color: var(--muted) } .pbadges small { color: var(--muted) !important }
+.tabbar a:not([aria-current="page"]) span { color: color-mix(in srgb, var(--tc, var(--muted)) 40%, var(--ink)) }
+.tabbar a[aria-current="page"] span { color: color-mix(in srgb, var(--tc, var(--cobalt)) 72%, #000) !important }
+:root[data-theme="dark"] .tabbar a[aria-current="page"] span, :root.dark .tabbar a[aria-current="page"] span { color: color-mix(in srgb, var(--tc, var(--cobalt)) 70%, #fff) !important }
+/* visible keyboard focus everywhere */
+#app :focus-visible, .lf-nav :focus-visible, header.top :focus-visible { outline: 2.5px solid var(--cobalt); outline-offset: 2px; border-radius: 6px }
+/* small text links in section heads get a full-size touch target (WCAG 2.5.8) */
+.shead > a.small { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 2px }
+/* end of the lesson, announced before the Mastery exercises */
+.lend { display: flex; gap: 14px; align-items: flex-start; padding: 18px 18px; border-radius: 18px; background: color-mix(in srgb, #2c7449 9%, var(--surface)); border: 1px solid color-mix(in srgb, #2c7449 28%, var(--line)) }
+.lend-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #2c7449; color: #fff; font-weight: 800 }
+.lend p { margin: 0 } .lend-k { font-size: .74rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: #22603b } .lend-t { margin-top: 2px !important; font-size: 1.02rem; font-weight: 600 } .lend-n { margin-top: 4px !important; color: var(--muted); font-size: .92rem }
+:root[data-theme="dark"] .lend-k { color: #7fd3a1 }
+/* v334: several conversations in a unit — one quiet card each (scene line + its own Play), same bubbles inside */
+.dlgcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r, 14px); padding: 14px 14px 16px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(16, 35, 63, .04) }
+.dlgcard .dlg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 10px }
+.dlgcard .dlg-c { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ink-2, var(--muted)); line-height: 1.35 }
+.dlgcard .dlg-head .btn { flex: none; white-space: nowrap }
+
+/* v343: conjugation tables carry the English of each form («soy · I am»); the Library's verb cards put it under the form */
+.cg-en { color: var(--muted, #6b7280); font-weight: 400; font-size: .86em; }
+.cg-en.ce { display: block; font-size: .78em; line-height: 1.25; margin-top: 1px; }
+th .cg-en { font-size: .82em; }
+/* fixed column widths: with auto layout the columns changed with the rows on screen, so page view split these tables
+   differently on each load (and a returning learner reopened on another page) */
+.tbl.cj:not(.tbl-stack) table { table-layout: fixed; width: 100%; }
+.tbl.cj:not(.tbl-stack) th:first-child { width: 26%; }
+.tbl.cj td:not(:first-child) { overflow-wrap: break-word; }
+.tbl.cj:not(.tbl-stack) th:first-child, .tbl.cj:not(.tbl-stack) td:first-child { font-size: .92em; }
+/* in a conjugation table the English sits on its own line under the form */
+.tbl.cj td .cg-en { display: block; font-size: .8em; line-height: 1.25; margin-top: 1px; }
+.tbl.cj td .cg-dot { display: none; }
+.tbl-stack.cj td .cg-en { grid-column: 2; margin-top: -8px; }
+
+/* v358: English under the Spanish in every table (cg-en from tblAugment); tables of forms get an English column + grouped header */
+.tbl.en2 td .cg-en { display: block; font-size: .8em; line-height: 1.25; margin-top: 2px; }
+.tbl.en2 td .cg-dot { display: none; }
+.tbl-stack.en2 td .cg-en { grid-column: 2; margin-top: -6px; }
+.tbl.tf td:nth-child(2) { color: var(--muted, #6b7280); font-style: italic; }
+.tbl.tf thead th.th-grp { text-align: center; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
+.tbl.tf thead th.th-en { font-style: normal; }
+
+/* v362: in page view the read-aloud player is one row (pages show where you are), so it takes no more room than the pager */
+body.paged #ra-player .rp-top { display: none }

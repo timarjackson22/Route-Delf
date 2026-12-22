@@ -1,0 +1,1852 @@
+{
+ "accent": {
+  "voice": "pending",
+  "why": "Settings › Spanish variety: Spain, Mexico, Panama, Colombia or any LatAm accent"
+ },
+ "ad-back": {
+  "voice": "complete",
+  "why": "adaptive practice: «back» / «atrás» by voice"
+ },
+ "ad-end": {
+  "voice": "complete",
+  "why": "«end the session» / «stop» in the drill"
+ },
+ "ad-fwd": {
+  "voice": "complete",
+  "why": "adaptive practice: «next» / «siguiente» by voice"
+ },
+ "ad-more": {
+  "voice": "pending",
+  "why": "end of a set of 10 in Profe's practice: start another 10"
+ },
+ "ad-new": {
+  "voice": "complete",
+  "why": "adaptive practice: «something new» / «yes» / «no» by voice"
+ },
+ "ad-next": {
+  "voice": "complete",
+  "why": "adaptive practice: «next» by voice"
+ },
+ "ad-show": {
+  "voice": "complete",
+  "why": "adaptive practice: «show me the answer» / «no sé» by voice"
+ },
+ "ad-skip": {
+  "voice": "complete",
+  "why": "adaptive practice: «skip» by voice"
+ },
+ "apk-later": {
+  "voice": "unsuitable",
+  "why": "dismiss the app-update banner"
+ },
+ "aw-back": {
+  "voice": "unsuitable",
+  "why": "read-aloud 'back to my place' button"
+ },
+ "badge-info": {
+  "voice": "unsuitable",
+  "why": "shows what a badge earned today means (tap target)"
+ },
+ "bk-auto": {
+  "voice": "unsuitable",
+  "why": "Settings › Backup: automatic backup on/off (a privacy setting, by tap)"
+ },
+ "bk-nothanks": {
+  "voice": "unsuitable",
+  "why": "one-time Home card after a fresh install: dismiss the restore offer"
+ },
+ "bk-save": {
+  "voice": "unsuitable",
+  "why": "bookmark save"
+ },
+ "ch-bm": {
+  "voice": "pending",
+  "why": "save a cheat sheet by voice"
+ },
+ "ch-bmf": {
+  "voice": "unsuitable",
+  "why": "show saved cheat sheets (filter)"
+ },
+ "ch-lv": {
+  "voice": "unsuitable",
+  "why": "filter chips on the cheat-sheet list"
+ },
+ "ch-print": {
+  "voice": "unsuitable",
+  "why": "printing needs the system print dialog"
+ },
+ "ch-qz": {
+  "voice": "unsuitable",
+  "why": "tap an answer in the cheat sheet's quick check"
+ },
+ "ch-view": {
+  "voice": "unsuitable",
+  "why": "switch the cheat sheet between A4 page and phone view"
+ },
+ "ch-zoom": {
+  "voice": "unsuitable",
+  "why": "zoom the A4 page preview"
+ },
+ "cr-audit-dl": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-brief": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-cell": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-csv": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-iss": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-out": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-pack": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-print": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-profe": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-reval": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-val": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cr-xlsx": {
+  "voice": "unsuitable",
+  "why": "admin curriculum dashboard control (not a learner action)"
+ },
+ "cst-st": {
+  "voice": "complete",
+  "why": "costs dashboard stage chips (Testing, Soft launch…): pressed by name through find.open, e.g. “tap Growth”"
+ },
+ "cue-add": {
+  "voice": "unsuitable",
+  "why": "Verbatim cue editing"
+ },
+ "cue-more": {
+  "voice": "unsuitable",
+  "why": "Verbatim cue editing"
+ },
+ "cue-say": {
+  "voice": "unsuitable",
+  "why": "listen to one cue (tap target)"
+ },
+ "cx-bi": {
+  "voice": "complete",
+  "why": "corrections card: Spanish + English voices explain («no entiendo» by voice)"
+ },
+ "cx-hear": {
+  "voice": "complete",
+  "why": "corrections card: hear the explanation («repite» by voice)"
+ },
+ "cx-next": {
+  "voice": "complete",
+  "why": "corrections card: next correction («siguiente» by voice)"
+ },
+ "cx-prev": {
+  "voice": "complete",
+  "why": "corrections card: previous correction (the call walks corrections one by one by voice)"
+ },
+ "dk-addrow": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-cancel": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-close": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-create": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-del": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-new": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-put": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-put-new": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-ren": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-ren-ok": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dk-rm": {
+  "voice": "unsuitable",
+  "why": "deck editor: creating, renaming and deleting decks needs typing and careful confirmation"
+ },
+ "dr-again": "drill.do",
+ "dr-b": "drill.do",
+ "dr-check": "drill.do",
+ "dr-m": "drill.do",
+ "dr-mic": {
+  "voice": "pending",
+  "why": "quick drill: answering drills by voice is the next step (Profe's own drills already work by voice)"
+ },
+ "dr-next": "drill.do",
+ "dr-pick": "drill.do",
+ "dr-play": "drill.do",
+ "dr-pp": "drill.do",
+ "dr-skip": "drill.do",
+ "dr-un": "drill.do",
+ "ex-again": {
+  "voice": "pending",
+  "why": "exam papers: the speaking paper already uses the microphone; answering exam questions by voice comes next"
+ },
+ "ex-ans": "exam.answer",
+ "ex-mic": {
+  "voice": "pending",
+  "why": "exam papers: the speaking paper already uses the microphone; answering exam questions by voice comes next"
+ },
+ "ex-next": {
+  "voice": "pending",
+  "why": "exam papers: the speaking paper already uses the microphone; answering exam questions by voice comes next"
+ },
+ "ex-play": "exam.play",
+ "ex-redonext": {
+  "voice": "pending",
+  "why": "My mistakes: Next after retrying a missed exam question in its own exam task"
+ },
+ "ex-reset": "exam.reset",
+ "ex-start": {
+  "voice": "pending",
+  "why": "exam papers: the speaking paper already uses the microphone; answering exam questions by voice comes next"
+ },
+ "ex-submit": "exam.submit",
+ "fc-again": {
+  "voice": "pending",
+  "why": "flashcards: 'again' by voice planned"
+ },
+ "fc-know": {
+  "voice": "pending",
+  "why": "flashcards: 'I know it' by voice planned"
+ },
+ "fc-new": {
+  "voice": "pending",
+  "why": "flashcards"
+ },
+ "fc-reset": {
+  "voice": "pending",
+  "why": "flashcards reset: needs confirmation"
+ },
+ "fc-rev": {
+  "voice": "pending",
+  "why": "flashcards: reviewing by voice (again / I know it) is planned"
+ },
+ "fc-shuffle": {
+  "voice": "pending",
+  "why": "flashcards"
+ },
+ "fr-cat": {
+  "voice": "unsuitable",
+  "why": "topic filter on the sentence patterns list"
+ },
+ "fr-lv": {
+  "voice": "unsuitable",
+  "why": "level filter on the sentence patterns list"
+ },
+ "fr-profe": {
+  "voice": "unsuitable",
+  "why": "opens Profe's sentence-pattern practice (voice: «practise sentence patterns» is not wired yet)"
+ },
+ "fr-q": {
+  "voice": "unsuitable",
+  "why": "search box"
+ },
+ "fr-tg": {
+  "voice": "unsuitable",
+  "why": "tense filter on the sentence patterns list"
+ },
+ "fx-say": {
+  "voice": "unsuitable",
+  "why": "listen to a correction (tap target)"
+ },
+ "g-lvl": {
+  "voice": "unsuitable",
+  "why": "grammar page filters and sorting"
+ },
+ "g-more": {
+  "voice": "unsuitable",
+  "why": "grammar page filters and sorting"
+ },
+ "g-test": {
+  "voice": "unsuitable",
+  "why": "grammar page filters and sorting"
+ },
+ "g-tog": {
+  "voice": "unsuitable",
+  "why": "grammar page filters and sorting"
+ },
+ "g-type": {
+  "voice": "unsuitable",
+  "why": "grammar page filters and sorting"
+ },
+ "goal": {
+  "voice": "pending",
+  "why": "daily goal setting"
+ },
+ "gp-next": {
+  "voice": "pending",
+  "why": "guide player controls: pause/resume by voice planned"
+ },
+ "gp-opt": {
+  "voice": "pending",
+  "why": "guide player controls: pause/resume by voice planned"
+ },
+ "gp-pause": {
+  "voice": "pending",
+  "why": "guide player controls: pause/resume by voice planned"
+ },
+ "gp-play": {
+  "voice": "pending",
+  "why": "guide player controls: pause/resume by voice planned"
+ },
+ "gp-prev": {
+  "voice": "pending",
+  "why": "guide player controls: pause/resume by voice planned"
+ },
+ "gp-stop": {
+  "voice": "pending",
+  "why": "guide player controls: pause/resume by voice planned"
+ },
+ "gtm-st": {
+  "voice": "unsuitable",
+  "why": "admin go-to-market model switch"
+ },
+ "hc-close": {
+  "voice": "pending",
+  "why": "today's session: close Profe's coaching review"
+ },
+ "hf-online": {
+  "voice": "unsuitable",
+  "why": "privacy consent must be given by touch"
+ },
+ "hf-tap": {
+  "voice": "unsuitable",
+  "why": "the tap-to-talk button of hands-free itself"
+ },
+ "hide-en": {
+  "voice": "pending",
+  "why": "hide English on lesson pages"
+ },
+ "hoy-morecards": {
+  "voice": "pending",
+  "why": "today's session: keep reviewing flashcards after the 10"
+ },
+ "hw-close": {
+  "voice": "pending",
+  "why": "Today's quest complete card: Close / See today's map"
+ },
+ "hx-close": {
+  "voice": "pending",
+  "why": "close the «Another session» chooser"
+ },
+ "hx-go": {
+  "voice": "pending",
+  "why": "start a bonus session with the chosen focus (Smart mix, Speaking, Listening & reading, Fix mistakes / Writing)"
+ },
+ "hx-open": {
+  "voice": "pending",
+  "why": "today's session done: open the «Another session» chooser"
+ },
+ "jump": {
+  "voice": "unsuitable",
+  "why": "in-page jump links"
+ },
+ "l-amb": {
+  "voice": "pending",
+  "why": "background sound (stream / birds / off): by voice could be added"
+ },
+ "l-cf": {
+  "voice": "unsuitable",
+  "why": "cue font chooser"
+ },
+ "l-close": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-cue": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-dcheck": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-dsay": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-en": "play.english",
+ "l-from": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-jump": {
+  "voice": "unsuitable",
+  "why": "in-page shortcut to a section of the same text (scrolling)"
+ },
+ "l-lf": {
+  "voice": "unsuitable",
+  "why": "reading font chooser"
+ },
+ "l-next": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-play": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-prev": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-rf": {
+  "voice": "unsuitable",
+  "why": "reading font chooser"
+ },
+ "l-rhythm": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-rk": {
+  "voice": "unsuitable",
+  "why": "type filter on the Reading list (like the level filter)"
+ },
+ "l-saysel": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-sent": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-text": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "l-word": {
+  "voice": "pending",
+  "why": "listening/reading item controls: play, pause, speed and English are covered by the playback commands where the reading player is used"
+ },
+ "lf-close": {
+  "voice": "pending",
+  "why": "lesson flow: close a word meaning"
+ },
+ "lf-end": {
+  "voice": "pending",
+  "why": "lesson flow: go to the end of the lesson"
+ },
+ "lf-more": {
+  "voice": "pending",
+  "why": "lesson flow: full dictionary entry"
+ },
+ "lf-say": {
+  "voice": "pending",
+  "why": "lesson flow: hear a word"
+ },
+ "lf-top": {
+  "voice": "pending",
+  "why": "lesson flow: go to the start of the lesson"
+ },
+ "lh-opts": {
+  "voice": "unsuitable",
+  "why": "headline options menu (rename/delete need typing)"
+ },
+ "lq-back": {
+  "voice": "unsuitable",
+  "why": "visual navigation helpers"
+ },
+ "lq-where": {
+  "voice": "unsuitable",
+  "why": "visual navigation helpers"
+ },
+ "m-close": {
+  "voice": "pending",
+  "why": "close the Mastery exercises and return to the lesson"
+ },
+ "mc": {
+  "voice": "unsuitable",
+  "why": "generic multiple-choice widget outside lessons"
+ },
+ "mic-close": {
+  "voice": "unsuitable",
+  "why": "microphone help dialogs (shown when the mic fails, so voice can't reach them)"
+ },
+ "mic-copy": {
+  "voice": "unsuitable",
+  "why": "microphone help dialogs (shown when the mic fails, so voice can't reach them)"
+ },
+ "mic-help": {
+  "voice": "unsuitable",
+  "why": "microphone help dialogs (shown when the mic fails, so voice can't reach them)"
+ },
+ "mic-retry": {
+  "voice": "unsuitable",
+  "why": "microphone help dialogs (shown when the mic fails, so voice can't reach them)"
+ },
+ "mic-safari": {
+  "voice": "unsuitable",
+  "why": "microphone help dialogs (shown when the mic fails, so voice can't reach them)"
+ },
+ "mic-test": {
+  "voice": "unsuitable",
+  "why": "microphone help dialogs (shown when the mic fails, so voice can't reach them)"
+ },
+ "mk-ai": {
+  "voice": "pending",
+  "why": "mock test: examiner's feedback from Profe's AI"
+ },
+ "mk-check": {
+  "voice": "pending",
+  "why": "mock test: check a writing/speaking answer"
+ },
+ "mk-mic": {
+  "voice": "pending",
+  "why": "mock test: speak the speaking task"
+ },
+ "mk-opt": {
+  "voice": "pending",
+  "why": "mock test Part 2: answer a reading/listening question (tap)"
+ },
+ "mk-play": {
+  "voice": "pending",
+  "why": "mock test: play the listening recording"
+ },
+ "mock-reset": {
+  "voice": "pending",
+  "why": "mock test reset: will need voice confirmation like exam reset"
+ },
+ "mp-ai": {
+  "voice": "unsuitable",
+  "why": "asks the AI for a detailed mock review"
+ },
+ "mp-go": {
+  "voice": "unsuitable",
+  "why": "mock test pages: back / next / overview"
+ },
+ "mp-k": {
+  "voice": "unsuitable",
+  "why": "mock test knowledge answer buttons"
+ },
+ "mp-reset": {
+  "voice": "unsuitable",
+  "why": "mock test: start again"
+ },
+ "mp-say": {
+  "voice": "unsuitable",
+  "why": "replays Profe's mock review"
+ },
+ "mx-go": {
+  "voice": "pending",
+  "why": "My mistakes: «Try again» replays the saved questions as they were first asked"
+ },
+ "my-clean": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-clean-save": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-del": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-import": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-q": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-rename": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-stop": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-tab": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-tr": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-trk": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "my-trsel": {
+  "voice": "unsuitable",
+  "why": "your own texts: importing, cleaning, renaming and deleting need typing or files"
+ },
+ "nb-add": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "nb-del": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "nb-forget": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "pa-note": {
+  "voice": "unsuitable",
+  "why": "note editing"
+ },
+ "pc-hear": {
+  "voice": "complete",
+  "why": "pronunciation check is itself voice-driven"
+ },
+ "pc-mic": {
+  "voice": "complete",
+  "why": "pronunciation check is itself voice-driven"
+ },
+ "pc-skip": {
+  "voice": "complete",
+  "why": "pronunciation check is itself voice-driven"
+ },
+ "pg-mode": {
+  "voice": "pending",
+  "why": "lesson flow: switch page/scroll view"
+ },
+ "pg-next": {
+  "voice": "pending",
+  "why": "lesson flow: next page"
+ },
+ "pg-prev": {
+  "voice": "pending",
+  "why": "lesson flow: previous page"
+ },
+ "pg-read": {
+  "voice": "pending",
+  "why": "lesson flow: read this page aloud"
+ },
+ "pg-tab": {
+  "voice": "pending",
+  "why": "switch Progress tabs by voice"
+ },
+ "pl-about": {
+  "voice": "unsuitable",
+  "why": "explanation sheet"
+ },
+ "pl-catchup": {
+  "voice": "pending",
+  "why": "catch up by voice: say 'change my study plan' for now"
+ },
+ "pl-copy": {
+  "voice": "unsuitable",
+  "why": "form editing: copy one day's windows"
+ },
+ "pl-day": {
+  "voice": "unsuitable",
+  "why": "calendar navigation: tap a day"
+ },
+ "pl-done": {
+  "voice": "pending",
+  "why": "mark a session done by voice"
+ },
+ "pl-gen": {
+  "voice": "unsuitable",
+  "why": "form: create the plan (Profe's setup does this after you say yes)"
+ },
+ "pl-mo": {
+  "voice": "unsuitable",
+  "why": "calendar navigation: previous/next month"
+ },
+ "pl-more": {
+  "voice": "pending",
+  "why": "reading player details (sentence jumps); pause/resume/speed/English are covered"
+ },
+ "pl-move": {
+  "voice": "pending",
+  "why": "move a session by voice"
+ },
+ "pl-oadd": {
+  "voice": "unsuitable",
+  "why": "form editing: add unavailable dates (Profe's setup covers this by voice)"
+ },
+ "pl-odel": {
+  "voice": "unsuitable",
+  "why": "form editing: remove unavailable dates"
+ },
+ "pl-part": {
+  "voice": "pending",
+  "why": "record partial minutes by voice"
+ },
+ "pl-play": "play.pause",
+ "pl-profe": "plan.setup",
+ "pl-replan": {
+  "voice": "pending",
+  "why": "replan by voice: say 'change my study plan' (plan.setup) for now"
+ },
+ "pl-review": {
+  "voice": "unsuitable",
+  "why": "form: review step (Profe's setup reads the summary aloud instead)"
+ },
+ "pl-start": {
+  "voice": "pending",
+  "why": "start a specific session by voice; 'open my study plan' then tap"
+ },
+ "pl-undo": {
+  "voice": "unsuitable",
+  "why": "undo marking a session"
+ },
+ "pl-view": "nav.plan",
+ "pl-wadd": {
+  "voice": "unsuitable",
+  "why": "form editing: add a time window (Profe's setup covers this by voice)"
+ },
+ "pl-wdel": {
+  "voice": "unsuitable",
+  "why": "form editing: remove a time window"
+ },
+ "pl-wk": {
+  "voice": "unsuitable",
+  "why": "calendar navigation: previous/next week"
+ },
+ "play-dlg": {
+  "voice": "unsuitable",
+  "why": "dialogue play buttons"
+ },
+ "pr-clear": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-conj": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-exit": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-lvl": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-mic": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-next": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-pat": {
+  "voice": "unsuitable",
+  "why": "starts sentence-pattern practice in Profe; spoken start not wired yet"
+ },
+ "pr-report": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-resume": {
+  "voice": "complete",
+  "why": "Opening Profe by voice lands on the practice icons; the parked exercise is one tap (v413)"
+ },
+ "pr-rp": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-rpnext": {
+  "voice": "pending",
+  "why": "finished role-play: go to the next situation"
+ },
+ "pr-skip": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-sp": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-syn": {
+  "voice": "pending",
+  "why": "starts the synonyms & antonyms practice in Profe; spoken start not wired yet"
+ },
+ "pr-type": {
+  "voice": "complete",
+  "why": "Profe's practice-type picker (role-plays / speaking tasks list)"
+ },
+ "pr-vocab": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers)"
+ },
+ "pr-wb": {
+  "voice": "pending",
+  "why": "starts Profe's Word Builder practice (chooser: the open list, any list, or a mix); spoken start not wired yet"
+ },
+ "pv-av": {
+  "voice": "unsuitable",
+  "why": "pronunciation of a word: tap targets"
+ },
+ "pv-col": {
+  "voice": "unsuitable",
+  "why": "pronunciation of a word: tap targets"
+ },
+ "pv-diag": {
+  "voice": "unsuitable",
+  "why": "shows mic diagnostics"
+ },
+ "pv-diag-copy": {
+  "voice": "unsuitable",
+  "why": "copy the mic diagnostics log"
+ },
+ "pv-lrnforget": {
+  "voice": "unsuitable",
+  "why": "erases what Profe remembers: a deliberate tap, not a voice command"
+ },
+ "pv-model-dl": {
+  "voice": "pending",
+  "why": "download Spanish speech recognition: could be offered by voice"
+ },
+ "pv-try": {
+  "voice": "unsuitable",
+  "why": "pronunciation of a word: tap targets"
+ },
+ "pv-vit-clear": {
+  "voice": "unsuitable",
+  "why": "clears the session vitals"
+ },
+ "pv-vit-copy": {
+  "voice": "unsuitable",
+  "why": "copies the session vitals"
+ },
+ "pv-vit-show": {
+  "voice": "unsuitable",
+  "why": "shows the session vitals"
+ },
+ "pv-vosk-dl": {
+  "voice": "unsuitable",
+  "why": "download the offline Ok Profe listener"
+ },
+ "px-back": {
+  "voice": "unsuitable",
+  "why": "'back to the question' jump button (visual)"
+ },
+ "px-dunno": "q.show",
+ "px-go": "lesson.quiz",
+ "px-next": "q.next",
+ "px-pick": "q.pick",
+ "px-prev": "q.prev",
+ "px-reset": {
+  "voice": "pending",
+  "why": "reset this practice: will need voice confirmation"
+ },
+ "px-restart": "q.restart",
+ "px-retry": {
+  "voice": "pending",
+  "why": "retry missed questions: say 'start the questions again' for now"
+ },
+ "px-review": {
+  "voice": "pending",
+  "why": "review links inside feedback"
+ },
+ "px-show": "q.show",
+ "px-skip": "q.skip",
+ "px-submit": "q.check",
+ "qc-pick": {
+  "voice": "pending",
+  "why": "answer a Check yourself question by voice (the end-of-lesson practice works by voice)"
+ },
+ "qc-show": {
+  "voice": "unsuitable",
+  "why": "reveal one inline answer"
+ },
+ "qd-f": {
+  "voice": "unsuitable",
+  "why": "skill focus chips on the Quick drill"
+ },
+ "qd-lv": {
+  "voice": "unsuitable",
+  "why": "level chips on the Quick drill; «quick drill» opens it and the level is a tap"
+ },
+ "ra-next": {
+  "voice": "pending",
+  "why": "read-aloud controls beyond start/pause/resume"
+ },
+ "ra-pp": {
+  "voice": "pending",
+  "why": "read-aloud controls beyond start/pause/resume"
+ },
+ "ra-prev": {
+  "voice": "pending",
+  "why": "read-aloud controls beyond start/pause/resume"
+ },
+ "ra-start": "lesson.read",
+ "ra-stop": {
+  "voice": "pending",
+  "why": "read-aloud controls beyond start/pause/resume"
+ },
+ "region": {
+  "voice": "pending",
+  "why": "Spain/Latin America setting"
+ },
+ "rem-ics": {
+  "voice": "unsuitable",
+  "why": "calendar file download"
+ },
+ "reset-ex": {
+  "voice": "pending",
+  "why": "reset an exercise: needs confirmation"
+ },
+ "reveal": {
+  "voice": "unsuitable",
+  "why": "tap to reveal"
+ },
+ "rl-ck": {
+  "voice": "pending",
+  "why": "ticking a checklist item in Read & Listen: tap the box (the list is read aloud by the player)"
+ },
+ "say": {
+  "voice": "unsuitable",
+  "why": "listen buttons next to words (tap targets)"
+ },
+ "sg-cancel": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: cancel"
+ },
+ "sg-close": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: close"
+ },
+ "sg-discard": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: discard"
+ },
+ "sg-forget": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: forget"
+ },
+ "sg-go": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: go"
+ },
+ "sg-keep": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: keep"
+ },
+ "sg-keys": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: keys"
+ },
+ "sg-open": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: open"
+ },
+ "sg-openex": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: openex"
+ },
+ "sg-pick": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: pick"
+ },
+ "sg-pv": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: pv"
+ },
+ "sg-pvclose": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: pvclose"
+ },
+ "sg-savekeys": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: savekeys"
+ },
+ "sg-yes": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: yes"
+ },
+ "sg-ytsearch": {
+  "voice": "pending",
+  "why": "Videos › Identify a song: ytsearch"
+ },
+ "show-ans": {
+  "voice": "unsuitable",
+  "why": "reveal answer in older widgets"
+ },
+ "sk-acc": {
+  "voice": "unsuitable",
+  "why": "skill drills: type an accented letter"
+ },
+ "sk-again": {
+  "voice": "pending",
+  "why": "skill drills: repeat the drill set"
+ },
+ "sk-check": {
+  "voice": "pending",
+  "why": "skill drills: check a typed/built answer"
+ },
+ "sk-claim": {
+  "voice": "pending",
+  "why": "skill drills: count a different correct translation"
+ },
+ "sk-coach-play": {
+  "voice": "pending",
+  "why": "skill drills: replay/stop Profe debrief"
+ },
+ "sk-coach-stop": {
+  "voice": "pending",
+  "why": "skill drills: replay/stop Profe debrief"
+ },
+ "sk-cut": {
+  "voice": "unsuitable",
+  "why": "skill drills: cut a word into syllables"
+ },
+ "sk-go": {
+  "voice": "pending",
+  "why": "skill drills: open the drills for a lesson part"
+ },
+ "sk-lv": {
+  "voice": "pending",
+  "why": "skill drills: change level on the drills hub"
+ },
+ "sk-m": {
+  "voice": "unsuitable",
+  "why": "skill drills: match pairs by tapping"
+ },
+ "sk-mic": {
+  "voice": "unsuitable",
+  "why": "skill drills: speak the sentence (uses the mic itself)"
+ },
+ "sk-next": {
+  "voice": "pending",
+  "why": "skill drills: next drill"
+ },
+ "sk-nomic": {
+  "voice": "pending",
+  "why": "skill drills: skip a speaking drill"
+ },
+ "sk-pick": {
+  "voice": "pending",
+  "why": "skill drills: choose an option"
+ },
+ "sk-play": {
+  "voice": "pending",
+  "why": "skill drills: replay the drill audio"
+ },
+ "sk-skip": {
+  "voice": "pending",
+  "why": "skill drills: skip a drill"
+ },
+ "sk-tile": {
+  "voice": "unsuitable",
+  "why": "skill drills: build a sentence from tiles"
+ },
+ "sk-un": {
+  "voice": "unsuitable",
+  "why": "skill drills: remove a tile"
+ },
+ "sp-grade": {
+  "voice": "complete",
+  "why": "DELE oral task steps; the task itself listens for spoken answers"
+ },
+ "sp-mono": {
+  "voice": "complete",
+  "why": "DELE oral task steps; the task itself listens for spoken answers"
+ },
+ "sp-nextq": {
+  "voice": "complete",
+  "why": "DELE oral task steps; the task itself listens for spoken answers"
+ },
+ "sp-ready": {
+  "voice": "complete",
+  "why": "DELE oral task steps; the task itself listens for spoken answers"
+ },
+ "sr-30": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-add": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-ahead": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-cram": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-flip": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-normal": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-rate": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-show": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sr-xnew": {
+  "voice": "pending",
+  "why": "flashcard grading by voice (again/hard/good/easy) is planned"
+ },
+ "sy-extra": {
+  "voice": "pending",
+  "why": "synonyms practice: practise again after everything due is done"
+ },
+ "sy-more": {
+  "voice": "pending",
+  "why": "synonyms practice: learn 10 more new words today"
+ },
+ "sy-show": {
+  "voice": "complete",
+  "why": "Profe's practice drills are already voice-driven (they listen for answers): «no sé» shows the answer"
+ },
+ "syn-az": {
+  "voice": "unsuitable",
+  "why": "Synonyms page: A–Z jump bar (screen only)"
+ },
+ "syn-lv": {
+  "voice": "pending",
+  "why": "synonyms & antonyms page: level filter"
+ },
+ "syn-open": {
+  "voice": "unsuitable",
+  "why": "Synonyms page: tap a word row to open it (screen only)"
+ },
+ "syn-pos": {
+  "voice": "unsuitable",
+  "why": "Synonyms page: kind of word chips (screen only)"
+ },
+ "syn-prac": {
+  "voice": "pending",
+  "why": "synonyms & antonyms page: open Profe's synonyms practice"
+ },
+ "syn-ra": {
+  "voice": "pending",
+  "why": "Synonyms page: read the list aloud (hands-free)"
+ },
+ "syn-ra-next": {
+  "voice": "pending",
+  "why": "Synonyms list reader: next word"
+ },
+ "syn-ra-play": {
+  "voice": "pending",
+  "why": "Synonyms list reader: play / pause"
+ },
+ "syn-ra-prev": {
+  "voice": "pending",
+  "why": "Synonyms list reader: previous word"
+ },
+ "syn-ra-rate": {
+  "voice": "pending",
+  "why": "Synonyms list reader: speed"
+ },
+ "syn-ra-x": {
+  "voice": "pending",
+  "why": "Synonyms list reader: stop"
+ },
+ "t-aitest": {
+  "voice": "unsuitable",
+  "why": "tests a saved AI key (settings)"
+ },
+ "t-ask": "profe.explain",
+ "t-chatmic": {
+  "voice": "unsuitable",
+  "why": "the mic in Profe's chat bar is itself a voice start; «Ok Profe» / «let's talk» already do this"
+ },
+ "t-check": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-chip": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-close": "profe.close",
+ "t-delmodel": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-dlmodel": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-en": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-engine": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-forgetgkey": {
+  "voice": "unsuitable",
+  "why": "removes the saved API key (settings)"
+ },
+ "t-forgetkey": {
+  "voice": "unsuitable",
+  "why": "removes the saved API key (settings)"
+ },
+ "t-forgetokey": {
+  "voice": "unsuitable",
+  "why": "removes the saved API key (settings)"
+ },
+ "t-forgetwkey": {
+  "voice": "unsuitable",
+  "why": "Profe › Settings › Clear listening: forget the Groq key"
+ },
+ "t-mic": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-ncancel": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-ndel": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-ndl": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-new": "profe.new",
+ "t-ntest": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-open": "profe.open",
+ "t-open-s": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-rate": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-remember": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-ret": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-savegkey": {
+  "voice": "unsuitable",
+  "why": "API key entry needs typing"
+ },
+ "t-savekey": {
+  "voice": "unsuitable",
+  "why": "API key entry needs typing"
+ },
+ "t-savemem": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-saveokey": {
+  "voice": "unsuitable",
+  "why": "API key entry needs typing"
+ },
+ "t-savewkey": {
+  "voice": "unsuitable",
+  "why": "Profe › Settings › Clear listening: save the Groq key (typed, not by voice)"
+ },
+ "t-say": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-speak": "practise.convo",
+ "t-stop": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-tab": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-task-end": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-voice": {
+  "voice": "unsuitable",
+  "why": "Profe panel buttons: Profe is driven by talking to it directly"
+ },
+ "t-whtest": {
+  "voice": "unsuitable",
+  "why": "Profe › Settings › Clear listening: test the Groq key"
+ },
+ "th-play": {
+  "voice": "pending",
+  "why": "theme vocabulary audio buttons"
+ },
+ "th-rep": {
+  "voice": "pending",
+  "why": "theme vocabulary audio buttons"
+ },
+ "tm-lv": {
+  "voice": "pending",
+  "why": "Topic mastery: show the topics of one level"
+ },
+ "toggle-done": {
+  "voice": "unsuitable",
+  "why": "mark a unit done (tap)"
+ },
+ "tts-settings": {
+  "voice": "unsuitable",
+  "why": "opens Android voice settings"
+ },
+ "ui-cue": {
+  "voice": "pending",
+  "why": "display setting"
+ },
+ "ui-fs": {
+  "voice": "pending",
+  "why": "display settings (theme, palette, text size): 'dark mode' by voice planned"
+ },
+ "ui-pal": {
+  "voice": "pending",
+  "why": "display settings (theme, palette, text size): 'dark mode' by voice planned"
+ },
+ "ui-rf": {
+  "voice": "pending",
+  "why": "reading font setting"
+ },
+ "ui-sfx": {
+  "voice": "pending",
+  "why": "sound effects setting"
+ },
+ "ui-theme": {
+  "voice": "pending",
+  "why": "display settings (theme, palette, text size): 'dark mode' by voice planned"
+ },
+ "upd-check": {
+  "voice": "unsuitable",
+  "why": "check for app updates"
+ },
+ "v-back5": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-catch": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-catch-x": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-cont": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-copyrep": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-deck": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-del": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-edit": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-f": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-loop": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-mood": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-more": {
+  "voice": "unsuitable",
+  "why": "opens the video page's option menu (its options have their own voice commands)"
+ },
+ "v-next": "video.next",
+ "v-open": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-play": {
+  "voice": "complete",
+  "why": "play / pause: «play the video», «pause»"
+ },
+ "v-rate": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-remove": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-rename": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-report": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-restore": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-ret-check": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-ret-mic": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-ret-profe": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-rm": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-seek": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-shadow": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-showhid": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "v-tapplay": {
+  "voice": "unsuitable",
+  "why": "shown only when the browser blocks autoplay: a real tap is what unblocks it"
+ },
+ "v-top": {
+  "voice": "unsuitable",
+  "why": "video page scroll helper"
+ },
+ "v-type": {
+  "voice": "unsuitable",
+  "why": "video library filter"
+ },
+ "v-undo": {
+  "voice": "unsuitable",
+  "why": "undo a removed video (tap toast)"
+ },
+ "v-vloop": {
+  "voice": "pending",
+  "why": "loop the whole video by voice"
+ },
+ "va-online": {
+  "voice": "pending",
+  "why": "redo captions with Google online"
+ },
+ "va-phone": {
+  "voice": "pending",
+  "why": "redo captions on the phone"
+ },
+ "va-redo": {
+  "voice": "unsuitable",
+  "why": "redo audio captions"
+ },
+ "va-start": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "va-stop": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-bclose": {
+  "voice": "unsuitable",
+  "why": "closes the call banner"
+ },
+ "vc-cam": {
+  "voice": "unsuitable",
+  "why": "camera needs a deliberate tap (privacy)"
+ },
+ "vc-catch": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-cc": {
+  "voice": "unsuitable",
+  "why": "captions toggle on the call screen"
+ },
+ "vc-close": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-credit": {
+  "voice": "unsuitable",
+  "why": "opens Anthropic billing in the browser"
+ },
+ "vc-cue": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-en": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-end": {
+  "voice": "complete",
+  "why": "in a call: «end the call» / «termina la llamada»"
+ },
+ "vc-free": {
+  "voice": "unsuitable",
+  "why": "switches the call to the free phone AI"
+ },
+ "vc-hide": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-kb": {
+  "voice": "complete",
+  "why": "call: type instead of speaking (the alternative to the voice itself)"
+ },
+ "vc-mute": {
+  "voice": "unsuitable",
+  "why": "muting is a deliberate tap: a muted mic can't hear a voice command to unmute"
+ },
+ "vc-open": {
+  "voice": "unsuitable",
+  "why": "the video-call button in Profe's header"
+ },
+ "vc-opt": {
+  "voice": "unsuitable",
+  "why": "call settings options; «only Spanish» / «explain in English» also work by voice"
+ },
+ "vc-rate": {
+  "voice": "complete",
+  "why": "in a call: «speak slower» / «más despacio» / «faster»"
+ },
+ "vc-rclose": {
+  "voice": "complete",
+  "why": "end-of-call card: close it (the card only appears after the call; nothing to say)"
+ },
+ "vc-report": {
+  "voice": "unsuitable",
+  "why": "copies the call report to the clipboard"
+ },
+ "vc-resume": {
+  "voice": "unsuitable",
+  "why": "the paused call's bubble: the mic is off while content plays"
+ },
+ "vc-retry": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vc-rhear": {
+  "voice": "complete",
+  "why": "end-of-call card: hear the summary («review my call» by voice)"
+ },
+ "vc-seek": {
+  "voice": "unsuitable",
+  "why": "tap a caption line to jump"
+ },
+ "vc-set": {
+  "voice": "unsuitable",
+  "why": "call settings sheet"
+ },
+ "vc-tap": {
+  "voice": "complete",
+  "why": "in a call: «stop» / «wait» / «espera» (and speaking, with interrupt by voice on)"
+ },
+ "vc-tsend": {
+  "voice": "complete",
+  "why": "call: send what was typed (speaking does the same)"
+ },
+ "vc-w": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vd-all": {
+  "voice": "pending",
+  "why": "picture dictionary: «hear them all» button (reads every label)"
+ },
+ "vd-close": {
+  "voice": "pending",
+  "why": "picture dictionary player: close"
+ },
+ "vd-deck": {
+  "voice": "pending",
+  "why": "picture dictionary: add the topic's words to a deck"
+ },
+ "vd-drill": {
+  "voice": "pending",
+  "why": "picture dictionary: open Quick drill on the Pictures focus"
+ },
+ "vd-next": {
+  "voice": "pending",
+  "why": "picture dictionary player: next word"
+ },
+ "vd-nlist": {
+  "voice": "pending",
+  "why": "Picture dictionary player: next list"
+ },
+ "vd-play": {
+  "voice": "pending",
+  "why": "picture dictionary player: play / pause «Hear them all»"
+ },
+ "vd-plist": {
+  "voice": "pending",
+  "why": "Picture dictionary player: previous list"
+ },
+ "vd-prev": {
+  "voice": "pending",
+  "why": "picture dictionary player: previous word"
+ },
+ "vd-rate": {
+  "voice": "pending",
+  "why": "picture dictionary player: speed"
+ },
+ "vd-rep": {
+  "voice": "pending",
+  "why": "Picture dictionary player: repeat the list two more times"
+ },
+ "vd-say": {
+  "voice": "pending",
+  "why": "picture dictionary label: tap to hear the word"
+ },
+ "vl-auto": {
+  "voice": "unsuitable",
+  "why": "song lyrics: line up from the video sound"
+ },
+ "vl-early": {
+  "voice": "unsuitable",
+  "why": "song lyrics sync: show lines half a second earlier"
+ },
+ "vl-late": {
+  "voice": "unsuitable",
+  "why": "song lyrics sync: show lines half a second later"
+ },
+ "vl-off": {
+  "voice": "unsuitable",
+  "why": "song lyrics: use YouTube/audio captions instead"
+ },
+ "vl-tap": {
+  "voice": "unsuitable",
+  "why": "song lyrics sync: tap when the first line is sung"
+ },
+ "voices": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vq": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vs-close": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "vs-try": {
+  "voice": "pending",
+  "why": "video page controls: pause/resume covered; captions and words by touch"
+ },
+ "w-again": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-ans": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-band": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-ct": {
+  "voice": "pending",
+  "why": "Word bank: theme filter chips"
+ },
+ "w-en": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-forms": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-hide-en": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-hide-known": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-inf": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-known": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-lvl": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-new": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-next": {
+  "voice": "pending",
+  "why": "Word bank player: next word"
+ },
+ "w-page": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-pg": {
+  "voice": "pending",
+  "why": "Word bank: previous / next 200 words"
+ },
+ "w-play": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-prev": {
+  "voice": "pending",
+  "why": "Word bank player: previous word"
+ },
+ "w-quiz": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-quiz-exit": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-rep": {
+  "voice": "unsuitable",
+  "why": "writing report detail"
+ },
+ "w-start": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-submit": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "w-type": {
+  "voice": "unsuitable",
+  "why": "writing tasks need typing"
+ },
+ "wb-choose": {
+  "voice": "pending",
+  "why": "Word Builder practice: back to the list chooser"
+ },
+ "wb-mix": {
+  "voice": "pending",
+  "why": "Word Builder practice: a mix of words already studied"
+ },
+ "wb-pick": {
+  "voice": "pending",
+  "why": "Word Builder practice: practise one list"
+ },
+ "wb-prac": {
+  "voice": "pending",
+  "why": "Word Builder page or list: open Profe's Word Builder practice on it"
+ },
+ "wb-ra": {
+  "voice": "pending",
+  "why": "Word Builder list: read the list aloud (word, meaning, example)"
+ },
+ "wb-ra-next": {
+  "voice": "pending",
+  "why": "Word Builder list reader: next word"
+ },
+ "wb-ra-play": {
+  "voice": "pending",
+  "why": "Word Builder list reader: pause / play"
+ },
+ "wb-ra-prev": {
+  "voice": "pending",
+  "why": "Word Builder list reader: previous word"
+ },
+ "wb-ra-rate": {
+  "voice": "pending",
+  "why": "Word Builder list reader: speed"
+ },
+ "wb-ra-x": {
+  "voice": "pending",
+  "why": "Word Builder list reader: stop"
+ },
+ "wb-show": {
+  "voice": "complete",
+  "why": "Word Builder practice: «no sé» / «show me the answer» by voice"
+ },
+ "wb-skip": {
+  "voice": "complete",
+  "why": "Word Builder practice: «skip» / «paso» skips the sentence step by voice"
+ },
+ "wod-save": {
+  "voice": "unsuitable",
+  "why": "save the word of the day (a tap target on Home)"
+ }
+}

@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+def vc = (System.getenv("VERSION_CODE") ?: "1") as Integer
+android {
+    namespace 'app.rutadele'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.rutadele'
+        minSdk 26
+        targetSdk 34
+        versionCode vc
+        versionName "1.0." + vc
+        ndk { abiFilters 'arm64-v8a' }  // modern phones only: keeps the download small
+    }
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword 'rutadele'
+            keyAlias 'rutadele'
+            keyPassword 'rutadele'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    packaging {
+        jniLibs { pickFirsts += ['**/libc++_shared.so'] }
+        resources { excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/*.kotlin_module'] }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+    // on-device AI (Profe) and offline translation
+    implementation 'com.google.mediapipe:tasks-genai:0.10.+'
+    // Gemma 4 and other .litertlm models (the newer on-device engine)
+    implementation 'com.google.ai.edge.litertlm:litertlm-android:0.19.1'  // pinned: 0.20+ is built for Java 25; CI uses JDK 21
+    implementation 'com.google.mlkit:translate:17.0.3'
+    // "Ok Profe": a small offline wake-word listener (Vosk, Apache 2.0); its Spanish model is downloaded when hands-free is switched on
+    implementation 'net.java.dev.jna:jna:5.13.0@aar'
+    implementation 'com.alphacephei:vosk-android:0.3.47@aar'
+}

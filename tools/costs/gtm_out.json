@@ -1,0 +1,924 @@
+{
+ "asof": "17 Nov 2026",
+ "note": "Planning model, not a forecast. Every number below is an assumption you can change; prices and benchmarks carry their source. Running costs come from the service costs model (tools/costs/costs.json, same growth stages).",
+ "benchmarks": [
+  {
+   "k": "Duolingo Super (individual)",
+   "v": "$83.99 / year",
+   "src": "https://www.dailyexcelsior.com/?p=2182000"
+  },
+  {
+   "k": "Babbel (12-month plan, US)",
+   "v": "$107.40 / year ($8.95 a month)",
+   "src": "https://copycatcafe.com/blog/babbel-cost"
+  },
+  {
+   "k": "DELE exam fee (Spain, 2026)",
+   "v": "€138 (A2) to €240 (C2)",
+   "src": "https://www.uv.es/uvweb/servicio-politica-linguistica/es/certificacion-idiomas/dele-espanol-1286003215548.html"
+  },
+  {
+   "k": "Paying share of monthly users (Duolingo, 2025)",
+   "v": "9.2%",
+   "src": "https://voxbooster.com/blog/duolingo-statistics-2026"
+  },
+  {
+   "k": "Google Play fee on subscriptions",
+   "v": "15% (10% service + 5% billing)",
+   "src": "https://adapty.io/blog/markdown/google-play-billing-changes-subscriptions-fees.md"
+  },
+  {
+   "k": "Average cost per install, Android",
+   "v": "$1.12 worldwide",
+   "src": "https://thesocialoutline.com/blog/mobile-app-cpi-benchmarks-2026"
+  }
+ ],
+ "options": [
+  {
+   "id": "pro",
+   "name": "Freemium + Ruta Pro subscription",
+   "pitch": "Lessons, drills and reading stay free; Pro unlocks unlimited Profe conversations and grading, full mock exams and offline audio.",
+   "price": "$9.99 a month or $69.99 a year (about 17% under Duolingo Super and 35% under Babbel's yearly plans)",
+   "who": "Self-study learners worldwide; the default channel (Google Play).",
+   "fee": 0.15,
+   "arppu_month": 7.1,
+   "arppu_note": "Assumes 70% choose yearly ($5.83 a month) and 30% monthly ($9.99).",
+   "pros": [
+    "Standard for the category, learners know it",
+    "Recurring revenue",
+    "Store handles payments, refunds and tax"
+   ],
+   "cons": [
+    "Needs many users: conversion is single-digit",
+    "Competes head-on with Duolingo and Babbel"
+   ]
+  },
+  {
+   "id": "pass",
+   "name": "DELE Exam Pass (one-off)",
+   "pitch": "3 months of everything, built around one exam date: full mock exams with timing, graded writing and speaking, a study plan to the day.",
+   "price": "$29.99 once (well under 25% of the exam fee itself)",
+   "who": "Candidates registered for a DELE session; peaks before the registration deadlines.",
+   "fee": 0.2,
+   "price_once": 29.99,
+   "buy_share": 0.03,
+   "pros": [
+    "Clear promise and deadline, easy to sell",
+    "Fits people who won't subscribe",
+    "Marketable to exam centres"
+   ],
+   "cons": [
+    "Seasonal revenue",
+    "One-off: no recurring income unless they move up a level"
+   ]
+  },
+  {
+   "id": "b2b",
+   "name": "Schools, academies and exam centres (B2B licence)",
+   "pitch": "Seats for language schools, universities and DELE exam centres, with the coverage dashboard as a teacher tool and class progress reports.",
+   "price": "$25 per student per year (minimum 30 seats), invoiced directly",
+   "who": "Instituto Cervantes-accredited centres, academies, universities, companies with Spanish-learning staff (Panama: Canal, logistics, tourism).",
+   "fee": 0.03,
+   "seat_year": 25,
+   "accounts": {
+    "soft": 0,
+    "launch": 3,
+    "growth": 12,
+    "mature": 30
+   },
+   "seats_per_account": 60,
+   "pros": [
+    "Higher, predictable contracts",
+    "No ad spend per user",
+    "The curriculum dashboard is a real differentiator"
+   ],
+   "cons": [
+    "Slow sales cycle",
+    "Needs teacher accounts, invoicing and support"
+   ]
+  },
+  {
+   "id": "local",
+   "name": "Regional pricing for Panama and Latin America",
+   "pitch": "The same Pro at a local price, marketed with Casco Viejo content, Panamanian Spanish and partnerships with schools and employers.",
+   "price": "$3.99 a month or $29.99 a year",
+   "who": "Learners in Panama and the region; expats; tourism and hospitality staff.",
+   "fee": 0.15,
+   "arppu_month": 2.8,
+   "pros": [
+    "Home-market advantage and local content",
+    "Cheaper users to acquire"
+   ],
+   "cons": [
+    "Lower revenue per user",
+    "Smaller market for Spanish-as-a-foreign-language"
+   ]
+  }
+ ],
+ "assumptions": {
+  "conversion": {
+   "low": 0.03,
+   "base": 0.06,
+   "high": 0.09,
+   "note": "Share of monthly active users paying for Pro. Duolingo reached 9.2% after years of tuning; a new app starts lower."
+  },
+  "paid_install_share": 0.5,
+  "cpi": 1.12,
+  "installs_per_registered": 1.0,
+  "new_users_share_per_year": {
+   "soft": 1.0,
+   "launch": 0.9,
+   "growth": 0.6,
+   "mature": 0.35
+  },
+  "paid_months": 9,
+  "cost_tier": "modest",
+  "people_year": {
+   "soft": 0,
+   "launch": 24000,
+   "growth": 90000,
+   "mature": 180000
+  },
+  "people_note": "Support, content review and a part-time marketer from launch; not the founders' own time."
+ },
+ "tiers": {
+  "cheap": {
+   "stages": [
+    {
+     "scenario": "low",
+     "conv": 0.03,
+     "rows": [
+      {
+       "id": "soft",
+       "name": "Soft launch",
+       "users": 1000,
+       "mau": 500,
+       "payers": 15,
+       "rev": {
+        "pro": 1086,
+        "pass": 360,
+        "b2b": 0,
+        "local_alt": 428,
+        "total": 1446
+       },
+       "cloud_share": 0.037,
+       "cost": {
+        "running": 898,
+        "running_all": 5866,
+        "running_cheap_all": 5866,
+        "quotes": 0,
+        "acquisition": 560,
+        "people": 0,
+        "total": 1458
+       },
+       "net": -12,
+       "net_all": -4980
+      },
+      {
+       "id": "launch",
+       "name": "Launch",
+       "users": 10000,
+       "mau": 4500,
+       "payers": 135,
+       "rev": {
+        "pro": 9777,
+        "pass": 3239,
+        "b2b": 4365,
+        "local_alt": 3856,
+        "total": 17381
+       },
+       "cloud_share": 0.077,
+       "cost": {
+        "running": 4600,
+        "running_all": 50643,
+        "running_cheap_all": 50643,
+        "quotes": 0,
+        "acquisition": 5040,
+        "people": 24000,
+        "total": 33640
+       },
+       "net": -16260,
+       "net_all": -62303
+      },
+      {
+       "id": "growth",
+       "name": "Growth",
+       "users": 50000,
+       "mau": 20000,
+       "payers": 600,
+       "rev": {
+        "pro": 43452,
+        "pass": 14395,
+        "b2b": 17460,
+        "local_alt": 17136,
+        "total": 75307
+       },
+       "cloud_share": 0.073,
+       "cost": {
+        "running": 17253,
+        "running_all": 224155,
+        "running_cheap_all": 224155,
+        "quotes": 0,
+        "acquisition": 16800,
+        "people": 90000,
+        "total": 124053
+       },
+       "net": -48746,
+       "net_all": -255647
+      },
+      {
+       "id": "mature",
+       "name": "Maturity",
+       "users": 100000,
+       "mau": 40000,
+       "payers": 1200,
+       "rev": {
+        "pro": 86904,
+        "pass": 28790,
+        "b2b": 43650,
+        "local_alt": 34272,
+        "total": 159344
+       },
+       "cloud_share": 0.083,
+       "cost": {
+        "running": 37860,
+        "running_all": 448040,
+        "running_cheap_all": 448040,
+        "quotes": 0,
+        "acquisition": 19600,
+        "people": 180000,
+        "total": 237460
+       },
+       "net": -78116,
+       "net_all": -488296
+      }
+     ]
+    },
+    {
+     "scenario": "base",
+     "conv": 0.06,
+     "rows": [
+      {
+       "id": "soft",
+       "name": "Soft launch",
+       "users": 1000,
+       "mau": 500,
+       "payers": 30,
+       "rev": {
+        "pro": 2173,
+        "pass": 360,
+        "b2b": 0,
+        "local_alt": 857,
+        "total": 2532
+       },
+       "cloud_share": 0.068,
+       "cost": {
+        "running": 1053,
+        "running_all": 5866,
+        "running_cheap_all": 5866,
+        "quotes": 0,
+        "acquisition": 560,
+        "people": 0,
+        "total": 1613
+       },
+       "net": 919,
+       "net_all": -3894
+      },
+      {
+       "id": "launch",
+       "name": "Launch",
+       "users": 10000,
+       "mau": 4500,
+       "payers": 270,
+       "rev": {
+        "pro": 19553,
+        "pass": 3239,
+        "b2b": 4365,
+        "local_alt": 7711,
+        "total": 27157
+       },
+       "cloud_share": 0.107,
+       "cost": {
+        "running": 6098,
+        "running_all": 50643,
+        "running_cheap_all": 50643,
+        "quotes": 0,
+        "acquisition": 5040,
+        "people": 24000,
+        "total": 35138
+       },
+       "net": -7980,
+       "net_all": -52526
+      },
+      {
+       "id": "growth",
+       "name": "Growth",
+       "users": 50000,
+       "mau": 20000,
+       "payers": 1200,
+       "rev": {
+        "pro": 86904,
+        "pass": 14395,
+        "b2b": 17460,
+        "local_alt": 34272,
+        "total": 118759
+       },
+       "cloud_share": 0.103,
+       "cost": {
+        "running": 23953,
+        "running_all": 224155,
+        "running_cheap_all": 224155,
+        "quotes": 0,
+        "acquisition": 16800,
+        "people": 90000,
+        "total": 130753
+       },
+       "net": -11993,
+       "net_all": -212195
+      },
+      {
+       "id": "mature",
+       "name": "Maturity",
+       "users": 100000,
+       "mau": 40000,
+       "payers": 2400,
+       "rev": {
+        "pro": 173808,
+        "pass": 28790,
+        "b2b": 43650,
+        "local_alt": 68544,
+        "total": 246248
+       },
+       "cloud_share": 0.113,
+       "cost": {
+        "running": 51272,
+        "running_all": 448040,
+        "running_cheap_all": 448040,
+        "quotes": 0,
+        "acquisition": 19600,
+        "people": 180000,
+        "total": 250872
+       },
+       "net": -4624,
+       "net_all": -401392
+      }
+     ]
+    },
+    {
+     "scenario": "high",
+     "conv": 0.09,
+     "rows": [
+      {
+       "id": "soft",
+       "name": "Soft launch",
+       "users": 1000,
+       "mau": 500,
+       "payers": 45,
+       "rev": {
+        "pro": 3259,
+        "pass": 360,
+        "b2b": 0,
+        "local_alt": 1285,
+        "total": 3619
+       },
+       "cloud_share": 0.098,
+       "cost": {
+        "running": 1208,
+        "running_all": 5866,
+        "running_cheap_all": 5866,
+        "quotes": 0,
+        "acquisition": 560,
+        "people": 0,
+        "total": 1768
+       },
+       "net": 1851,
+       "net_all": -2808
+      },
+      {
+       "id": "launch",
+       "name": "Launch",
+       "users": 10000,
+       "mau": 4500,
+       "payers": 405,
+       "rev": {
+        "pro": 29330,
+        "pass": 3239,
+        "b2b": 4365,
+        "local_alt": 11567,
+        "total": 36934
+       },
+       "cloud_share": 0.138,
+       "cost": {
+        "running": 7595,
+        "running_all": 50643,
+        "running_cheap_all": 50643,
+        "quotes": 0,
+        "acquisition": 5040,
+        "people": 24000,
+        "total": 36635
+       },
+       "net": 299,
+       "net_all": -42749
+      },
+      {
+       "id": "growth",
+       "name": "Growth",
+       "users": 50000,
+       "mau": 20000,
+       "payers": 1800,
+       "rev": {
+        "pro": 130356,
+        "pass": 14395,
+        "b2b": 17460,
+        "local_alt": 51408,
+        "total": 162211
+       },
+       "cloud_share": 0.134,
+       "cost": {
+        "running": 30652,
+        "running_all": 224155,
+        "running_cheap_all": 224155,
+        "quotes": 0,
+        "acquisition": 16800,
+        "people": 90000,
+        "total": 137452
+       },
+       "net": 24759,
+       "net_all": -168743
+      },
+      {
+       "id": "mature",
+       "name": "Maturity",
+       "users": 100000,
+       "mau": 40000,
+       "payers": 3600,
+       "rev": {
+        "pro": 260712,
+        "pass": 28790,
+        "b2b": 43650,
+        "local_alt": 102816,
+        "total": 333152
+       },
+       "cloud_share": 0.142,
+       "cost": {
+        "running": 64684,
+        "running_all": 448040,
+        "running_cheap_all": 448040,
+        "quotes": 0,
+        "acquisition": 19600,
+        "people": 180000,
+        "total": 264284
+       },
+       "net": 68868,
+       "net_all": -314488
+      }
+     ]
+    }
+   ],
+   "unit": {
+    "soft": {
+     "name": "Soft launch",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 0.978,
+     "cost_per_payer_month_all_cloud": 16.3,
+     "cost_per_payer_month": 2.82,
+     "contribution_month": 3.22,
+     "ltv": 28.96,
+     "cac": 18.67,
+     "ltv_cac": 1.6,
+     "payback_months": 5.8
+    },
+    "launch": {
+     "name": "Launch",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 0.938,
+     "cost_per_payer_month_all_cloud": 15.63,
+     "cost_per_payer_month": 1.15,
+     "contribution_month": 4.88,
+     "ltv": 43.96,
+     "cac": 20.74,
+     "ltv_cac": 2.1,
+     "payback_months": 4.2
+    },
+    "growth": {
+     "name": "Growth",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 0.934,
+     "cost_per_payer_month_all_cloud": 15.57,
+     "cost_per_payer_month": 0.99,
+     "contribution_month": 5.05,
+     "ltv": 45.42,
+     "cac": 23.33,
+     "ltv_cac": 1.9,
+     "payback_months": 4.6
+    },
+    "mature": {
+     "name": "Maturity",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 0.933,
+     "cost_per_payer_month_all_cloud": 15.56,
+     "cost_per_payer_month": 0.97,
+     "contribution_month": 5.07,
+     "ltv": 45.63,
+     "cac": 23.33,
+     "ltv_cac": 2.0,
+     "payback_months": 4.6
+    }
+   },
+   "breakeven": {
+    "low": 173600.0,
+    "base": 102400.0,
+    "high": 1000
+   }
+  },
+  "modest": {
+   "stages": [
+    {
+     "scenario": "low",
+     "conv": 0.03,
+     "rows": [
+      {
+       "id": "soft",
+       "name": "Soft launch",
+       "users": 1000,
+       "mau": 500,
+       "payers": 15,
+       "rev": {
+        "pro": 1086,
+        "pass": 360,
+        "b2b": 0,
+        "local_alt": 428,
+        "total": 1446
+       },
+       "cloud_share": 0.037,
+       "cost": {
+        "running": 33793,
+        "running_all": 50717,
+        "running_cheap_all": 5866,
+        "quotes": 1,
+        "acquisition": 560,
+        "people": 0,
+        "total": 34353
+       },
+       "net": -32907,
+       "net_all": -49831
+      },
+      {
+       "id": "launch",
+       "name": "Launch",
+       "users": 10000,
+       "mau": 4500,
+       "payers": 135,
+       "rev": {
+        "pro": 9777,
+        "pass": 3239,
+        "b2b": 4365,
+        "local_alt": 3856,
+        "total": 17381
+       },
+       "cloud_share": 0.077,
+       "cost": {
+        "running": 63097,
+        "running_all": 210635,
+        "running_cheap_all": 50643,
+        "quotes": 1,
+        "acquisition": 5040,
+        "people": 24000,
+        "total": 92137
+       },
+       "net": -74756,
+       "net_all": -222294
+      },
+      {
+       "id": "growth",
+       "name": "Growth",
+       "users": 50000,
+       "mau": 20000,
+       "payers": 600,
+       "rev": {
+        "pro": 43452,
+        "pass": 14395,
+        "b2b": 17460,
+        "local_alt": 17136,
+        "total": 75307
+       },
+       "cloud_share": 0.073,
+       "cost": {
+        "running": 165325,
+        "running_all": 752074,
+        "running_cheap_all": 224155,
+        "quotes": 1,
+        "acquisition": 16800,
+        "people": 90000,
+        "total": 272125
+       },
+       "net": -196818,
+       "net_all": -783566
+      },
+      {
+       "id": "mature",
+       "name": "Maturity",
+       "users": 100000,
+       "mau": 40000,
+       "payers": 1200,
+       "rev": {
+        "pro": 86904,
+        "pass": 28790,
+        "b2b": 43650,
+        "local_alt": 34272,
+        "total": 159344
+       },
+       "cloud_share": 0.083,
+       "cost": {
+        "running": 302694,
+        "running_all": 1371180,
+        "running_cheap_all": 448040,
+        "quotes": 1,
+        "acquisition": 19600,
+        "people": 180000,
+        "total": 502294
+       },
+       "net": -342950,
+       "net_all": -1411435
+      }
+     ]
+    },
+    {
+     "scenario": "base",
+     "conv": 0.06,
+     "rows": [
+      {
+       "id": "soft",
+       "name": "Soft launch",
+       "users": 1000,
+       "mau": 500,
+       "payers": 30,
+       "rev": {
+        "pro": 2173,
+        "pass": 360,
+        "b2b": 0,
+        "local_alt": 857,
+        "total": 2532
+       },
+       "cloud_share": 0.068,
+       "cost": {
+        "running": 34321,
+        "running_all": 50717,
+        "running_cheap_all": 5866,
+        "quotes": 1,
+        "acquisition": 560,
+        "people": 0,
+        "total": 34881
+       },
+       "net": -32348,
+       "net_all": -48745
+      },
+      {
+       "id": "launch",
+       "name": "Launch",
+       "users": 10000,
+       "mau": 4500,
+       "payers": 270,
+       "rev": {
+        "pro": 19553,
+        "pass": 3239,
+        "b2b": 4365,
+        "local_alt": 7711,
+        "total": 27157
+       },
+       "cloud_share": 0.107,
+       "cost": {
+        "running": 67894,
+        "running_all": 210635,
+        "running_cheap_all": 50643,
+        "quotes": 1,
+        "acquisition": 5040,
+        "people": 24000,
+        "total": 96934
+       },
+       "net": -69777,
+       "net_all": -212517
+      },
+      {
+       "id": "growth",
+       "name": "Growth",
+       "users": 50000,
+       "mau": 20000,
+       "payers": 1200,
+       "rev": {
+        "pro": 86904,
+        "pass": 14395,
+        "b2b": 17460,
+        "local_alt": 34272,
+        "total": 118759
+       },
+       "cloud_share": 0.103,
+       "cost": {
+        "running": 184324,
+        "running_all": 752074,
+        "running_cheap_all": 224155,
+        "quotes": 1,
+        "acquisition": 16800,
+        "people": 90000,
+        "total": 291124
+       },
+       "net": -172365,
+       "net_all": -740114
+      },
+      {
+       "id": "mature",
+       "name": "Maturity",
+       "users": 100000,
+       "mau": 40000,
+       "payers": 2400,
+       "rev": {
+        "pro": 173808,
+        "pass": 28790,
+        "b2b": 43650,
+        "local_alt": 68544,
+        "total": 246248
+       },
+       "cloud_share": 0.113,
+       "cost": {
+        "running": 337631,
+        "running_all": 1371180,
+        "running_cheap_all": 448040,
+        "quotes": 1,
+        "acquisition": 19600,
+        "people": 180000,
+        "total": 537231
+       },
+       "net": -290983,
+       "net_all": -1324531
+      }
+     ]
+    },
+    {
+     "scenario": "high",
+     "conv": 0.09,
+     "rows": [
+      {
+       "id": "soft",
+       "name": "Soft launch",
+       "users": 1000,
+       "mau": 500,
+       "payers": 45,
+       "rev": {
+        "pro": 3259,
+        "pass": 360,
+        "b2b": 0,
+        "local_alt": 1285,
+        "total": 3619
+       },
+       "cloud_share": 0.098,
+       "cost": {
+        "running": 34848,
+        "running_all": 50717,
+        "running_cheap_all": 5866,
+        "quotes": 1,
+        "acquisition": 560,
+        "people": 0,
+        "total": 35408
+       },
+       "net": -31789,
+       "net_all": -47659
+      },
+      {
+       "id": "launch",
+       "name": "Launch",
+       "users": 10000,
+       "mau": 4500,
+       "payers": 405,
+       "rev": {
+        "pro": 29330,
+        "pass": 3239,
+        "b2b": 4365,
+        "local_alt": 11567,
+        "total": 36934
+       },
+       "cloud_share": 0.138,
+       "cost": {
+        "running": 72692,
+        "running_all": 210635,
+        "running_cheap_all": 50643,
+        "quotes": 1,
+        "acquisition": 5040,
+        "people": 24000,
+        "total": 101732
+       },
+       "net": -64798,
+       "net_all": -202741
+      },
+      {
+       "id": "growth",
+       "name": "Growth",
+       "users": 50000,
+       "mau": 20000,
+       "payers": 1800,
+       "rev": {
+        "pro": 130356,
+        "pass": 14395,
+        "b2b": 17460,
+        "local_alt": 51408,
+        "total": 162211
+       },
+       "cloud_share": 0.134,
+       "cost": {
+        "running": 203323,
+        "running_all": 752074,
+        "running_cheap_all": 224155,
+        "quotes": 1,
+        "acquisition": 16800,
+        "people": 90000,
+        "total": 310123
+       },
+       "net": -147912,
+       "net_all": -696662
+      },
+      {
+       "id": "mature",
+       "name": "Maturity",
+       "users": 100000,
+       "mau": 40000,
+       "payers": 3600,
+       "rev": {
+        "pro": 260712,
+        "pass": 28790,
+        "b2b": 43650,
+        "local_alt": 102816,
+        "total": 333152
+       },
+       "cloud_share": 0.142,
+       "cost": {
+        "running": 372568,
+        "running_all": 1371180,
+        "running_cheap_all": 448040,
+        "quotes": 1,
+        "acquisition": 19600,
+        "people": 180000,
+        "total": 572168
+       },
+       "net": -239015,
+       "net_all": -1237627
+      }
+     ]
+    }
+   ],
+   "unit": {
+    "soft": {
+     "name": "Soft launch",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 8.453,
+     "cost_per_payer_month_all_cloud": 140.88,
+     "cost_per_payer_month": 94.97,
+     "contribution_month": -88.93,
+     "ltv": -800.4,
+     "cac": 18.67,
+     "ltv_cac": -42.9,
+     "payback_months": null
+    },
+    "launch": {
+     "name": "Launch",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 3.901,
+     "cost_per_payer_month_all_cloud": 65.01,
+     "cost_per_payer_month": 18.61,
+     "contribution_month": -12.58,
+     "ltv": -113.18,
+     "cac": 20.74,
+     "ltv_cac": -5.5,
+     "payback_months": null
+    },
+    "growth": {
+     "name": "Growth",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 3.134,
+     "cost_per_payer_month_all_cloud": 52.23,
+     "cost_per_payer_month": 10.89,
+     "contribution_month": -4.85,
+     "ltv": -43.67,
+     "cac": 23.33,
+     "ltv_cac": -1.9,
+     "payback_months": null
+    },
+    "mature": {
+     "name": "Maturity",
+     "net_arppu": 6.03,
+     "cost_per_mau_month_all_cloud": 2.857,
+     "cost_per_payer_month_all_cloud": 47.61,
+     "cost_per_payer_month": 9.6,
+     "contribution_month": -3.57,
+     "ltv": -32.09,
+     "cac": 23.33,
+     "ltv_cac": -1.4,
+     "payback_months": null
+    }
+   },
+   "breakeven": {
+    "low": null,
+    "base": null,
+    "high": 180700.0
+   }
+  }
+ }
+}
