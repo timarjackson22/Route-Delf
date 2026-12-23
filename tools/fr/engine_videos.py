@@ -15,9 +15,9 @@ if _a in s:
     _i = s.index(_a); _i = s.rindex("  // 18 Nov 2026: the library is rationed", 0, _i); s = s[:_i] + "  /* ==FR-VIDEOS== */\n" + s[s.index(_b, _i):]
 _i = s.index("  /* ==FR-VIDEOS== */\n"); _j = s.index(_b, _i)
 s = s[:_i] + """  /* ==FR-VIDEOS== */
-  // tools/fr/videos.py: id, category, level, title, channel, seconds, note, words for the topic. Long ones play their first 4 minutes («Whole video» plays the rest)
+  // tools/fr/videos.py: id, category, level, title, channel, seconds, note, words for the topic, lyrics number (songs; the others have French subtitles in the picture). Long ones play their first 4 minutes («Whole video» plays the rest)
   const VTASKS = """ + dumps(_V.TASKS) + """;
-  """ + dumps(_L) + """.forEach(([yt, cat, lvl, t, ch, len, note, ws]) => { const v = { yt, cat, lvl, t, ch, len, note, ws, q: [], clip: cat === "dele" || len <= 330 ? null : [0, VCLIP] }; VID_ALL.push(v); VID_START.push(v); });
+  """ + dumps(_L) + """.forEach(([yt, cat, lvl, t, ch, len, note, ws, lrc]) => { const v = { yt, cat, lvl, t, ch, len, note, ws, lrc, q: [], clip: len <= 330 ? null : [0, VCLIP] }; VID_ALL.push(v); VID_START.push(v); });
   const vWordsHTML = (v) => (!v.ws ? "" : '<details class="block vbefore"><summary><b>Before you watch:</b> ' + v.ws.length + ' words for this topic</summary><ul class="vcaught">' + v.ws.map((w) => "<li>" + sayBtn(w[0]) + '<span class="vw"><b lang="fr">' + esc(w[0]) + "</b><small>" + esc(w[1]) + "</small></span></li>").join("") + '</ul><p class="small muted">Useful words for the subject; not every one is said in the video.</p><button class="btn small" data-act="v-wdeck">' + IC("cards") + " Add to flashcards</button></details>");
   const vTasksHTML = (v) => { const T = VTASKS[v.cat]; if (!T || v.mine) return ""; const en = /^[AB]1|A2/.test(v.lvl || "");
     return '<section class="block"><div class="shead"><h2>While you watch</h2></div><ol class="vtasks">' + T.map((x) => '<li><span lang="fr">' + esc(x[0]) + "</span>" + (en ? '<small class="muted">' + esc(x[1]) + "</small>" : "") + '</li>').join("") + '</ol><p class="small muted">Open questions: there is no answer key. Say or write your answers below, and ask Profe to review them.</p></section>'; };
@@ -30,11 +30,11 @@ if 'id="fr-videos-css"' not in s:
     s = s.replace("</head>", '<style id="fr-videos-css">.vbefore > summary { cursor: pointer; padding: 4px 0 } .vtasks { margin: 8px 0; padding-left: 1.3em; display: grid; gap: 8px } .vtasks small { display: block } .vsec > summary { flex-wrap: nowrap }</style>\n</head>', 1)
 # the hub
 sub('const vLenTxt = (v, d) => { const L = d && d.len; return L ? mmss(L) : v.clip ? "up to 4 min" : ""; };', 'const vLenTxt = (v, d) => { const L = v.len || (d && d.len); return L ? mmss(L) : ""; };')
-sub('"Short clips of real French: conversations, interviews, news, weather, sport, music and podcasts. Watch, then practise."', '"Real French from France, Québec, Belgium and Africa: dialogues, interviews, culture, news, weather, sport, music and podcasts. Watch, then practise."')
+sub('"Short clips of real French: conversations, interviews, news, weather, sport, music and podcasts. Watch, then practise."', '"A short list you can read along with: dialogues, interviews and stories with French subtitles in the picture, and songs with their lyrics in time. Watch, then practise."')
 sub('"</button>", "Ver y practicar")', '"</button>", "Regarder et pratiquer")')
-sub('["A1", "A2", "B1", "B2", "C1"].map((l) => chip("l", l, l))', '["A1", "A2", "B1", "B2", "C1", "C2"].map((l) => chip("l", l, l))')
-sub("Clips play from YouTube inside the app, 4 minutes at most; any video that can\\'t play in the app is taken off the list. Levels are estimates. Captions come from YouTube.", "Videos play from YouTube inside the app; long ones play their first 4 minutes, with a button for the whole video. Any video that can\\'t play in the app is taken off the list, and some are not available in every country. Levels are estimates. Subtitles come from YouTube.")
-rx(r'card\(\{ ic: "video", c: "#d93a62", wide: true, t: "Videos", href: "#videos", sub: .*?\}\) \+', 'card({ ic: "video", c: "#d93a62", wide: true, t: "Videos", href: "#videos", sub: VID_START.length + " real French videos, A1 to C2" + (watched ? " · " + watched + " watched" : ""), extra: thumbs, go: "Watch" }) +', 'sub: VID_START.length + " real French videos')
+sub('["A1", "A2", "B1", "B2", "C1"].map((l) => chip("l", l, l))', '["A1", "A2", "B1", "B2", "C1", "C2"].filter((l) => VID_START.some((v) => v.lvl === l)).map((l) => chip("l", l, l))')
+sub("Clips play from YouTube inside the app, 4 minutes at most; any video that can\\'t play in the app is taken off the list. Levels are estimates. Captions come from YouTube.", "Videos play from YouTube inside the app; long ones play their first 4 minutes, with a button for the whole video. Any video that can\\'t play in the app is taken off the list, and some are not available in every country. Levels are estimates.")
+rx(r'card\(\{ ic: "video", c: "#d93a62", wide: true, t: "Videos", href: "#videos", sub: .*?\}\) \+', 'card({ ic: "video", c: "#d93a62", wide: true, t: "Videos", href: "#videos", sub: VID_START.length + " French videos with subtitles or lyrics" + (watched ? " · " + watched + " watched" : ""), extra: thumbs, go: "Watch" }) +', 'sub: VID_START.length + " French videos with subtitles')
 # the page of one video
 sub("""(v.clip ? '<span class="muted">Clip: ' + mmss(v.clip[0]) + "–" + mmss(v.clip[1]) + "</span> " : "")""", """(v.clip ? '<span class="muted">Clip: ' + mmss(v.clip[0]) + "–" + mmss(Math.min(v.clip[1], v.len || 1e9)) + '</span> <button class="btn small" data-act="v-whole">Whole video' + (v.len ? " (" + mmss(v.len) + ")" : "") + "</button> " : "")""")
 sub(""""</button></p>" + "</div>" +\n      '<div class="vframe">""", """"</button></p>" + "</div>" + vWordsHTML(v) +\n      '<div class="vframe">""")
@@ -111,3 +111,21 @@ sub("/\\b(live|en vivo|en directo|concierto|concert|unplugged|ac[uú]stic[oa]? (
 sub("(official (music )?video|video oficial|videoclip|clip oficial|v[ií]deo oficial)", "(official (music )?video|clip officiel|vid[ée]oclip|vid[ée]o officielle|\\bclip\\b)")
 sub("/(lyric|letra|lyrics)/.test(t)", "/(lyric|paroles)/.test(t)")
 sub("/(official audio|audio oficial|\\baudio\\b|visualizer|visualizador)/", "/(official audio|audio officiel|\\baudio\\b|visualizer)/")
+
+# subtitles: nothing on top of the ones in the picture, nor on top of the lyrics window
+sub('cc_load_policy: 1, cc_lang_pref: "fr"', '...(v.mine || v.pv ? { cc_load_policy: 1 } : {}), cc_lang_pref: "fr"')
+sub("""      vcState("app"); return; }\n    let hit = vcCache""", """      { const v0 = vFind(id); vcState(v0 && !v0.mine && !v0.pv && !v0.lrc ? "pic" : "app"); } return; }\n    let hit = vcCache""")
+# lyrics: the library's songs use the version checked against that very video (videos.py, LYRICS); any other song, the version nearest in length
+sub("const Q = vlQueries(id); if (!Q.length) return null; const v = vFind(id) || {};", """const Q = vlQueries(id); if (!Q.length) return null; const v = vFind(id) || {};
+    if (v.lrc) try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 7000), r = await fetch("https://lrclib.net/api/get/" + v.lrc, { signal: ac.signal }); clearTimeout(tm); const x = r.ok ? await r.json() : null, lines = x ? vlParse(x.syncedLyrics) : [];
+      if (lines.length > 4) return { src: v.lrc, track: x.trackName, artist: x.artistName, dur: x.duration, lines, off: 0, guessed: false, at: Date.now() }; } catch (e) { pvl("checked lyrics not reached: " + e); }""")
+sub("let x = vlGet(id); if (!x) await vlLen();", "let x = vlGet(id); { const v0 = vFind(id); if (x && v0 && v0.lrc && x.src !== v0.lrc) x = null; } /* saved before the lyrics were checked */ if (!x) await vlLen();")
+# the word being sung: about 0.3 s a syllable from the start of its line, never spread over the music that follows
+sub("tot = ws.reduce((a, b) => a + b.length + 1, 0), dur = Math.max(0.5, (e - c.s) * 0.85); let acc = 0;\n      const words = ws.map((w) => { const t = c.s + (dur * acc) / tot; acc += w.length + 1; return { t, w }; });",
+    "tot = ws.reduce((a, b) => a + frSylN(b), 0), dur = Math.max(0.5, Math.min((e - c.s) * 0.92, Math.max(1.2, tot * 0.3))); let acc = 0;\n      const words = ws.map((w) => { const t = c.s + (dur * acc) / Math.max(1, tot); acc += frSylN(w); return { t, w }; });")
+sub("  function vcSentences(cues, en, kind) {", """  // syllables of a French word, roughly: groups of vowels, without the silent e at the end\n  const frSylN = (w) => { const x = String(w).toLowerCase().replace(/[^a-zà-ÿœ]/g, ""); if (!x) return 0; const n = (x.replace(/([^aeiouy])(?:es?|ent)$/, "$1").match(/[aeiouyà-æè-öù-ÿœ]+/g) || []).length; return Math.max(1, n); };\n  function vcSentences(cues, en, kind) {""")
+sub("syl = (x) => Math.max(1, (x.toLowerCase().match(/[aeiouáéíóúü]+/g) || []).length)", "syl = (x) => Math.max(1, frSylN(x))")
+sub("""' <button class="lnk" data-act="v-report" hidden>Report a playback problem</button>';""", """(VCAP.kind === "lyrics" && (vlGet(VCAP.id) || {}).guessed ? '<span class="vlguess"> These lyrics are from a recording of another length, so they may be out of time. <button class="btn small" data-act="vl-tap">Tap when the singing starts</button></span>' : "") + ' <button class="lnk" data-act="v-report" hidden>Report a playback problem</button>';""")
+sub("""error: "Couldn't load the captions" + (why""", """pic: "The French subtitles are in the picture, so they are always in time. Pause to read one again.", error: "Couldn't load the captions" + (why""")
+# sung lines in brackets («(Où t'es ?)») are lyrics, not notes about the sound
+sub("""'">' + esc(l.text) + "</text>"; }).join("") + "</transcript>";\n    vcGot(""", """'">' + esc(l.text.replace(/[()]/g, "").trim() || "♪") + "</text>"; }).join("") + "</transcript>";\n    vcGot(""")
