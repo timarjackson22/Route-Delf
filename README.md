@@ -14,7 +14,7 @@ My DELE app: a complete Spanish course from A1 to C2 for the Instituto Cervantes
 - Profe, an AI tutor powered by Claude (inside Claude, or with your own Anthropic API key, using Claude Opus 5.5)
 - The 2,500 most-used Spanish words, ranked by frequency, with continuous Spanish–English audio and quizzes
 
-**Open the app:** https://timarjackson22.github.io/Ruta-dele/
+**Open the app:** https://timarjackson22.github.io/Route-Delf/
 
 Install on Android: download the APK from the latest release (ruta-dele.apk), or open the link in Chrome → ⋮ → Install app.
 Install on iPhone: open the link in Safari → Share → Add to Home Screen.
