@@ -1,5 +1,5 @@
 const CACHE = "route-delf-v2";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "dictdata/fr-en.json"].concat(["verbdata/fr-verbs.json", "examdata/a1.json", "examdata/a2.json", "examdata/b1.json", "examdata/b2.json", "examdata/c1.json", "examdata/c2.json"]);
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "dictdata/fr-en.json", "dictdata/fr-xp.json"].concat(["verbdata/fr-verbs.json", "examdata/a1.json", "examdata/a2.json", "examdata/b1.json", "examdata/b2.json", "examdata/c1.json", "examdata/c2.json"]);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

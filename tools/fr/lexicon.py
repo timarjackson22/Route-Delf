@@ -82,7 +82,8 @@ num|zéro=zero|deux=two|trois=three|quatre=four|cinq=five|six=six|sept=seven|hui
 NOUNS = """ami/amis=friend|amie/amies=friend (female)|homme/hommes=man|monde=world (tout le monde = everybody)|heure/heures=hour, time|minute/minutes=minute|jour/jours=day|journée/journées=day|soirée/soirées=evening|matin/matins=morning|midi=noon|soir/soirs=evening|nuit/nuits=night|semaine/semaines=week|week=(week-end = weekend)|end=(week-end = weekend)|mois=month|an/ans=year|année/années=year|date/dates=date|fois=time (une fois = once)
 anniversaire/anniversaires=birthday|nom/noms=name, surname|prénom/prénoms=first name|adresse/adresses=address|numéro/numéros=number|mail/mails=email|courriel/courriels=email (Québec)|message/messages=message|carte/cartes=card, menu|photo/photos=photo|ville/villes=town, city|pays=country|centre/centres=centre|train/trains=train|bus=bus|métro/métros=metro|avion/avions=plane|taxi/taxis=taxi|char/chars=car (Québec)|billet/billets=ticket|hôtel/hôtels=hotel|restaurant/restaurants=restaurant|café/cafés=coffee, café|cinéma/cinémas=cinema|magasin/magasins=shop|plage/plages=beach|campagne=countryside|montagne/montagnes=mountain|mer=sea|chose/choses=thing|euro/euros=euro|dollar/dollars=dollar|prix=price, prize|chat/chats=cat|chien/chiens=dog|film/films=film|musique=music|sport/sports=sport|football=football|foot=football|tennis=tennis|guitare/guitares=guitar|piano/pianos=piano|vélo/vélos=bike|randonnée/randonnées=hike|concert/concerts=concert|fête/fêtes=party, festival|jeu/jeux=game|équipe/équipes=team|temps=weather, time|soleil=sun|vent=wind|nuage/nuages=cloud|pluie=rain|neige=snow|froid=cold|degré/degrés=degree|chance=luck|faim=hunger (avoir faim = to be hungry)|soif=thirst (avoir soif = to be thirsty)|visite/visites=visit|télé=TV|dessert/desserts=dessert|déjeuner=lunch|petit-déjeuner=breakfast|croissant/croissants=croissant|chocolat/chocolats=chocolate|gâteau/gâteaux=cake|sandwich/sandwichs=sandwich|sucre=sugar|kilo/kilos=kilo|litre/litres=litre|bouteille/bouteilles=bottle|paquet/paquets=packet|boîte/boîtes=box, tin|espèces=cash|addition=the bill|plat/plats=dish|menu/menus=menu|taille/tailles=size|langue/langues=language|nationalité=nationality|profession/professions=job|travail=work|cours=class, course|classe/classes=class|collègue/collègues=colleague|voisin/voisins=neighbour|voisine/voisines=neighbour (female)|problème/problèmes=problem|question/questions=question|réponse/réponses=answer|place/places=square, seat|pied/pieds=foot|étage/étages=floor|fin=end|réservation/réservations=booking|passeport/passeports=passport|personne/personnes=person|parents=parents|bain/bains=bath|toilettes=toilet|frigo/frigos=fridge|cheveux=hair|yeux=eyes|robe/robes=dress|veste/vestes=jacket|chaussures=shoes|cadeau/cadeaux=present|réunion/réunions=meeting|dîner=dinner|loisir/loisirs=free-time activity|ski=skiing|yoga=yoga|frites=chips|soupe/soupes=soup|glace/glaces=ice cream|ticket/tickets=ticket|jus=juice|orange/oranges=orange|rez=ground floor (rez-de-chaussée)|chaussée=ground floor (rez-de-chaussée)|âge/âges=age|accent/accents=accent|lettre/lettres=letter|omelette/omelettes=omelette|état/états=state (les États-Unis = the United States)|unis=united (les États-Unis)|france=France|canada=Canada|belgique=Belgium|suisse=Switzerland; Swiss|sénégal=Senegal|jamaïque=Jamaica|espagne=Spain|italie=Italy|allemagne=Germany|angleterre=England|europe=Europe"""
 ADJ = """grand/grande/grands/grandes=big, tall|bon/bonne/bons/bonnes=good|nouveau/nouvelle/nouveaux/nouvelles=new|nouvel=new|bel=beautiful|vieil=old|joli/jolie/jolis/jolies=pretty|mauvais/mauvaise/mauvais/mauvaises=bad|gros/grosse/gros/grosses=big, fat|chaud/chaude/chauds/chaudes=hot|froid/froide/froids/froides=cold|heureux/heureuse/heureux/heureuses=happy|content/contente/contents/contentes=pleased|malade/malade/malades/malades=ill|fatigué/fatiguée/fatigués/fatiguées=tired|libre/libre/libres/libres=free, available|cher/chère/chers/chères=expensive; dear|gratuit/gratuite/gratuits/gratuites=free (no cost)|calme/calme/calmes/calmes=quiet|facile/facile/faciles/faciles=easy|difficile/difficile/difficiles/difficiles=difficult|délicieux/délicieuse/délicieux/délicieuses=delicious|important/importante/importants/importantes=important|long/longue/longs/longues=long|court/courte/courts/courtes=short|ouvert/ouverte/ouverts/ouvertes=open|fermé/fermée/fermés/fermées=closed|célèbre/célèbre/célèbres/célèbres=famous|préféré/préférée/préférés/préférées=favourite|sud=south|nord=north|sénégalais/sénégalaise/sénégalais/sénégalaises=Senegalese|québécois/québécoise/québécois/québécoises=from Québec"""
-FIX = {"heures": ["heure", "noun", "o'clock; hours"], "marché": ["", "noun", "market; walked (from marcher)"], "part": ["partir", "verb", "leaves, is leaving"], "es": ["être", "verb", "are (tu es)"], "a": ["avoir", "verb", "has (il a, il y a)"],
+FIX = {"entendre": ["", "verb", "to hear"], "entendu": ["entendre", "verb", "heard; agreed (c'est entendu)"], "entendue": ["entendre", "verb", "heard"], "pensée": ["", "noun", "thought"], "pensées": ["pensée", "noun", "thoughts"],
+       "heures": ["heure", "noun", "o'clock; hours"], "marché": ["", "noun", "market; walked (from marcher)"], "part": ["partir", "verb", "leaves, is leaving"], "es": ["être", "verb", "are (tu es)"], "a": ["avoir", "verb", "has (il a, il y a)"],
        "suis": ["être", "verb", "am"], "est": ["être", "verb", "is"], "sont": ["être", "verb", "are"], "sommes": ["être", "verb", "are (we)"], "êtes": ["être", "verb", "are (you)"],
        "ai": ["avoir", "verb", "have"], "as": ["avoir", "verb", "have (tu as)"], "ont": ["avoir", "verb", "have"], "fille": ["", "noun", "daughter, girl"], "femme": ["", "noun", "wife, woman"],
        "été": ["", "noun", "summer; been (from être)"], "carte": ["", "noun", "menu, card"], "bureau": ["", "noun", "desk, office"], "tableau": ["", "noun", "picture, board"], "petit": ["", "adj", "small, short"],
@@ -121,11 +122,12 @@ def verb_forms():
     V = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "verbdata", "fr-verbs.json"), encoding="utf-8"))
     F = {}
     for r in sorted(V, key=lambda r: r[4]):
+        if re.search(r"^se \S+ \S", r[0]): continue            # se rendre compte, se passer de: phrases, «compte» and «de» are no verbs
         inf = r[0].split()[-1] if r[0].startswith("se ") else re.sub("^s['’]", "", r[0]); t = r[9]
         fs = [inf] + [x for k in ("pres", "impf", "fut", "cond", "subj", "ps", "si", "imp") for x in str(t.get(k) or "").split("|")] + [t.get("ppr") or ""]
         pp = t.get("pp") or ""; fs += [pp, pp + "e", pp if pp.endswith("s") else pp + "s", pp + "es"] if pp else []
         for x in fs:
-            for y in words(x)[-1:]: F.setdefault(y.lower(), (inf, r[1]))
+            for y in words(x)[-1:]: F.setdefault(y.lower(), (inf, {"entendre": "to hear; s'entendre = to get on (with)", "fonder": "to found; se fonder sur = to be based on"}.get(inf, r[1])))
     return F
 
 def french(units, texts, more=()):
@@ -142,8 +144,16 @@ def french(units, texts, more=()):
         for q in x["q"]: yield q[0]; yield from q[1]
     yield from more
 
+# words the lessons only list inside a hyphenated word: their own meaning, not the compound's (mot ≠ mot-clé)
+WORD_ALONE = """noun|pension=pension; board and lodging; guest house|retour=return|grenier=attic|bande=group, gang; strip, tape|annonce=announcement; advertisement|métrage=length (of a film or cloth)|abri=shelter|ciel=sky|parole=word, speech|argument=argument, reason
+noun|brousse=the bush, the wilds|mot=word|pensée=thought|pince=pliers, tongs; clip|synonyme=synonym|souris=mouse|dessus=top; above, on top|dessous=underside; below, underneath|être=being; to be|rire=laugh; to laugh|arrière=back, rear|joint=joint, seal; joined, enclosed
+pron|soi=oneself|quelques=a few, some|uns=some, ones (les uns = some people)|unes=some, ones
+adj|haut=high, tall; the top|chauve=bald
+adv|ci=here (ci-dessus = above, ce mois-ci = this month)|quasi=almost, nearly
+verb|aller=to go; one-way ticket|entendre=to hear"""
+
 def build(units, texts, more=()):
-    T = {}
+    T = {}; PARTS = []
     def put(f, lem, pos, en):
         f = f.lower()
         if f and f not in T: T[f] = ["" if lem == f else lem, pos, en, -1]
@@ -173,7 +183,7 @@ def build(units, texts, more=()):
             put(w, w, pos, g)
             if pos != "verb" and not day and T[w.lower()][1] in ("noun", "adj"): put(plural(w), w, pos, g)
             for part in w.split("-"):
-                if part not in ("rez", "chaussée"): put(part, w, pos, g)
+                if part != w and part not in ("rez", "chaussée"): PARTS.append((part, w, pos, g))      # after everything else: «mot» is a word, not a piece of «mot-clé»
     # a month, a day or a nationality keeps its capital in English
     for k, (u, read) in enumerate([(units, texts)]):
         for un in u:
@@ -188,6 +198,13 @@ def build(units, texts, more=()):
         for f in (pp, pp + "e", pp if pp.endswith("s") else pp + "s", pp + "es"): put(f, v, "verb", g)
     # above A1: a glossary per level (<lv>_words.py), then every form of the 658 verbs of the verb pages, both only for words the content uses
     GL, FV = glossaries(), verb_forms()
+    for ln in WORD_ALONE.split("\n"):
+        pos, *es = ln.split("|")
+        for e in es:
+            k, g = e.split("=", 1); put(k, k, pos, g)
+            if pos == "noun": put(plural(k), k, pos, g)
+    for part, w, pos, g in PARTS:                    # what is left of the hyphenated words
+        if part not in GL and part not in FV: put(part, w, pos, g)
     for w in sorted({w.lower() for z in french(units, texts, more) for w in words(z)}):
         if w in T: continue
         if w in GL: T[w] = GL[w]
@@ -197,11 +214,6 @@ def build(units, texts, more=()):
                 e = c and (T.get(c) or GL.get(c) or (["", "verb", FV[c][1]] if c in FV and w.endswith(("s", "e")) else None))
                 if e and len(c) > 2: T[w] = [e[0] or c, e[1], e[2], -1]; break
     return T
-
-def lex_json(T):
-    """the same entries in the format of the full dictionary file (dictdata/fr-en.json)"""
-    L = [[k, v[1], v[2]] for k, v in T.items() if not v[0]]
-    return {"nf": len(L), "L": L}
 
 def missing(T, sentences, names=()):
     out = {}

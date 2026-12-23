@@ -38,10 +38,11 @@ sub('''  function vMorph0(w) {
 ''')
 rx(r'const CUE_NAMES = new Set\(".*?"\.split\(" "\)\);', 'const CUE_NAMES = new Set("' + " ".join(sorted({n.lower() for n in NAMES} - {"petit", "marc", "nice", "tours", "saint", "roy", "brown"})) + ' fr-names".split(" "));', "fr-names")
 # ---- the hub and the layouts
+s = re.sub(r'" short A1 texts from " \+ countries \+ "[^"]*"', lambda m: '" short texts, A1 to C2, from " + countries + " places where people speak French: chats, announcements, emails, interviews, articles, opinions, stories. They come in the order of the lessons: each says which unit it follows. Every one can be read and heard; tap any word for its meaning. You can add texts of your own too.</p></header>"', s)   # pages built when only A1 had texts
 for a, b in [
     ('<p class="eyebrow">Leer y escuchar</p>', '<p class="eyebrow">Lire et écouter</p>'),
     ('" texts from " + countries + " countries: chats, menus, announcements, weather alerts, lists, news, stories, podcasts and songs. Every one can be read and heard; tap any word for its meaning.</p></header>"',
-     '" short A1 texts from " + countries + " places where people speak French: a chat, an announcement, a small ad, an email, directions, an interview, a menu, the weather, a story and a festival. They come in the order of the lessons: each says which unit it follows. Every one can be read and heard; tap any word for its meaning.</p></header>"'),
+     '" short texts, A1 to C2, from " + countries + " places where people speak French: chats, announcements, emails, interviews, articles, opinions, stories. They come in the order of the lessons: each says which unit it follows. Every one can be read and heard; tap any word for its meaning. You can add texts of your own too.</p></header>"'),
     ('x.country || "", "≈ " + minutes(x) + " min"].filter(Boolean).join(" · ")) + "</span></span>" + lhStatus(x)', 'x.country || "", x.u ? "after Unit " + x.u : "", "≈ " + minutes(x) + " min"].filter(Boolean).join(" · ")) + "</span></span>" + lhStatus(x)'),
     ('<p class="lh-empty">Nothing here yet at this level.</p>', '<p class="lh-empty">Nothing here yet at this level: the A1 texts are ready, the next levels are being written.</p>'),
     ('.filter((x) => RK === "all" || hubKind(x) === RK).sort(byLvl);\n', '.filter((x) => RK === "all" || hubKind(x) === RK).sort((a, b) => byLvl(a, b) || (a.u || 0) - (b.u || 0));\n'),

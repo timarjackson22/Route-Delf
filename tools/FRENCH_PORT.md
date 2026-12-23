@@ -19,7 +19,7 @@ the patches (each one stops the build if the engine text it expects has changed)
 - ✅ Read & Listen: ten texts (tools/fr/a1_read.py), one kind each: chat, announcement, small ad, email, directions, interview, menu,
   weather, story, festival. `u` = the unit a text follows: it uses no grammar from later units.
 - ✅ French dictionary for tap-a-word, Verbatim and the read-aloud voice switch: tools/fr/lexicon.py builds `TG` and
-  dictdata/fr-en.json from the lessons' vocabulary, the glossaries, about 120 verbs and the little words. The build stops on a word
+  dictdata/fr-en.json (full dictionary since engine_texts) from the lessons' vocabulary, the glossaries, about 120 verbs and the little words. The build stops on a word
   without a meaning (names go in names.py). It replaces the 6,300-form Spanish `TG`; the Spanish expression bank is off.
 - ✅ Check yourself and Quick drill (engine_check.py + engine.js). Phase 1 left Spanish drills in Check yourself (papa / papá, stressed
   syllables, tildes, «yo / tú» conjugation, Spanish exam texts in the chapter challenge); they are now French: sound pairs (tu / tout,
@@ -53,14 +53,18 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
 - ✅ Profe: DELF / DALF oral. 117 tasks (`<level>_oral.py`, CONTENT_BRIEFS section 9), in the parts of the real exam; `check_oral.py` checks their shape, `grade_oral.js` that the app marks every sample answer 23/25 or more.
   Engine (engine_oral_a.js, engine_oral_b.js, embedded by engine_oral.py): new modes `cards` (A1: the learner asks, Profe replies) and `rec` (C2: a recording heard twice), «Full oral» (one task of each part, marks at the end),
   sample answers to the examiner's questions, keywords matched from the start of a word, and three limits on the mark: not in French, off the subject, points left out. While a level is half written: `ORAL_DRAFT=1 sh tools/fr/rebuild.sh`.
+- ✅ Your own texts (#leer-add: paste, photos of pages, PDF, Word, web link) and the word page (#palabra-…). `dict_fr.json.gz` = Wiktionary's French entries (CC BY-SA 4.0) from the npm packages @langle/fr and
+  @langle/fr-en, versions and checksums fixed in `make_dict.py` (run by hand, only to refresh). `dictionary.py` puts the lessons' meanings on top and writes dictdata/fr-en.json (32,700 words, most used first: the index is the rank)
+  and fr-xp.json (13,900 expressions). engine_texts.js / engine_texts_x.js, embedded by engine_texts.py: look-up, sentences, French page furniture, glossary, quiz, AI questions, expressions with the verb conjugated or words
+  in between. The engine's own functions stay under the name …0. Level estimate: fitted on 221 graded texts of the app; 189 land within one level, sentence length does most of the work, so dialogues score low.
+  Android: the app's offline translator (TranslateBridge.java) reads Spanish. The page ignores it until a build has `AndroidTR.lang()` = "fr"; until then sentences go to MyMemory (fr → en), as on the web.
 - ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French») until their content is French
 | Module | Route | What it needs |
 |---|---|---|
-| Your own texts (paste, link, PDF, photos) | #leer-add | a full French–English dictionary |
 | Videos | #videos | French videos chosen and captioned by hand |
 | Video call | Profe | French scenarios and spoken lines |
 

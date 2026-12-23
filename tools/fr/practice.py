@@ -63,9 +63,7 @@ data("VOCAB", {lv: [{"t": u["t"], "en": u["s"], "w": [w for g in u["v"] for w in
 data("PANAMA_W", {"words": [], "extra": []})
 titles = {x["id"]: x["en"] for x in READ}
 i = s.index('id="pv-titles">') + len('id="pv-titles">'); j = s.index("</script>", i); s = s[:i] + dumps(titles) + s[j:]
-with open(os.path.join(os.path.dirname(os.path.abspath(page)), "dictdata", "fr-en.json"), "w", encoding="utf-8") as f: f.write(dumps(lexicon.lex_json(TG)))
 sub('fetch("dictdata/es-en.json")', 'fetch("dictdata/fr-en.json")')
-rx(r'XPP = Promise\.all\(\[fetch\("dictdata/es-xp\.json"\).*?\]\)\.then\(\(\[b, f\]\)', 'XPP = Promise.resolve([{ P: [], W: {} }, {}]) /* Route DELF: no French expression bank yet */.then(([b, f])', "no French expression bank yet")
 
 # ---------------------------------------------------------------- 3. French letters in every word pattern
 LOW, UP = "àâçèêëîïôûùœæ", "ÀÂÇÈÊËÎÏÔÛÙŒÆ"
@@ -81,7 +79,7 @@ for a, b in (('cl === "a1" ? frReach() : 99', 'frReach(cl)'), ('(cl === "a1" && 
              ("/^t:a1-(\\d+)$/", "/^t:([abc][12])-(\\d+)$/"), ('u = m && LV.a1 && LV.a1.units[+m[1]]; if (u) return "Unit " + (+m[1] + 1)', 'u = m && LV[m[1]] && LV[m[1]].units[+m[2]]; if (u) return (m[1] === "a1" ? "" : m[1].toUpperCase() + " ") + "Unit " + (+m[2] + 1)'),
              ("The DELF A1 writing paper has two parts in 30 minutes: a <b>form</b> to fill in, and a <b>message</b> of about 40 words. Write in", "' + FR_WLEAD[cur] + ' Write in")): s = s.replace(a, b)
 
-for part in ("engine_read.py", "engine_check.py", "engine_write.py", "engine_roleplay.py", "engine_trans.py", "engine_verbs.py", "engine_exam.py", "engine_guides.py", "engine_words.py", "engine_library.py", "engine_conj.py", "engine_grammar.py", "engine_mark.py", "engine_oral.py", "engine_biz.py"):
+for part in ("engine_read.py", "engine_check.py", "engine_write.py", "engine_roleplay.py", "engine_trans.py", "engine_verbs.py", "engine_exam.py", "engine_guides.py", "engine_words.py", "engine_library.py", "engine_conj.py", "engine_grammar.py", "engine_mark.py", "engine_oral.py", "engine_biz.py", "engine_texts.py"):
     exec(compile(open(os.path.join(HERE, part), encoding="utf-8").read(), part, "exec"))
 
 if MISS: stop(f"{len(MISS)} texts with words nobody explains (add them to <lv>_words.py):\n" + "\n".join(MISS))

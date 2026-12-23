@@ -21,6 +21,8 @@ Install on iPhone: open the link in Safari → Share → Add to Home Screen.
 
 Word ranking: FrequencyWords by Hermit Dave (CC BY-SA), via the spanish_data project. Meanings adapted from Wiktionary (CC BY-SA).
 
+French dictionary for tapped words and expressions (`dictdata/fr-en.json`, `dictdata/fr-xp.json`): Wiktionary's French entries (CC BY-SA 4.0), extracted by wiktextract (kaikki.org), via the npm packages @langle/fr and @langle/fr-en (CC BY-SA 4.0; some of their meanings were written by AI). Word order: FrequencyWords by Hermit Dave (CC BY-SA 4.0) and the Leipzig Corpora Collection (CC BY 4.0). Changed: selected, shortened, merged with Route DELF's own meanings. The two files are under CC BY-SA 4.0.
+
 Example sentences in Verbos: Tatoeba (CC BY 2.0 FR).
 
 Noun ranking: FrequencyWords (OpenSubtitles) via spanish_data.
