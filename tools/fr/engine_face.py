@@ -78,8 +78,10 @@ sub('(TS.pcol || "") + "|" + (typeof pvKey === "function" ? pvKey() : "")', '(TS
 # ---------- 3. the call: checked before it opens, and again with every sentence
 sub('    if (!vcEnabled()) return; if (VC.on) { vcResume(); return; }\n', '    if (!vcEnabled()) return; if (VC.on) { vcResume(); return; }\n    try { pvCallReady(); } catch (e) {} // the face for the voice he will speak with\n')
 sub('        if (VC.on && u && !u.__vcw) { u.__vcw = 1;', '        if (VC.on && u && !u.__vcw) { pvHeard(u); u.__vcw = 1;')
-sub('  const vcFace = vcScene;\n', r'''  const vcFace = vcScene;
-  window.__vcFaceShown = () => { const e = document.getElementById("vc-st"); return { key: PH.cv ? PH.key : pvFaceKey(), photo: !!PH.cv, label: !!(e && e.textContent.indexOf(vcLook()) >= 0) }; };
+_vf = r'''  const vcFace = () => { const k = phKey(), D = window.PV_PHOTO && window.PV_PHOTO[k]; return vcScene() + (D ? '<img class="vc-still" alt="" src="' + D.img + '">' : ""); }; // the photo; the drawn scene under it only gives the movements
+'''
+s = s.replace('  const vcFace = vcScene;\n  window.__vcFaceShown', _vf + '  window.__vcFaceShown')
+sub('  const vcFace = vcScene;\n', _vf + r'''  window.__vcFaceShown = () => { const e = document.getElementById("vc-st"); return { key: PH.cv ? PH.key : pvFaceKey(), photo: !!PH.cv, label: !!(e && e.textContent.indexOf(vcLook()) >= 0) }; };
   window.__vcFaceSwap = () => { const root = document.getElementById("vcall"), f = root && !root.hidden && root.querySelector(".vc-face"); if (!f || !VC.on) return;
     const th = f.querySelector(".vc-thk"); phOff(); f.innerHTML = vcFace(); if (th) f.appendChild(th); phOpen(root); vcSet(VC.st); };
 ''')
@@ -100,12 +102,15 @@ sub('else if (t.dataset.act === "pv-av") { TS.pav = t.dataset.v; tsave(); try { 
     'else if (t.dataset.act === "pv-av") { TS.pav = t.dataset.v; try { const w = pvWant(), all = speechSynthesis.getVoices(); ["pvEs", "pvEn"].forEach((k) => { const v = TS[k] && all.find((x) => x.name === TS[k]), g = vGender(v); if (g && g !== w) TS[k] = ""; }); /* a new face: the voice picked for the other one goes back to Automatic */ pickVoices(); } catch (e) {} tsave(); tRender(); fabLook(); }\n'
     '    else if (t.dataset.act === "pv-vg") { pvSetVG(t.dataset.v); tRender(); fabLook(); }')
 sub('tsave(); pickVoices(); } else if (id === "pv-en") { TS.pvEn = e.target.value; tsave(); pickVoices(); }', 'tsave(); pickVoices(); tRender(); fabLook(); } else if (id === "pv-en") { TS.pvEn = e.target.value; tsave(); pickVoices(); }')
-sub('''{ photo: ["Real person · photo"], drawn: ["Drawn"] }, "photo") : "") + /* v381 */''', '''{ photo: ["Real person · photo"], drawn: ["Drawn"] }, "photo") : "") + /* v381 */
-      '<p class="vc-l">The voice I hear is</p><div class="vc-opts" role="group">' + [["f", "A woman’s"], ["m", "A man’s"]].map(([v, n]) => '<button class="vc-o" data-act="vc-opt" data-k="vg" data-v="' + v + '" aria-pressed="' + (vGender(pvVoice()) === v) + '">' + n + "</button>").join("") + '</div><p class="vc-note">Profe’s face follows the voice. Tap the right one if they don’t match.</p>' +''')
+sub('''      '<p class="vc-l">Check what I said</p>' +''', '''      '<p class="vc-l">The voice I hear is</p><div class="vc-opts" role="group">' + [["f", "A woman’s"], ["m", "A man’s"]].map(([v, n]) => '<button class="vc-o" data-act="vc-opt" data-k="vg" data-v="' + v + '" aria-pressed="' + (vGender(pvVoice()) === v) + '">' + n + "</button>").join("") + '</div><p class="vc-note">Profe’s face follows the voice. Tap the right one if they don’t match.</p>' +
+      '<p class="vc-l">Check what I said</p>' +''')
 sub('    if (a === "vc-opt" && b.dataset.k === "look") {', '    if (a === "vc-opt" && b.dataset.k === "vg") { pvSetVG(b.dataset.v); const s = document.getElementById("vc-sheet"); if (s) s.innerHTML = vcSheet(); vcToast("Profe’s face goes with the voice now"); return; }\n    if (a === "vc-opt" && b.dataset.k === "look") {')
 
-# ---------- 5. the drawn face (chosen, or when a device can't show the photo): it sat below the round window, only the wall was visible
-sub("width: 250%; height: auto; transform: translate(-50%, -6%) }", "width: 135%; height: auto; transform: translate(-50%, -30%) }")
-sub("#vcall .vc-face svg { transform: translate(-50%, -6%) }", "#vcall .vc-face svg { transform: translate(-50%, -30%) }")
-# the bunting of the café behind it: France, or Québec's blue and white
-sub('const c = es ? ["#c60b1e", "#ffc400"][n % 2] : ac === "es-PA" ?', 'const c = es ? ["#0055a4", "#ffffff", "#ef4135"][n % 3] : ac === "fr-CA" ? ["#003da5", "#ffffff"][n % 2] : ac === "es-PA" ?')
+# ---------- 5. always a real person: the photo, never the drawn face (the owner, December 2026)
+# The drawn scene stays in the page, unseen: the photo's lips, eyes and head take their movements from it. While the moving photo loads,
+# and on a device that can't move it (no WebGL), the same photo is shown still.
+sub(".vc-phcv { position: absolute;", ".vc-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transform: translateY(13%) scale(1.55) }\n#vcall .vc-face svg.vc-scene { visibility: hidden }\n.vc-phcv { position: absolute;")
+sub('return !!window.PV_PHOTO && vcP("look", "photo") !== "drawn" && !window.__noPhoto;', 'return !!window.PV_PHOTO && !window.__noPhoto;')
+sub('if (ph && ph.th && !(typeof TS !== "undefined" && TS.vc_look === "drawn")) return', 'if (ph && ph.th) return')
+sub('(window.PV_PHOTO ? \'<p class="vc-l">Profe’s look</p>\' + opt("look", { photo: ["Real person · photo"], drawn: ["Drawn"] }, "photo") : "") + /* v381 */\n', '')
+sub('if (PH.cv === cv) phOff("graphics context lost"); }, false);', 'if (PH.cv === cv) { phOff("graphics context lost"); if ((VC.phRe = (VC.phRe || 0) + 1) <= 3) setTimeout(() => { const r = document.getElementById("vcall"); if (VC.on && r && !PH.cv) phOpen(r); }, 1200); } }, false);')
