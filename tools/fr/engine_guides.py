@@ -5,7 +5,7 @@ if GD:
     import re as _re
     # id: words in a question or an explanation that point to the guide; what Profe hears for it; hint; icon.  First match wins: the most precise first.
     GK = [
-        ("temps-passes", r"imparfait|imperfect|plus-que-parfait|pluperfect|used to", "past tenses?|tenses of the past|temps du passe|(the )?(passe compose )?(vs|versus|or|ou|and|et) imparfait|imparfait|imperfect|plus que parfait|pluperfect", "Racontez-vous un événement ou le décor ?", "⏳"),
+        ("temps-passes", r"imparfait|imperfect|plus-que-parfait|pluperfect|used to", "past tenses?|tenses of the past|temps du passe|(the )?(passe compose )?(vs|versus|or|ou|and|et) imparfait|imparfait|imperfect|plus que parfait|pluperfect", "Racontes-tu un événement ou le décor ?", "⏳"),
         ("passe-compose", r"pass[eé] compos[eé]|auxiliary|avoir or être|être verbs|DR ?MRS|VANDERTRAMP", "passe compose|perfect( tense)?|avoir or etre|auxiliaries", "Au passé composé : avoir ou être ?", "📸"),
         ("discours-rapporte", r"reported speech|indirect speech|discours (rapport|indirect)", "reported speech|indirect speech|discours (rapporte|indirect)", "Au discours rapporté, le temps change-t-il ?", "💬"),
         ("futur-conditionnel", r"\bfutur\b|future|conditional|conditionnel|si[- ]clause", "(the )?future( tense)?|(the )?conditional|(le )?futur( simple| proche)?|(le )?conditionnel|si clauses?", "Futur ou conditionnel ?", "🔮"),

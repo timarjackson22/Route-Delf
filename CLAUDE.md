@@ -33,11 +33,12 @@ still closed, and the order of work.
   and Ruta DELE never share progress even on the same site. Caches are `route-delf-*`.
 - French voices read numbers themselves: `numsEs` and the Spanish `ttsSay` rules are off.
 - Modules whose content is still Spanish show «Coming in French» (`window.__frSoonRx`); Profe's Spanish-only practice
-  icons are hidden (`#fr-hide`); the video call is off (`VC_FLAG = false`). Open a module only when its French content
+  icons are hidden (`#fr-hide`); the video call is on, its French is in `engine_vcall.py`. Open a module only when its French content
   exists: remove it from `__frSoonRx` in langpack.py in the same change.
 
 ## Before every commit
-- `sh tools/fr/rebuild.sh`, then `node tools/profe_check.js` and `node tools/fr/check_fixes.js` (the French grammar checker).
+- `sh tools/fr/rebuild.sh`, then `node tools/profe_check.js` and `node tools/fr/check_fixes.js` (the French grammar checker);
+  after a change to Profe's chat or call also `node tools/fr/check_call.js`.
 - Smoke test: the page opens with no errors on #inicio, #curso, every #a1-uN, #a1-exam, a Check yourself card and Profe.
 - Commit messages say what changed for the learner; end with «costs: no impact» unless an outside service changed.
 
