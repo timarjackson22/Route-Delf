@@ -1083,21 +1083,29 @@
   "voice": "unsuitable",
   "why": "skill drills: remove a tile"
  },
+ "sp-full": {
+  "voice": "pending",
+  "why": "starts a full DELF oral (one task of each part); the tasks themselves listen for spoken answers"
+ },
+ "sp-rec": {
+  "voice": "pending",
+  "why": "plays the recording of the C2 oral; heard twice, as in the exam"
+ },
  "sp-grade": {
   "voice": "complete",
-  "why": "DELE oral task steps; the task itself listens for spoken answers"
+  "why": "DELF oral task steps; the task itself listens for spoken answers"
  },
  "sp-mono": {
   "voice": "complete",
-  "why": "DELE oral task steps; the task itself listens for spoken answers"
+  "why": "DELF oral task steps; the task itself listens for spoken answers"
  },
  "sp-nextq": {
   "voice": "complete",
-  "why": "DELE oral task steps; the task itself listens for spoken answers"
+  "why": "DELF oral task steps; the task itself listens for spoken answers"
  },
  "sp-ready": {
   "voice": "complete",
-  "why": "DELE oral task steps; the task itself listens for spoken answers"
+  "why": "DELF oral task steps; the task itself listens for spoken answers"
  },
  "sr-30": {
   "voice": "pending",

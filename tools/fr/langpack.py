@@ -139,7 +139,7 @@ window.__frSoon = function (h) {
   const app = document.getElementById("app");
   app.innerHTML = '<div class="stack fr-soon"><p class="eyebrow">Route DELF</p><h1>Coming in French</h1>' +
     '<p>This part of the app is being written in French. Until it is ready this page stays closed, so everything you study here is French.</p>' +
-    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen, the Quick drill, Check yourself, the writing tasks, the flashcards, the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays and translation.</p>' +
+    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen, the Quick drill, Check yourself, the writing tasks, the flashcards, the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays, translation and DELF / DALF oral.</p>' +
     '<p><a class="btn" href="#curso">Go to the lessons</a></p></div>';
   try { window.scrollTo(0, 0); } catch (e) {}
   return true;
@@ -197,7 +197,7 @@ if s2 != s: open(p, "w", encoding="utf-8").write(s2)
 # 10. The Spanish vocabulary themes (VOCAB) must not feed French levels; Profe's practice keeps only what is French now.
 s = open(p, encoding="utf-8").read(); n7 = s
 s = s.replace("COURSE.forEach((l) => { l.themes = VOCAB[l.id] || []; });", "COURSE.forEach((l) => { l.themes = l.themes || []; }); /* Route DELF: VOCAB is Spanish */")
-CSS = '<style id="fr-hide">/* Route DELF: practice with no French content yet */ #tutor [data-act="pr-type"][data-v="sp"], .rd-addsm, .lh-my, .lh-addl, .lh-pills [data-v="mine"], a[href^="#palabra-"] { display: none !important }</style>'
+CSS = '<style id="fr-hide">/* Route DELF: practice with no French content yet */ .rd-addsm, .lh-my, .lh-addl, .lh-pills [data-v="mine"], a[href^="#palabra-"] { display: none !important }</style>'
 if 'id="fr-hide"' not in s:
     s = s.replace("</head>", CSS + "\n</head>", 1)
 elif CSS not in s:

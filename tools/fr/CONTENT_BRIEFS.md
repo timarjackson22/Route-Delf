@@ -64,3 +64,26 @@ word, English, level (a1–c1), adj / verb / noun / adv / prep, synonyms, antony
 - How many: noms 400, articles all (about 12–15), pronoms 80, determinants 60, nombres 90, adjectifs 160, adverbes 150, interjections 90, prepositions 90, conjonctions 80, connecteurs 110, pronominaux 120. Never pad with odd words: stop earlier if the everyday words run out.
 - «guillemets» for French words inside English text, straight apostrophes, a space before ? ! : ; in French.
 Check: `python3 tools/fr/check_gram.py <name>` prints OK.
+
+## 9. Profe's DELF / DALF oral: `<level>_oral.py` → `ORAL = [task, …]`
+Each task copies one part of the level's real speaking test; Profe plays the examiner by voice. Our own subjects, never one already used in `<level>_papers.py`, `<level>_roleplay.py` or an official paper.
+A task is a dict:
+- `part` (exactly as in the table), `topic` = short French title, unique; `ins` = the instruction in French (vous, one or two sentences, concrete), `en` = the same in short English
+- `mode`: "conv" (examiner's questions), "cards" (the learner asks), "role" (role-play), "mono" (talk), "mono+conv" (talk, then the debate)
+- `minw` = fewest words for a pass (about 60 % of the sample answers' length); `pts` = 4–6 content points `[["French label", "kw|kw|kw"], …]`: what the instruction asks for, keywords = stems WITHOUT accents, lower case, generous (6 to 12 ways to say it, 4 letters or more, or a phrase), so that a learner who answers differently still gets the point. A keyword counts from the start of a word («ans» does not match «dans»)
+- `asks` = what the examiner says, in order; `ans` = one natural sample answer for each (same number), at the level, first person
+- "mono" and "mono+conv": `cues` = 4–5 guide points; `model` = the sample talk (length in the table)
+- "cards": `asks` = the six words of the cards ("Famille ?"), `ans` = the question the learner could ask ("Vous avez des frères et sœurs ?"), `replies` = the examiner's short answer as a person (1–2 sentences, at A1 level) which also suits another question with that word
+- "role": `role` = the situation (who you are, who the examiner is, what you want; from A2 with a difficulty to solve); every line of `asks` must make sense whatever the learner answered before (no reaction to one precise answer) and moves the scene on; the last line closes it
+- `docs` = `[["Titre", "texte"], …]`: what is in front of the candidate (price list, programme, article). `rec` (C2 only) = `[["Animatrice", "…"], ["Mme Diallo", "…"]]`: the recording, spoken French, two or three voices.
+| Level | Parts (`part`, mode) and number of tasks | Size |
+|---|---|---|
+| a1 | "Partie 1 · Entretien dirigé" conv ×7 · "Partie 2 · Échange d'informations" cards ×7 · "Partie 3 · Dialogue simulé" role ×7 | conv 5–6 questions, answers 5–14 words; role 6–7 lines, `docs` with prices or a menu where useful; present tense, near future, je voudrais |
+| a2 | "Partie 1 · Entretien dirigé" conv ×7 · "Partie 2 · Monologue suivi" mono+conv ×8 (2 questions) · "Partie 3 · Exercice en interaction" role ×7 | conv 6 questions, answers 12–25 words; model 100–150 words; role 7–8 lines |
+| b1 | "Partie 1 · Entretien dirigé" conv ×6 · "Partie 2 · Exercice en interaction" role ×8 · "Partie 3 · Expression d'un point de vue" mono+conv ×8 (3 questions) | conv 6 questions, answers 25–45 words; role 7–8 lines, answers 20–40 words; `docs` one text of 90–130 words (press, neutral), model 200–260 words |
+| b2 | "Monologue suivi et débat" mono+conv ×20 (4 questions that object, doubt or push further) | `docs` one text of 120–160 words which raises a problem without taking sides; model 330–420 words: introduction with the question it raises, two or three arguments with examples, concession, conclusion; answers 45–70 words |
+| c1 | "Exposé et débat" mono+conv ×16 (4 questions) | `docs` two documents of 170–220 words with different views; `ins` gives the theme as a question; model 430–520 words: a structured talk (plan announced, both documents used, own examples); answers 60–90 words; `ins`, `cues` in French |
+| c2 | "Partie 1 · Compte rendu" mono ×7 (with `rec`, 550–700 words) · "Parties 2 et 3 · Point de vue et débat" mono+conv ×9 (5 questions) | report: model 260–340 words, reorganised, without personal opinion; point of view: `docs` one short trigger text of 80–120 words, model 430–520 words; answers 70–100 words |
+Themes: spread over the DELF / DALF domains (personal, public, work, education), no two alike; people and places of the whole French-speaking world; one or two tasks per level set in Québec with its words (natural, explained nowhere). No real persons, no invented statistics presented as real («selon une enquête» with precise figures: avoid), nothing a reader could take for a real newspaper. Nothing political-partisan. `en` in English at every level; everything else in French.
+Sample answers must be what a good candidate of that level says: right, natural, spoken (contractions as in careful speech, « ne » kept), varied openings.
+Check: `python3 -B tools/fr/check_oral.py <level>`, then `node tools/fr/grade_oral.js <level>` (the app's own marking: every sample must pass with at least 23/25 and every point found; it lists what the grammar checker objects to — fix real mistakes, report false alarms).

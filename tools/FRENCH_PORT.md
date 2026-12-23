@@ -48,8 +48,11 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   word builder (`wordbuilder.py`), synonyms (`synonyms.py`), picture dictionary (`visual.py`: French words for the engine's drawings, France / Québec pairs), 658 verbs (`make_verbs.py`).
 - ✅ Grammar hub: `gram_<name>.py` (12 lists, about 1,550 words, each with rules and mistakes; `check_gram.py`) → gramdata/<id>.json (`engine_grammar.py`). The ids stay the engine's.
 - ✅ Profe: conjugation (engine_conj.js: French tenses per level, agreement with être, elision; typed answers letter by letter, spoken ones by sound), survival kit, synonyms, word builder.
+- ✅ Profe: DELF / DALF oral. 117 tasks (`<level>_oral.py`, CONTENT_BRIEFS section 9), in the parts of the real exam; `check_oral.py` checks their shape, `grade_oral.js` that the app marks every sample answer 23/25 or more.
+  Engine (engine_oral_a.js, engine_oral_b.js, embedded by engine_oral.py): new modes `cards` (A1: the learner asks, Profe replies) and `rec` (C2: a recording heard twice), «Full oral» (one task of each part, marks at the end),
+  sample answers to the examiner's questions, keywords matched from the start of a word, and three limits on the mark: not in French, off the subject, points left out. While a level is half written: `ORAL_DRAFT=1 sh tools/fr/rebuild.sh`.
 - ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French») until their content is French
@@ -58,7 +61,7 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
 | Your own texts (paste, link, PDF, photos) | #leer-add | a full French–English dictionary |
 | Business and finance flashcards | #repaso-bizfin | French words (the Spanish deck is out) |
 | Videos | #videos | French videos chosen and captioned by hand |
-| Profe's DELF oral, video call | Profe | French scenarios and spoken lines |
+| Video call | Profe | French scenarios and spoken lines |
 
 ## Known gaps in the engine (French)
 - The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
