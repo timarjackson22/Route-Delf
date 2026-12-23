@@ -38,7 +38,7 @@ still closed, and the order of work.
 
 ## Before every commit
 - `sh tools/fr/rebuild.sh`, then `node tools/profe_check.js` and `node tools/fr/check_fixes.js` (the French grammar checker);
-  after a change to Profe's chat or call also `node tools/fr/check_call.js`.
+  after a change to Profe's chat or call also `node tools/fr/check_call.js`, and after a change to voices or Profe's look `node tools/fr/check_face.js`.
 - Smoke test: the page opens with no errors on #inicio, #curso, every #a1-uN, #a1-exam, a Check yourself card and Profe.
 - Commit messages say what changed for the learner; end with «costs: no impact» unless an outside service changed.
 

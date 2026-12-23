@@ -857,6 +857,10 @@
   "voice": "pending",
   "why": "download Spanish speech recognition: could be offered by voice"
  },
+ "pv-vg": {
+  "voice": "unsuitable",
+  "why": "settings: says whether the phone's voice is a man's or a woman's, so Profe's face matches it"
+ },
  "pv-try": {
   "voice": "unsuitable",
   "why": "pronunciation of a word: tap targets"
