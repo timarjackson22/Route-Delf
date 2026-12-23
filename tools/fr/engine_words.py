@@ -28,9 +28,19 @@ _rest = [[k, v[1], v[2], ""] for k, v in TG.items() if not v[0] and len(k) > 1 a
 _rest += [[k, "verb", r[1], ""] for k, r in _verbs.items() if _key(k) not in _seen and k not in TG]
 _rest.sort(key=lambda r: (_verbs[r[0]][4] if r[0] in _verbs else 400, r[0]))
 WB_ += _rest
+# the business deck (biz_*.py): its words join the bank after the everyday ones; «business» shows all of them, known or new
+import check_biz
+_bizp = check_biz.check()
+if _bizp and not os.environ.get("BIZ_DRAFT"): stop(f"business deck: {len(_bizp)} problems, first: {_bizp[0]}")
+_all, _bz = {_key(r[0]): k for k, r in reversed(list(enumerate(WB_)))}, []
+for _th in check_biz.themes():
+    for fr, en, *_ in _th["w"]:
+        w = _re.sub(r"\s*\((m|f)\.( pl\.)?\)", "", fr); k = _key(w)
+        if k not in _all: _all[k] = len(WB_); WB_.append([w, _pos(w, en), en, ""])
+        if _all[k] not in _bz: _bz.append(_all[k])
 i = s.index("\nconst W = [[") + 11; _, n = json.JSONDecoder().raw_decode(s[i:]); s = s[:i] + dumps(WB_) + s[i + n:]
 i = s.index("const WBIZ0 = W.length"); j = s.index("const WN = ", i); k = s.index("\n", j)
-s = s[:i] + "const WBIZ0 = W.length, WBIZR = [], WBIZS = new Set(), WTH0 = W.length; const WCT = " + dumps(_themes) + "; const WTHT = [], WTHS = new Set(); /* ==/WTHEME== */ const WRK = [];\n  const WN = W.length;" + s[k:]
+s = s[:i] + "const WBIZ0 = W.length, WBIZR = " + dumps(_bz) + ", WBIZS = new Set(WBIZR), WTH0 = W.length; const WCT = " + dumps(_themes) + "; const WTHT = [], WTHS = new Set(); /* ==/WTHEME== */ const WRK = [];\n  const WN = W.length;" + s[k:]
 data("WFX", {}); data("PANAMA", {})
 sub('<p class="es-sub">Banco de palabras</p><p class="lead2">The 7,000 most-used words, core and business words, and your textbook topics.', '<p class="es-sub">Banque de mots</p><p class="lead2">Every word of the course, in the order the lessons teach it, then more everyday words and verbs.')
 sub('" / 7,000 most used</b>', '" / " + WN.toLocaleString("en") + "</b>'); sub(" (the 7,000 most common first, then core words) · 200 per page", " · 200 per page")
@@ -38,7 +48,8 @@ sub('<p class="muted small">Ranking: FrequencyWords by Hermit Dave (film and TV 
 s = _re.sub(r"The first [\d,]+ come from the lessons", f"The first {_course:,} come from the lessons", s)
 sub(' + " most used" : ""', ' + " in the word bank" : ""'); sub('(i < WN ? " *(word #" + (i + 1) + " by frequency)*" : "")', '""')
 sub('label: "Banco de palabras"', 'label: "Word bank"')
-sub("  POSN.biz = \"💼 business\"; POSN.expr = \"expressions\";", "  POSN.expr = \"expressions\";")
+sub("  POSN.expr = \"expressions\";", "  POSN.biz = \"💼 business\"; POSN.expr = \"expressions\";")
+sub('"</span> " + (i < WN ? "" : i >= WTH0', '"</span> " + (WBIZS.has(i) ? \'<span class="core biz" title="Business, finance &amp; office word">biz</span>\' : i < WN ? "" : i >= WTH0')
 print(f"word bank: {len(WB_)} words ({_course} from the lessons), {len(_themes)} themes")
 
 # flashcard decks: only French ones. The professional and textbook decks of the engine are Spanish.

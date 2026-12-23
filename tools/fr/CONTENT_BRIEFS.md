@@ -87,3 +87,17 @@ A task is a dict:
 Themes: spread over the DELF / DALF domains (personal, public, work, education), no two alike; people and places of the whole French-speaking world; one or two tasks per level set in Québec with its words (natural, explained nowhere). No real persons, no invented statistics presented as real («selon une enquête» with precise figures: avoid), nothing a reader could take for a real newspaper. Nothing political-partisan. `en` in English at every level; everything else in French.
 Sample answers must be what a good candidate of that level says: right, natural, spoken (contractions as in careful speech, « ne » kept), varied openings.
 Check: `python3 -B tools/fr/check_oral.py <level>`, then `node tools/fr/grade_oral.js <level>` (the app's own marking: every sample must pass with at least 23/25 and every point found; it lists what the grammar checker objects to — fix real mistakes, report false alarms).
+
+## 10. Business deck (`biz_1.py` … `biz_6.py`, checked by `check_biz.py`)
+36 topics of 56 to 62 flashcards. The learner is an adult who works, or wants to work, in French: A2 at the start of a topic, C1 at the end. **Most useful card first** in every topic: the deck deals the topics side by side, so the first cards of each are met first.
+
+`B = [dict(t="Les réunions", en="Meetings", w='''…''')]`, one card per line, five fields split by `|`:
+`une réunion|a meeting|La réunion commence à neuf heures.|The meeting starts at nine.|note, optional`
+- **French**: nouns with un / une (the gender must show): `une action`, not `l'action`. Uncountable: `le chiffre d'affaires`, `la trésorerie`; before a vowel `l'épargne (f.)`; plural only: `les charges (f. pl.)`. Verbs in the infinitive with the preposition they need: `s'occuper de`, `répondre à`. People: `un vendeur / une vendeuse`, `un / une comptable`. Fixed phrases with their capital and punctuation: `Je vous le passe.`
+- **English**: the meaning at work, short, two at most (`invoice, bill`). British spelling, US word when it differs a lot.
+- **Example**: 4 to 14 words, a sentence somebody really says or writes at work, simple enough to understand from the card, different every time (not «Il a …» twenty times), using the word itself. No invented statistics, no real companies.
+- **Note** (English, one short line, for about one card in four, where it helps): a false friend, the Québec word (`Québec: une fin de semaine`), an anglicism and its French word, the register, the family, the reason for the form or gender, what an abbreviation stands for.
+- Mix nouns (about 60 %), verbs (20 %), adjectives and set phrases (20 %). Real collocations beat rare words: `passer une commande`, `tenir les délais`.
+- No card twice in the whole deck (the checker compares all six files: if it is already in another file, choose another word).
+- Institutions and rules: France by default and true today; when unsure of a rule or a figure, write a sentence that doesn't need it.
+- Everything is your own writing: no copied word lists.

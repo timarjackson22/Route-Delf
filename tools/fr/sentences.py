@@ -23,4 +23,6 @@ for lv in content.ORDER:                          # Profe's oral: questions, sam
     for x in check_oral.tasks(lv):
         out += [x["prompt"][0], x.get("role"), x.get("model")] + (x.get("ans") or []) + (x.get("replies") or []) + [d[1] for d in x.get("docs") or []] + [r[1] for r in x.get("rec") or []]
         if x["mode"] != "cards": out += x.get("asks") or []
+import check_biz
+out += [c[2] for th in check_biz.themes() for c in th["w"]]
 print(json.dumps([x for x in out if isinstance(x, str) and "___" not in x], ensure_ascii=False))

@@ -3,7 +3,7 @@ import re
 import lexicon
 GENDER = """m:ami,homme,jour,midi,mois,an,anniversaire,nom,prénom,mail,courriel,message,pays,centre,train,bus,métro,avion,taxi,char,hôtel,restaurant,cinéma,magasin,euro,dollar,prix,chat,chien,film,sport,football,foot,tennis,piano,jeu,soleil,vent,nuage,degré,croissant,chocolat,sandwich,sucre,menu,travail,problème,pied,étage,passeport,frigo,cadeau,loisir,ski,yoga,ticket,accent,âge,garçon,vélo,rendez-vous
 f:amie,heure,minute,journée,soirée,nuit,année,date,fois,adresse,plage,campagne,montagne,mer,chose,équipe,pluie,chance,visite,addition,taille,langue,nationalité,profession,classe,question,réponse,réservation,robe,veste,réunion,glace,lettre,école,université,eau"""
-NOT_SURE = "guide comptable mort garde poêle médecin peu collègue enfant petit petite poste fin personne élève livre voie place cours lieu autre généraliste pour contre tout même une un de du des à en tour moyen double".split()   # both genders, or two words with one spelling
+NOT_SURE = "architecte guide comptable mort garde poêle médecin peu collègue enfant petit petite poste fin personne élève livre voie place cours lieu autre généraliste pour contre tout même une un de du des à en tour moyen double".split()   # both genders, or two words with one spelling
 
 def tables(units, texts, content=None):
     g = {}
