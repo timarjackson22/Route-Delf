@@ -293,6 +293,18 @@
   "voice": "unsuitable",
   "why": "tense filter on the sentence patterns list"
  },
+ "fv-lv": {
+  "voice": "unsuitable",
+  "why": "verb list filter: level"
+ },
+ "fv-mood": {
+  "voice": "unsuitable",
+  "why": "verb page: which group of tenses is shown"
+ },
+ "fv-type": {
+  "voice": "unsuitable",
+  "why": "verb list filter: type of verb"
+ },
  "fx-say": {
   "voice": "unsuitable",
   "why": "listen to a correction (tap target)"
@@ -1087,10 +1099,6 @@
   "voice": "pending",
   "why": "starts a full DELF oral (one task of each part); the tasks themselves listen for spoken answers"
  },
- "sp-rec": {
-  "voice": "pending",
-  "why": "plays the recording of the C2 oral; heard twice, as in the exam"
- },
  "sp-grade": {
   "voice": "complete",
   "why": "DELF oral task steps; the task itself listens for spoken answers"
@@ -1106,6 +1114,10 @@
  "sp-ready": {
   "voice": "complete",
   "why": "DELF oral task steps; the task itself listens for spoken answers"
+ },
+ "sp-rec": {
+  "voice": "pending",
+  "why": "plays the recording of the C2 oral; heard twice, as in the exam"
  },
  "sr-30": {
   "voice": "pending",
@@ -1505,6 +1517,14 @@
   "voice": "pending",
   "why": "loop the whole video by voice"
  },
+ "v-wdeck": {
+  "voice": "pending",
+  "why": "Videos: add the topic's words to the flashcards"
+ },
+ "v-whole": {
+  "voice": "pending",
+  "why": "Videos: play the whole video instead of its first 4 minutes"
+ },
  "va-online": {
   "voice": "pending",
   "why": "redo captions with Google online"
@@ -1856,17 +1876,5 @@
  "wod-save": {
   "voice": "unsuitable",
   "why": "save the word of the day (a tap target on Home)"
- },
- "fv-lv": {
-  "voice": "unsuitable",
-  "why": "verb list filter: level"
- },
- "fv-type": {
-  "voice": "unsuitable",
-  "why": "verb list filter: type of verb"
- },
- "fv-mood": {
-  "voice": "unsuitable",
-  "why": "verb page: which group of tenses is shown"
  }
 }

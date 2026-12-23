@@ -46,7 +46,6 @@ for a, b in [("¡Casi! ", "Presque ! "), ('"¡Casi!"', '"Presque !"'), ("Te doy 
              ("/^(siguiente|next|otra|vale|ok|s[ií]|sigue|continue)", "/^(suivant|next|encore|d'accord|ok|oui|on continue|continue)"), ("/^(siguiente|next|otra|vale|ok|sigue|continue)", "/^(suivant|next|encore|d'accord|ok|on continue|continue)"),
              ("/^(termina(r)?|terminamos|basta|stop|", "/^(termin[ée]|on arr[êe]te|c'est fini|stop|"), ("/^(skip|salta|pasa|paso)$/i", "/^(skip|passe|on passe)$/i"), ("/^(skip|salta|pasa)$/i", "/^(skip|passe|on passe)$/i")]:
     s = s.replace(a, b)
-rx(r'card\(\{ ic: "video", c: "#d93a62", wide: true, t: "Videos", href: "#videos", sub: .*?\}\) \+', 'card({ ic: "video", c: "#d93a62", wide: true, t: "Videos", href: "#videos", sub: "Coming in French", go: "" }) +', 'href: "#videos", sub: "Coming in French"')
 
 sub('.replace(/\\s+([,.?!])/g, "$1").replace(/\\s+/g, " ").trim();', '.replace(/\\s+([,.])/g, "$1").replace(/\\s+/g, " ").trim();')
 s = s.replace('sub: "15 complete A1 exams, marked with the DELF criteria"', 'sub: "2 complete exams at every level, A1 to C2, marked with the official criteria"').replace('t: "Full DELF exams"', 't: "Full exams"')

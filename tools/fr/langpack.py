@@ -139,7 +139,7 @@ window.__frSoon = function (h) {
   const app = document.getElementById("app");
   app.innerHTML = '<div class="stack fr-soon"><p class="eyebrow">Route DELF</p><h1>Coming in French</h1>' +
     '<p>This part of the app is being written in French. Until it is ready this page stays closed, so everything you study here is French.</p>' +
-    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen (your own texts too), the Quick drill, Check yourself, the writing tasks, the flashcards (a business deck included), the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays, translation and DELF / DALF oral.</p>' +
+    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen (your own texts too), the videos, the Quick drill, Check yourself, the writing tasks, the flashcards (a business deck included), the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays, translation and DELF / DALF oral.</p>' +
     '<p><a class="btn" href="#curso">Go to the lessons</a></p></div>';
   try { window.scrollTo(0, 0); } catch (e) {}
   return true;

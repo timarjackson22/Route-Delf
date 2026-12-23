@@ -58,14 +58,17 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   and fr-xp.json (13,900 expressions). engine_texts.js / engine_texts_x.js, embedded by engine_texts.py: look-up, sentences, French page furniture, glossary, quiz, AI questions, expressions with the verb conjugated or words
   in between. The engine's own functions stay under the name …0. Level estimate: fitted on 221 graded texts of the app; 189 land within one level, sentence length does most of the work, so dialogues score low.
   Android: the app's offline translator (TranslateBridge.java) reads Spanish. The page ignores it until a build has `AndroidTR.lang()` = "fr"; until then sentences go to MyMemory (fr → en), as on the web.
+- ✅ Videos (#videos): 145 videos in 9 kinds, A1 to C2 (`videos.py`: id, level, title, channel, length, note, six topic words; `engine_videos.py` puts them in the page). Checked with YouTube's oEmbed service only: each exists, belongs to the
+  channel named and may play in other apps (`python3 tools/fr/check_videos.py` asks again). Nobody has watched them for this list: levels are estimates, notes say only what title, channel and series tell, and the listening tasks are open
+  (no quiz with «right» answers). Whoever watches one can correct its line, or write a quiz (`q` in engine_videos.py; the page already shows it). Informal words for lyrics, captions and Words › Informal: `slang.py`.
+  Switzerland has no video yet. Android, for phase 6: CaptionBridge.java still asks YouTube for the «es» captions (two places) and names Ruta DELE's address; on the web, subtitles are YouTube's own and songs get LRCLIB's lyrics.
 - ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French») until their content is French
 | Module | Route | What it needs |
 |---|---|---|
-| Videos | #videos | French videos chosen and captioned by hand |
 | Video call | Profe | French scenarios and spoken lines |
 
 ## Known gaps in the engine (French)
@@ -78,5 +81,5 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
 - Android: the APK still carries Ruta DELE's package name; a separate French app comes in phase 6.
 
 ## Order of work
-1. ✅ Engine in French + A1 lessons. 2. ✅ A1 practice. 3. ✅ DELF / DALF papers. 4. ✅ A2 → C2 lessons and practice. 5. Library (videos left).
+1. ✅ Engine in French + A1 lessons. 2. ✅ A1 practice. 3. ✅ DELF / DALF papers. 4. ✅ A2 → C2 lessons and practice. 5. ✅ Library.
 6. A native-level read-through of all content by a person. 7. Android app.

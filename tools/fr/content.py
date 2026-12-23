@@ -38,7 +38,7 @@ GRAMMAR = True   # the Grammar hub (gram_*.py)
 def soon():
     """the addresses that stay «Coming in French»: everything not finished above (langpack.py closes them)"""
     L, X = [l for l in ORDER if l not in LESSONS], [l for l in ORDER if l not in PAPERS]
-    out = [r"esc", r"videos", r"video-.*"]
+    out = [r"esc"]
     if not GRAMMAR: out += [r"verbos-reflexivos", r"gramatica", r"g-[a-z]+"]
     if not GUIDES: out += [r"guias", r"guia-.*", r"chuletas", r"chuleta-.*"]
     if not PAPERS: out += [r"examenes"]
