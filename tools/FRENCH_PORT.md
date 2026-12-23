@@ -71,6 +71,11 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
 |---|---|---|
 | Video call | Profe | French scenarios and spoken lines |
 
+## Conduct policy and help lines (tools/fr/engine_safety.py)
+- What the learner says is recognised in French as well as English before any AI sees it. Help lines: France 3114, Canada 9-8-8, Belgium 0800 32 123,
+  Switzerland 143, US 988 (checked December 2026: check them again each year).
+- After adding words to a list, run every French sentence of the app through `__safeIn(t, {peek: 1})`: «en retard» was once read as an English insult.
+
 ## Known gaps in the engine (French)
 - The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
   answer missing from a sentence's list is refused unless the learner has the AI second look.
