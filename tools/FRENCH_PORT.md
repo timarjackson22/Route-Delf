@@ -64,14 +64,17 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   about 0.3 s a syllable from the start of its line (it used to crawl through the music between two lines). Lyrics of another length than the video (a learner's own song) say so and offer «Tap when the singing starts».
   Nobody has played them for this list: levels are estimates, the tasks are open. Informal words for lyrics and Words › Informal: `slang.py`. Nothing yet for the exam, the news, sport, Switzerland or C2: none found with French subtitles.
   Android, for phase 6: CaptionBridge.java still asks YouTube for the «es» captions (two places) and names Ruta DELE's address.
+- ✅ Video call with Profe (`engine_vcall.py`, `VC_FLAG = true`) and the French of his chat (`engine_chat.py`): what he says, the commands he hears (répète, plus lentement, raccroche…), names, goodbyes, «je ne comprends pas»
+  (simpler French → the key word in English → English → an easier question), when to correct, thinking aloud (France / Québec), mouth shapes from French sounds (`g2fr`), subtitles with the French space before «! ?».
+  A mistake that can't be heard (mangé / manger, ses / ces) is not corrected in a call: the spelling is the phone's. The translation and verb drills don't run inside a call yet.
+  `node tools/fr/check_call.js` proves what he understands: 72 cases, and every short sentence of Read & Listen must reach him unchanged. JS `\b` fails next to «é, à, ê»: use the letter classes at the top of the file.
+  Not tested: a real microphone, real voices and a real AI's replies (the tests imitate the phone).
 - ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
-## Closed («Coming in French») until their content is French
-| Module | Route | What it needs |
-|---|---|---|
-| Video call | Profe | French scenarios and spoken lines |
+## Closed («Coming in French»)
+Nothing: every module has French content. Only the drills inside Profe's chat and call wait for theirs (see the gaps below).
 
 ## Conduct policy and help lines (tools/fr/engine_safety.py)
 - What the learner says is recognised in French as well as English before any AI sees it. Help lines: France 3114, Canada 9-8-8, Belgium 0800 32 123,
@@ -81,7 +84,7 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
 ## Known gaps in the engine (French)
 - The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
   answer missing from a sentence's list is refused unless the learner has the AI second look.
-- Profe's chat: a few canned replies and drill commands of the engine are still Spanish; the conjugation practice they opened is French now.
+- Profe's translation and verb drills (the app-run exercises in the chat) are off in French: a request goes to the AI, or to the practice page.
 - Written spelling is checked against the app's own dictionary. The full French Hunspell dictionary (npm `dictionary-fr`, MPL 2.0) was tried: 4 s and 460 MB in nspell, too heavy for a phone.
   gramdata/es.* and nspell are no longer loaded.
 - Read-aloud: a sentence that mixes English and French («Age uses avoir: elle a vingt ans») is read by one voice.

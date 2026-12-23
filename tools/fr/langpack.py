@@ -139,7 +139,7 @@ window.__frSoon = function (h) {
   const app = document.getElementById("app");
   app.innerHTML = '<div class="stack fr-soon"><p class="eyebrow">Route DELF</p><h1>Coming in French</h1>' +
     '<p>This part of the app is being written in French. Until it is ready this page stays closed, so everything you study here is French.</p>' +
-    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen (your own texts too), the videos, the Quick drill, Check yourself, the writing tasks, the flashcards (a business deck included), the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays, translation and DELF / DALF oral.</p>' +
+    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen (your own texts too), the videos, the video call with Profe, the Quick drill, Check yourself, the writing tasks, the flashcards (a business deck included), the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays, translation and DELF / DALF oral.</p>' +
     '<p><a class="btn" href="#curso">Go to the lessons</a></p></div>';
   try { window.scrollTo(0, 0); } catch (e) {}
   return true;
@@ -150,8 +150,8 @@ if "FR-SOON-DEF" not in s:
 elif SOON not in s:      # the list changed: a module was opened
     a = s.index("<script>/* ==FR-SOON-DEF== */"); b = s.index("</script>", a) + 9
     s = s[:a] + SOON + s[b:]
-# the video call speaks Spanish lines of its own: off until it is translated
-s = re.sub(r"const VC_FLAG = true;", "const VC_FLAG = false; /* Route DELF: calls are Spanish-only for now */", s)
+# the video call is open: its French is in engine_vcall.py
+s = re.sub(r"const VC_FLAG = false;(?: /\* Route DELF[^*]*\*/)?", "const VC_FLAG = true;", s)
 open(p, "w", encoding="utf-8").write(s)
 print("coming-soon guard" + ("" if s != n4 else ": already current"))
 

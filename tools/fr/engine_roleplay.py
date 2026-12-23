@@ -17,8 +17,8 @@ sub("/\\b(no|ni|sin|tampoco)\\s+(\\S+\\s+)?$/.test(t.slice(0, at))", "/\\b(pas|n
 # what Profe says after an answer
 rx(r'const TEACH = \{\n.*?\n  \};', '''const TEACH = {
     first: [["Excellent ! 🎉", "Great answer!"], ["Parfait ! 🌟", "Spot on!"], ["Très bien ! 👏", "Very good!"], ["Super ! 💪", "Brilliant!"], ["C’est ça ! 🙌", "That’s it!"], ["Bravo ! 🎯", "Nailed it!"]],
-    again: [["Cette fois, c’est bon ! 🎉", "You got it this time!"], ["Voilà ! 💪", "There you go!"], ["Très bien, vous avez réussi ! 👏", "Well done, you got it!"]],
-    retry: [["Presque ! 😊", "Almost! Let’s try that again."], ["Vous y êtes presque ! 🤏", "So close! Have another go."]],
+    again: [["Cette fois, c’est bon ! 🎉", "You got it this time!"], ["Voilà ! 💪", "There you go!"], ["Très bien, tu as réussi ! 👏", "Well done, you got it!"]],
+    retry: [["Presque ! 😊", "Almost! Let’s try that again."], ["Tu y es presque ! 🤏", "So close! Have another go."]],
     reveal: [["Ce n’est pas grave ! 👍", "No worries, this one is tricky."], ["Pas de problème ! 😊", "Don’t worry, you’ll get it next time."], ["Bien essayé ! 💪", "Good try! Here’s the answer."]],
     next: ["On continue !", "La suite !", "Une autre !"],
   };''', '"Cette fois, c’est bon ! 🎉"')
