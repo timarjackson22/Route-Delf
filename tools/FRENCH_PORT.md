@@ -69,8 +69,12 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   A mistake that can't be heard (mangé / manger, ses / ces) is not corrected in a call: the spelling is the phone's. The translation and verb drills don't run inside a call yet.
   `node tools/fr/check_call.js` proves what he understands: 72 cases, and every short sentence of Read & Listen must reach him unchanged. JS `\b` fails next to «é, à, ê»: use the letter classes at the top of the file.
   Not tested: a real microphone, real voices and a real AI's replies (the tests imitate the phone).
+- ✅ Profe's face goes with the voice (`engine_face.py`): the voice is chosen first, then the face (`pvFaceKey`): Luis–Ana, Diego–Carmen, Mateo–Sofía. Checked at start, when the phone's voice list changes, before a call opens
+  and at each French sentence of a call. The learner's own choice (`TS.pav`, `pvMine()`) is kept and comes back when a voice suits it; a French voice picked by hand wins over the picture. French and English voices are of the same gender when the phone has both.
+  Who is who: `FR_VOICES` / `FR_CODES` (Readium speech lists). Chrome on Android names only the language («français France»): taken for a woman's voice (the default of Google and Samsung) until the learner taps «It's a man's voice» (`TS.vxg`).
+  Never fall back to «p:luis» in new code: use `pvFaceKey()`. `node tools/fr/check_face.js` opens a call on 21 simulated phones and computers and compares face and voice.
 - ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French»)
