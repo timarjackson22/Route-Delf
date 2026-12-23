@@ -8,9 +8,11 @@ still closed, and the order of work.
 ## The build — after ANY change to index.html
 - French course: `tools/fr/a1_part1.py`, `tools/fr/a1_part2.py` (one Python dict per unit; fields listed at the top of part 1).
   Never edit the course inside index.html: edit the .py, then run the rebuild.
+- A1 practice: `tools/fr/a1_*.py` (texts, tasks, role-plays, sentences) and `engine_*.py`, embedded by `practice.py`; it stops when a word has
+  no meaning in `lexicon.py`.
 - `sh tools/fr/rebuild.sh` = `build.py` (writes the course between `/* ==FR-COURSE== */` markers) + `langpack.py`
-  (French voices and mic, France / Québec, storage of its own, branding, Profe's brief, the «Coming in French» guard).
-  Both are re-runnable. Run the rebuild after every `tools/patch_*.py` or `tools/sync_profe.py` too: those re-embed
+  (French voices and mic, France / Québec, storage of its own, branding, Profe's brief, the «Coming in French» guard)
+  + `practice.py`. All are re-runnable. Run the rebuild after every `tools/patch_*.py` or `tools/sync_profe.py` too: those re-embed
   engine sources that still contain Spanish wording, and the language pack puts the French back.
 - `build.py` checks every unit: required fields, table rows as long as their header, a blank in every fill-in, a valid
   answer index in every multiple choice. It stops on the first problem.
@@ -35,7 +37,7 @@ still closed, and the order of work.
   exists: remove it from `__frSoonRx` in langpack.py in the same change.
 
 ## Before every commit
-- `sh tools/fr/rebuild.sh`, then `node tools/profe_check.js`.
+- `sh tools/fr/rebuild.sh`, then `node tools/profe_check.js` and `node tools/fr/check_fixes.js` (the French grammar checker).
 - Smoke test: the page opens with no errors on #inicio, #curso, every #a1-uN, #a1-exam, a Check yourself card and Profe.
 - Commit messages say what changed for the learner; end with «costs: no impact» unless an outside service changed.
 

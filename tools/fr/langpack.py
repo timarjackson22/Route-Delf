@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Route DELF language pack (re-runnable): storage of its own, French voices and mic, France / Québec, branding."""
-import sys, re
+import os, sys, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
+import content
 p = sys.argv[1] if len(sys.argv) > 1 else "index.html"
 s = open(p, encoding="utf-8").read()
 n0 = s
@@ -101,7 +103,7 @@ LBL = {"(Errores comunes)": "(Erreurs fréquentes)", "(Dominio)": "(Maîtrise)",
        "(Explicación)": "(Explication)", "(Ejemplos)": "(Exemples)", "(Diálogos)": "(Dialogues)", "(Diálogo)": "(Dialogue)", "(Cómo decidir)": "(Comment choisir)"}
 for a, b in LBL.items():
     s = s.replace('class="es">' + a, 'class="es">' + b)
-s = s.replace('"Unidad " + (i + 1)', '"Unité " + (i + 1)').replace('"Unidad " + (ui + 1)', '"Unité " + (ui + 1)')
+s = s.replace('" · Unidad " + (i + 1)', '" · Unité " + (i + 1)'); s = s.replace('"Unidad " + (i + 1)', '"Unité " + (i + 1)').replace('"Unidad " + (ui + 1)', '"Unité " + (ui + 1)')
 # whole words only, never inside identifiers or URLs
 s = re.sub(r"(?<![\w/.-])DELE(?![\w/-])", "DELF", s)
 s = re.sub(r"(?<![\w/.-])Spanish(?![\w/-])", "French", s)
@@ -129,16 +131,15 @@ if "==FR-SOON==" not in s:
     b = s.find("\n", s.find('const sh = document.getElementById("sheet")', a)) + 1
     s = s[:b] + GUARD + s[b:]
 SOON = '''<script>/* ==FR-SOON-DEF== */
-window.__frSoonRx = /^(escuchar|leer|leer-add|my-.*|escritura.*|verbos.*|verbo-\\d+|gramatica|g-[a-z]+|guias|guia-.*|recursos|esc|nivel|(a1|a2|b1|b2|c1|c2)-(mock|vocab|examen.*)|examenes|videos|video-.*|palabras?|palabra-.*|visual(\\/.*)?|sinonimos|wordbuilder(\\/.*)?|frases|chuletas|chuleta-.*|drill|plan)$/;
+window.__frSoonRx = /^(''' + content.soon() + r''')$/;
 window.__frSoon = function (h) {
   let soon = window.__frSoonRx.test(h);
-  if (!soon && /^repaso-/.test(h)) soon = !/^repaso-(a1|a2|b1|b2|c1|c2|mine|u-.*)$/.test(h);
-  if (!soon) try { if (typeof LI !== "undefined" && LI[h]) soon = true; } catch (e) {}
+  if (!soon && /^repaso-/.test(h)) soon = !/^repaso-(a1|a2|b1|b2|c1|c2|mine|w2500|frases|wordbuild|visual|bizfin|u-.*)$/.test(h);
   if (!soon) return false;
   const app = document.getElementById("app");
   app.innerHTML = '<div class="stack fr-soon"><p class="eyebrow">Route DELF</p><h1>Coming in French</h1>' +
     '<p>This part of the app is being written in French. Until it is ready this page stays closed, so everything you study here is French.</p>' +
-    '<p><b>Ready now:</b> the A1 lessons (vocabulary, grammar with the reasons, examples, dialogues and Mastery exercises), Check yourself, the lesson flashcards, the DELF A1 exam guide, and Profe’s chat.</p>' +
+    '<p><b>Ready now:</b> the lessons of all six levels, A1 to C2 (vocabulary, grammar with the reasons, examples, dialogues and exercises), complete practice exams, the 658-verb conjugator and its practice, the placement test, the study plan, Read &amp; Listen (your own texts too), the videos, the Quick drill, Check yourself, the writing tasks, the flashcards (a business deck included), the exam guides and one-page sheets, the word bank, the picture dictionary, the survival kit, synonyms, the word builder, and Profe’s chat, role-plays, translation and DELF / DALF oral.</p>' +
     '<p><a class="btn" href="#curso">Go to the lessons</a></p></div>';
   try { window.scrollTo(0, 0); } catch (e) {}
   return true;
@@ -146,6 +147,9 @@ window.__frSoon = function (h) {
 </script>'''
 if "FR-SOON-DEF" not in s:
     s = s.replace("<head>\n", "<head>\n" + SOON + "\n", 1)
+elif SOON not in s:      # the list changed: a module was opened
+    a = s.index("<script>/* ==FR-SOON-DEF== */"); b = s.index("</script>", a) + 9
+    s = s[:a] + SOON + s[b:]
 # the video call speaks Spanish lines of its own: off until it is translated
 s = re.sub(r"const VC_FLAG = true;", "const VC_FLAG = false; /* Route DELF: calls are Spanish-only for now */", s)
 open(p, "w", encoding="utf-8").write(s)
@@ -157,7 +161,6 @@ s = s.replace('greet = hr < 12 ? "¡Buenos días!" : hr < 19 ? "¡Buenas tardes!
 s = s.replace('sal = hr < 12 ? "¡Buenos días" : hr < 19 ? "¡Buenas tardes" : "¡Buenas noches"', 'sal = hr < 18 ? "Bonjour" : "Bonsoir"')
 for a, b in (('"Tu ruta"', '"Ta route"'), ('"¡A practicar!"', '"On pratique !"'), ('"La biblioteca"', '"La bibliothèque"')):
     s = s.replace(a, b)
-s = s.replace("|drill|plan)$/;", "|drill|plan|hoy|(a2|b1|b2|c1|c2)-u\\d+)$/;")
 open(p, "w", encoding="utf-8").write(s)
 print("greetings" + ("" if s != n5 else ": already current"))
 s = open(p, encoding="utf-8").read(); s2 = s.replace("Palabra del día · Word of the day", "Mot du jour · Word of the day")
@@ -194,8 +197,11 @@ if s2 != s: open(p, "w", encoding="utf-8").write(s2)
 # 10. The Spanish vocabulary themes (VOCAB) must not feed French levels; Profe's practice keeps only what is French now.
 s = open(p, encoding="utf-8").read(); n7 = s
 s = s.replace("COURSE.forEach((l) => { l.themes = VOCAB[l.id] || []; });", "COURSE.forEach((l) => { l.themes = l.themes || []; }); /* Route DELF: VOCAB is Spanish */")
-CSS = '<style id="fr-hide">/* Route DELF: practice whose content is still Spanish */ #tutor [data-act="pr-pat"], #tutor [data-act="pr-conj"], #tutor [data-act="pr-syn"], #tutor [data-act="pr-wb"], #tutor [data-act="pr-type"] { display: none !important }</style>'
+CSS = '<style id="fr-hide">/* Route DELF: practice with no French content yet: nothing hidden now */</style>'
 if 'id="fr-hide"' not in s:
     s = s.replace("</head>", CSS + "\n</head>", 1)
+elif CSS not in s:
+    a = s.index('<style id="fr-hide">'); b = s.index("</style>", a) + 8
+    s = s[:a] + CSS + s[b:]
 open(p, "w", encoding="utf-8").write(s)
 print("practice filter" + ("" if s != n7 else ": already current"))

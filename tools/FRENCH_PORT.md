@@ -13,33 +13,73 @@ Build prompt and decisions: «Route DELF — French A1–C2 copy of Ruta DELE: b
   a dialogue, Mastery (fill-in, multiple choice, translation, correct the mistake), common mistakes, spelling note.
 - DELF A1 exam guide (four tests, timings, pass mark 50/100 with 5/25 per test) and a 10-question mock.
 
-## Open now
-Lessons A1, Mastery, Check yourself (built from the lessons), lesson flashcards, the A1 exam guide, Profe's chat
-and his Vocabulary practice, progress, settings, My mistakes.
+## Phase 2 (A1 practice)
+`tools/fr/practice.py` (last step of rebuild.sh) checks and embeds the practice content, then patches the engine; `engine_*.py` hold
+the patches (each one stops the build if the engine text it expects has changed).
+- ✅ Read & Listen: ten texts (tools/fr/a1_read.py), one kind each: chat, announcement, small ad, email, directions, interview, menu,
+  weather, story, festival. `u` = the unit a text follows: it uses no grammar from later units.
+- ✅ French dictionary for tap-a-word, Verbatim and the read-aloud voice switch: tools/fr/lexicon.py builds `TG` and
+  dictdata/fr-en.json (full dictionary since engine_texts) from the lessons' vocabulary, the glossaries, about 120 verbs and the little words. The build stops on a word
+  without a meaning (names go in names.py). It replaces the 6,300-form Spanish `TG`; the Spanish expression bank is off.
+- ✅ Check yourself and Quick drill (engine_check.py + engine.js). Phase 1 left Spanish drills in Check yourself (papa / papá, stressed
+  syllables, tildes, «yo / tú» conjugation, Spanish exam texts in the chapter challenge); they are now French: sound pairs (tu / tout,
+  deux / douze, français / française), accents with the reason, misspellings, French persons. No syllable or stress drills: French always
+  stresses the last sounded syllable. Quick drill uses units 1…`frReach()` = the highest unit opened, so nothing is asked before it is taught.
+- ✅ Writing (a1_write.py, engine_write.py): nine DELF A1 tasks (one form, eight short messages, 40 words), each with a model answer, marked out
+  of 25. A task opens its grammar from the units before it (`u`).
+- ✅ Role-plays (a1_roleplay.py, engine_roleplay.py): 13 situations of 5 steps, units 2–10. `@num @place @nat @spell` in an accept list = any
+  number, place, nationality, spelled word.
+- ✅ Translation (a1_trans.py, engine_trans.py): 125 sentences of our own plus the lessons' examples, both directions, only from units already
+  opened. Every sentence lists its other right answers (tu / vous, on / nous, question forms).
+- ✅ French grammar checker (`frFixes` in engine.js, used by Writing, role-plays, translation and Profe's corrections): 15 groups of rules, each
+  with its reason. `node tools/fr/check_fixes.js` proves it: no correction on any right sentence of the course, and every planted mistake caught.
+  Run it after any change to engine.js or the content.
+- `python3 tools/fr/teach_order.py` lists words used before a unit teaches them (to read through; it does not stop the build).
+- New functions in engine.js share one scope with the whole engine: search index.html for the name first (the Survival Kit has a `frBank`).
+
+## Phase 3 (A2 to C2, exams, library)
+What is taught follows the DELF / DALF programme and the usual order of the great French courses; every text, example and exercise is our own.
+- ✅ Lessons A2 (10 units), B1 (10), B2 (9), C1 (8), C2 (6): `<level>_part1.py`, `<level>_part2.py`; exam guide, mock and vocabulary per level: `<level>_exam.py`. SYLLABUS.md has the
+  plan, CONTENT_BRIEFS.md the format of every content file. `content.py` says which levels are finished (`PRACTICE`, `PAPERS`, `GUIDES`) and which addresses stay closed (`soon()`).
+- ✅ Practice for every level: `<level>_read / _write / _roleplay / _trans.py` (53 texts, 49 writing tasks, 56 role-plays, a translation bank). Checked by `check_practice.py <level>`.
+- ✅ Exams: two complete papers per level, `<level>_papers.py` → examdata/ (`make_papers.py`), in the official format (CONTENT_BRIEFS section 1), `check_papers.py`.
+- ✅ Dictionary: `<level>_words.py` holds the words the texts use beyond the lessons' vocabulary; `missing_words.py <level>` lists what is still unexplained; the build stops on any.
+- ✅ Library: 18 grammar guides (`guides_1/2.py`), one-page sheets (`cheats.py`), word bank (engine_words.py: the lessons' words by unit + dictionary + verbs), survival kit (`kit.py`),
+  word builder (`wordbuilder.py`), synonyms (`synonyms.py`), picture dictionary (`visual.py`: French words for the engine's drawings, France / Québec pairs), 658 verbs (`make_verbs.py`).
+- ✅ Grammar hub: `gram_<name>.py` (12 lists, about 1,550 words, each with rules and mistakes; `check_gram.py`) → gramdata/<id>.json (`engine_grammar.py`). The ids stay the engine's.
+- ✅ Profe: conjugation (engine_conj.js: French tenses per level, agreement with être, elision; typed answers letter by letter, spoken ones by sound), survival kit, synonyms, word builder.
+- ✅ Business flashcards (#repaso-bizfin): 36 topics, about 2,100 cards with an example each (`biz_1.py` … `biz_6.py`, CONTENT_BRIEFS section 10, `check_biz.py`; no card twice). engine_biz.py: topic picker, example and note on the back,
+  «business» filter in the word bank. The pronunciation line (`ipa`) and the region label of the engine's flashcards were Spanish and are off. While a file is half written: `BIZ_DRAFT=1 sh tools/fr/rebuild.sh`.
+- ✅ Profe: DELF / DALF oral. 117 tasks (`<level>_oral.py`, CONTENT_BRIEFS section 9), in the parts of the real exam; `check_oral.py` checks their shape, `grade_oral.js` that the app marks every sample answer 23/25 or more.
+  Engine (engine_oral_a.js, engine_oral_b.js, embedded by engine_oral.py): new modes `cards` (A1: the learner asks, Profe replies) and `rec` (C2: a recording heard twice), «Full oral» (one task of each part, marks at the end),
+  sample answers to the examiner's questions, keywords matched from the start of a word, and three limits on the mark: not in French, off the subject, points left out. While a level is half written: `ORAL_DRAFT=1 sh tools/fr/rebuild.sh`.
+- ✅ Your own texts (#leer-add: paste, photos of pages, PDF, Word, web link) and the word page (#palabra-…). `dict_fr.json.gz` = Wiktionary's French entries (CC BY-SA 4.0) from the npm packages @langle/fr and
+  @langle/fr-en, versions and checksums fixed in `make_dict.py` (run by hand, only to refresh). `dictionary.py` puts the lessons' meanings on top and writes dictdata/fr-en.json (32,700 words, most used first: the index is the rank)
+  and fr-xp.json (13,900 expressions). engine_texts.js / engine_texts_x.js, embedded by engine_texts.py: look-up, sentences, French page furniture, glossary, quiz, AI questions, expressions with the verb conjugated or words
+  in between. The engine's own functions stay under the name …0. Level estimate: fitted on 221 graded texts of the app; 189 land within one level, sentence length does most of the work, so dialogues score low.
+  Android: the app's offline translator (TranslateBridge.java) reads Spanish. The page ignores it until a build has `AndroidTR.lang()` = "fr"; until then sentences go to MyMemory (fr → en), as on the web.
+- ✅ Videos (#videos): 145 videos in 9 kinds, A1 to C2 (`videos.py`: id, level, title, channel, length, note, six topic words; `engine_videos.py` puts them in the page). Checked with YouTube's oEmbed service only: each exists, belongs to the
+  channel named and may play in other apps (`python3 tools/fr/check_videos.py` asks again). Nobody has watched them for this list: levels are estimates, notes say only what title, channel and series tell, and the listening tasks are open
+  (no quiz with «right» answers). Whoever watches one can correct its line, or write a quiz (`q` in engine_videos.py; the page already shows it). Informal words for lyrics, captions and Words › Informal: `slang.py`.
+  Switzerland has no video yet. Android, for phase 6: CaptionBridge.java still asks YouTube for the «es» captions (two places) and names Ruta DELE's address; on the web, subtitles are YouTube's own and songs get LRCLIB's lyrics.
+- ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+  already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French») until their content is French
 | Module | Route | What it needs |
 |---|---|---|
-| A2, B1, B2, C1, C2 lessons | #a2-u1 … | units in tools/fr/<level>_part*.py |
-| Quick drill | #drill | its own exercises use Spanish words; switch them to the lessons' vocabulary |
-| Read & Listen | #leer | French texts (tools/content/add_*.py pattern) |
-| Writing tasks | #escritura | French DELF writing tasks + the grader's French checks |
-| Grammar, verbs, guides, cheat sheets | #gramatica, #verbos, #guias | French reference pages; French conjugation data |
-| Word bank, synonyms, Word Builder, Survival Kit, picture dictionary, videos | #palabras … | French word lists |
-| Full exams, mock skills, placement test | #a1-examen…, #nivel | DELF papers written from scratch |
-| Today's session | #hoy | needs the practice above |
-| Profe's role-plays, translation, verbs, DELF oral, video call | Profe | French scenarios and spoken lines |
+| Video call | Profe | French scenarios and spoken lines |
 
 ## Known gaps in the engine (French)
-- The grammar checker (`quickFixes`), the answer judge and the usage knowledge are Spanish rules: in French they find
-  nothing (no false corrections, but no help either). French rules come with phase 2.
+- The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
+  answer missing from a sentence's list is refused unless the learner has the AI second look.
+- Profe's chat: a few canned replies and drill commands of the engine are still Spanish; the conjugation practice they opened is French now.
+- Written spelling is checked against the app's own dictionary. The full French Hunspell dictionary (npm `dictionary-fr`, MPL 2.0) was tried: 4 s and 460 MB in nspell, too heavy for a phone.
+  gramdata/es.* and nspell are no longer loaded.
 - Read-aloud: a sentence that mixes English and French («Age uses avoir: elle a vingt ans») is read by one voice.
 - Android: the APK still carries Ruta DELE's package name; a separate French app comes in phase 6.
 
 ## Order of work
-1. ✅ Engine in French + A1 lessons.
-2. A1 practice: Quick drill, Read & Listen (10 short texts), writing tasks, role-plays, translation bank.
-3. DELF A1 exam: two full papers with recordings.
-4. A2 → C2 lessons, one level at a time.
-5. Library: grammar, verbs (French conjugation data), word bank.
-6. Android app.
+1. ✅ Engine in French + A1 lessons. 2. ✅ A1 practice. 3. ✅ DELF / DALF papers. 4. ✅ A2 → C2 lessons and practice. 5. ✅ Library.
+6. A native-level read-through of all content by a person. 7. Android app.

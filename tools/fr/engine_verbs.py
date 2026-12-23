@@ -1,0 +1,11 @@
+# Route DELF · engine patches for the verb pages and everything that conjugates (run by practice.py)
+sub('fetch("verbdata/verbs-index.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { window.__verbsReady = true; return (VI = j); })',
+    'fetch("verbdata/fr-verbs.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { window.__verbsReady = true; return (VI = frVerbsIn(j)); })')
+sub('<h1>Verbs</h1><p class="es-sub">Verbos · diccionario de verbos</p>', '<h1>Verbs</h1><p class="es-sub">Les verbes · tous les temps</p>')
+sub("  function verbsList() {\n", "  function verbsList() { return frVerbsList();\n")
+sub("  function vfilter() {\n", "  function vfilter() { return frVerbFilter();\n")
+sub("  function vrows(list) {\n", "  function vrows(list) { return frVRows(list);\n")
+sub("  function verbDetail(i) {\n", "  function verbDetail(i) { return loadIndex().then(() => frVerbDetail(i)).catch(() => { app.innerHTML = '<div class=\"stack\"><p class=\"callout\">The verb list couldn’t load. Check your internet connection and open this page again.</p></div>'; });\n")
+sub("  function verbLemma(w, guess) {\n", "  function verbLemma(w, guess) { return frVLemma(w);\n")
+sub("  function conjAnswer(v, q) {\n", "  function conjAnswer(v, q) { return frConjAnswer(v, q);\n")
+rx(r'''        out\.push\("«" \+ v \+ "»: presente " \+ pp\(R\.pres\).*?\n''', '''        out.push(String(frConjAnswer(v, "") || "").replace(/\\*/g, "").replace(/\\n+/g, " "));\n''', 'out.push(String(frConjAnswer(v, "")')
