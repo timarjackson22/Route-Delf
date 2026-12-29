@@ -30,7 +30,7 @@ import java.util.zip.ZipInputStream;
 final class VoskWake {
     interface Ev { void on(String type, String text); }
     static final String URL_FR = "https://github.com/timarjackson22/Route-Delf/releases/download/vosk/vosk-model-small-fr.zip";
-    static final String[] LEADS = { "ok", "okay", "dis", "salut", "bonjour", "allô" };
+    static final String[] LEADS = { "ok", "okay", "dis", "salut", "bonjour" };
     static final String[] NAMES = { "prof", "profe" }; // a French «Ok Profe» sounds like «ok prof»
     static final String FILL = "de la que le les un une des et à en il elle on nous vous ils elles je tu ne pas plus pour par avec sans sur dans est es suis sommes êtes sont ai as a avons avez ont ce cette ces mon ma mes ton ta tes son sa ses notre votre leur qui quoi où quand comment pourquoi combien mais ou donc car si oui non bien mal bon bonne très trop peu beaucoup aussi encore toujours jamais déjà ici là maintenant demain hier matin soir nuit jour semaine mois an année temps heure minute maison travail bureau école cours classe leçon examen question réponse mot phrase français anglais merci pardon bonjour bonsoir salut allô monsieur madame ami amie famille père mère fils fille frère sœur ville pays rue café thé eau pain table porte chose homme femme vie monde professeur professeure profession professionnel professionnelle profond profonde profondeur profiter profite profil preuve preuves produit problème programme projet propre prochain proche près prêt prend prendre parfait parce voilà voici fait faire aller vais va veux peux dois dit dire voir voit parler parle écouter écoute regarder regarde manger lire écrire menu suivant répéter accord attends attendez alors après avant";
     static Model model; static boolean loading;

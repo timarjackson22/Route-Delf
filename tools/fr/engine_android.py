@@ -4,3 +4,4 @@ s = s.replace("https://api.github.com/repos/timarjackson22/Ruta-dele/releases/ta
 for _n in ("autobackup.json", "daily.ics", "curriculum.xlsx", "curriculum-audit.json"): s = s.replace('"ruta-dele-' + _n + '"', '"route-delf-' + _n + '"')
 s = s.replace('crSave("ruta-dele-" + what', 'crSave("route-delf-" + what')
 s = s.replace("(ruta-dele-autobackup.json)", "(route-delf-autobackup.json)")
+sub('(j.assets || []).find((x) => /\\.apk$/.test(x.name))', '(j.assets || []).find((x) => x.name === "route-delf.apk")')
