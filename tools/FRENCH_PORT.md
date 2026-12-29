@@ -78,7 +78,9 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
 - ✅ Profe's drills (`engine_drill.js` / `.py`): «je veux pratiquer les verbes / le verbe aller au futur / la traduction» starts six questions in the chat or in a call. The app
   marks them (no AI); commands: un indice, je ne sais pas, passe, répète, stop. A question of the learner's own goes to Profe, who then comes back to the exercise (`__frd.back`). The Spanish
   drills (`tCur.drill`, `tCur.trd`) stay off. Test: `node tools/fr/check_drill.js`.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face, engine_drill (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- ✅ Two voices in one sentence (`engine_aloud.js` / `.py`): every word gets a weight, French or English, and the split of the text that costs least wins (`faSplit`); read-aloud, page view and
+  Profe's voice all use it. A word read by the wrong voice: give it a weight in `FA_F`, `FA_E` or `FA_0`. Test: `node tools/fr/check_aloud.js`.
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face, engine_drill, engine_aloud (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French»)
@@ -90,11 +92,11 @@ Nothing: every module has French content.
 - After adding words to a list, run every French sentence of the app through `__safeIn(t, {peek: 1})`: «en retard» was once read as an English insult.
 
 ## Known gaps in the engine (French)
-- The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
+- The grammar checker (`tools/fr/engine.js`: A1–A2 rules in `frFixes`, B1–C1 rules in `frFixesUp`: subjunctive, si, que / qui / dont, participles, verbs with à / de, comparison, pronoun order,
+  calques of English) works by rules only: it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
   answer missing from a sentence's list is refused unless the learner has the AI second look.
 - Written spelling is checked against the app's own dictionary. The full French Hunspell dictionary (npm `dictionary-fr`, MPL 2.0) was tried: 4 s and 460 MB in nspell, too heavy for a phone.
   gramdata/es.* and nspell are no longer loaded.
-- Read-aloud: a sentence that mixes English and French («Age uses avoir: elle a vingt ans») is read by one voice.
 - Android: the APK still carries Ruta DELE's package name; a separate French app comes in phase 6.
 
 ## Order of work
