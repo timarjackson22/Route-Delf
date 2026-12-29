@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -32,7 +32,7 @@ import java.util.Collections;
 
 public class MainActivity extends Activity {
     static final String HOST = "timarjackson22.github.io";
-    static final String URL = "https://" + HOST + "/Ruta-dele/";
+    static final String URL = "https://" + HOST + "/Route-Delf/";
     static final int REQ_MIC = 7, REQ_NOTIF = 8, REQ_FILE = 9, REQ_CAM = 10, REQ_SHOT = 11, REQ_SHOTP = 12;
     Uri shotUri = null; boolean camShotPending = false;
     PermissionRequest camReq = null;
@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
         // Keep the web view at 100% and pass the setting to the app, which scales the whole layout evenly.
         float fs = getResources().getConfiguration().fontScale;
         s.setTextZoom(100);
-        s.setUserAgentString(s.getUserAgentString() + " RutaDELEApp/1 RDFont/" + String.format(java.util.Locale.US, "%.2f", fs));
+        s.setUserAgentString(s.getUserAgentString() + " RutaDELEApp/1 RouteDELFApp/1 RDFont/" + String.format(java.util.Locale.US, "%.2f", fs));
         web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
 
         tts = new TtsBridge(this, web);

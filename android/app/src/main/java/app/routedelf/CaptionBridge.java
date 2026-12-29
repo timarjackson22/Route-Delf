@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -20,7 +20,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Spanish captions for Practice › Videos: the video's own YouTube caption track (made by the channel, or YouTube's
+ * French captions for Practice › Videos: the video's own YouTube caption track (made by the channel, or YouTube's
  * automatic one) with its timings, plus YouTube's English translation of it. Free, no keys: the same public steps the
  * open-source transcript tools use (watch page → player data → caption track). Websites can't do this (browsers block
  * it), so the app does it here.
@@ -88,7 +88,7 @@ public class CaptionBridge {
     static String unq(String s) { try { return new JSONArray("[\"" + s + "\"]").getString(0); } catch (Exception e) { return s; } }
     String httpUa(String url, String ua) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        c.setConnectTimeout(15000); c.setReadTimeout(20000); c.setRequestProperty("User-Agent", ua); c.setRequestProperty("Accept-Language", "es,en;q=0.8");
+        c.setConnectTimeout(15000); c.setReadTimeout(20000); c.setRequestProperty("User-Agent", ua); c.setRequestProperty("Accept-Language", "fr,en;q=0.8");
         if (!cookie.isEmpty()) c.setRequestProperty("Cookie", cookie);
         int code = c.getResponseCode(); if (code >= 400) { c.disconnect(); throw new IOException("HTTP " + code); }
         try (InputStream in = c.getInputStream()) { ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] buf = new byte[16384]; int n; while ((n = in.read(buf)) > 0) b.write(buf, 0, n); return b.toString("UTF-8"); }
@@ -105,7 +105,7 @@ public class CaptionBridge {
         c.setConnectTimeout(15000);
         c.setReadTimeout(20000);
         c.setRequestProperty("User-Agent", UA);
-        c.setRequestProperty("Accept-Language", "es,en;q=0.8");
+        c.setRequestProperty("Accept-Language", "fr,en;q=0.8");
         if (!cookie.isEmpty()) c.setRequestProperty("Cookie", cookie);
         if (post != null) {
             c.setRequestMethod("POST");
@@ -137,8 +137,8 @@ public class CaptionBridge {
         JSONArray tracks = null;
         String status = "", secs = "";
         for (String[] cl : clients) {
-            JSONObject ctx = new JSONObject().put("client", new JSONObject().put("clientName", cl[0]).put("clientVersion", cl[1]).put("hl", "es"));
-            if (cl[0].startsWith("WEB_EMBEDDED")) ctx.put("thirdParty", new JSONObject().put("embedUrl", "https://timarjackson22.github.io/Ruta-dele/"));
+            JSONObject ctx = new JSONObject().put("client", new JSONObject().put("clientName", cl[0]).put("clientVersion", cl[1]).put("hl", "fr"));
+            if (cl[0].startsWith("WEB_EMBEDDED")) ctx.put("thirdParty", new JSONObject().put("embedUrl", "https://timarjackson22.github.io/Route-Delf/"));
             JSONObject body = new JSONObject().put("context", ctx).put("videoId", vid);
             JSONObject pr;
             try { pr = new JSONObject(http("https://www.youtube.com/youtubei/v1/player?key=" + k.group(1) + "&prettyPrint=false", body.toString())); }
@@ -155,11 +155,11 @@ public class CaptionBridge {
         JSONObject best = null;
         for (int i = 0; i < tracks.length(); i++) {
             JSONObject t = tracks.getJSONObject(i);
-            if (!t.optString("languageCode").startsWith("es")) continue;
+            if (!t.optString("languageCode").startsWith("fr")) continue;
             boolean asr = "asr".equals(t.optString("kind"));
             if (best == null || ("asr".equals(best.optString("kind")) && !asr)) best = t;
         }
-        if (best == null) return new JSONObject().put("none", true).put("status", "no Spanish track").put("secs", secs);
+        if (best == null) return new JSONObject().put("none", true).put("status", "no French track").put("secs", secs);
         String base = best.getString("baseUrl");
         String es = http(base, null);
         if (!es.contains("<text") && !es.contains("<p ")) es = http(base.replace("&fmt=srv3", ""), null);

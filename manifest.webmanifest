@@ -2,7 +2,7 @@
   "name": "Route DELF — French A1–C2",
   "short_name": "Route DELF",
   "description": "French course A1–C2 for the DELF and DALF, with Profe.",
-  "lang": "es",
+  "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "id": "route-delf",
@@ -33,7 +33,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Escuchar",
+      "name": "Écouter",
       "url": "./#escuchar",
       "icons": [
         {
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "2.500 palabras",
+      "name": "Vocabulaire",
       "url": "./#palabras",
       "icons": [
         {

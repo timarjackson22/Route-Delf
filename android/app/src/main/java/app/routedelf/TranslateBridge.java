@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -14,7 +14,7 @@ import com.google.mlkit.nl.translate.TranslatorOptions;
 import org.json.JSONObject;
 
 /**
- * Offline Spanish → English translation (Google ML Kit, about 30 MB downloaded once).
+ * Offline French → English translation (Google ML Kit, about 30 MB downloaded once).
  * JavaScript: AndroidTR.translate(id, text). Results arrive at window.__atr.ev(id, text, error).
  */
 public class TranslateBridge {
@@ -26,7 +26,7 @@ public class TranslateBridge {
     TranslateBridge(WebView web) {
         this.web = web;
         tr = Translation.getClient(new TranslatorOptions.Builder()
-                .setSourceLanguage(TranslateLanguage.SPANISH)
+                .setSourceLanguage(TranslateLanguage.FRENCH)
                 .setTargetLanguage(TranslateLanguage.ENGLISH)
                 .build());
     }
@@ -38,6 +38,10 @@ public class TranslateBridge {
 
     @JavascriptInterface
     public boolean available() { return true; }
+
+    /** the language it reads: the page only uses it when this is "fr" */
+    @JavascriptInterface
+    public String lang() { return "fr"; }
 
     @JavascriptInterface
     public void translate(final String id, final String text) {

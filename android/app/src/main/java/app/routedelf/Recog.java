@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -53,7 +53,7 @@ final class Recog {
         return null;
     }
 
-    /** Spanish (or any language) for the ON-DEVICE recogniser: is it installed, and download it (Android 13+). Results go to cb. */
+    /** French (or any language) for the ON-DEVICE recogniser: is it installed, and download it (Android 13+). Results go to cb. */
     interface Cb { void on(String type, String json); }
     static void modelInfo(Context c, String lang, Cb cb) {
         if (Build.VERSION.SDK_INT < 33 || !onDevice(c)) { cb.on("model", "{\"lang\":\"" + lang + "\",\"state\":\"unsupported\"}"); return; }

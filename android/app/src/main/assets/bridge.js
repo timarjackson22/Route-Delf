@@ -1,4 +1,4 @@
-/* Ruta DELE Android bridge: gives the web app speechSynthesis and SpeechRecognition backed by Android. */
+/* Route DELF Android bridge: gives the web app speechSynthesis and SpeechRecognition backed by Android. */
 (function () {
   if (window.__rutaBridge) return;
   window.__rutaBridge = true;
@@ -11,7 +11,7 @@
       getVoices: function () { return voices.slice(); },
       speak: function (u) {
         var id = String(++seq); cbs[id] = u; S.speaking = true;
-        var lang = u.lang || (u.voice && u.voice.lang) || "es-US";
+        var lang = u.lang || (u.voice && u.voice.lang) || "fr-FR";
         // v392: a sentence the page queues behind the one playing (u.__q) goes in behind it instead of replacing it
         var nx = !!(u.__q && A.speakNext && Object.keys(cbs).length > 1);
         try { (nx ? A.speakNext : A.speak).call(A, id, String(u.text || ""), lang, +u.rate || 1, +u.pitch || 1, u.voice && u.voice.name ? u.voice.name : ""); } catch (e) { fin(id, "error"); }
@@ -67,13 +67,13 @@
       var a = [], c = ev.conf || []; for (var k = 0; k < ev.alts.length; k++) a.push({ transcript: k === 0 ? t : ev.alts[k], confidence: typeof c[k] === "number" && c[k] >= 0 ? c[k] : -1 });
       a.isFinal = true; a.item = function (i) { return a[i]; }; a.__ev = ev; return a; }
     function fire(r, list, idx) { list.item = function (i) { return list[i]; }; try { if (r.onresult) r.onresult({ results: list, resultIndex: idx }); } catch (e) {} }
-    function SR() { this.lang = "es-US"; this.interimResults = false; this.continuous = false; this.maxAlternatives = 1; this.onresult = this.onerror = this.onend = this.onstart = this.onspeechstart = this.onspeechend = this.onaudiostart = this.onsoundstart = null; this._final = []; this._fev = []; this._ev = null; }
+    function SR() { this.lang = "fr-FR"; this.interimResults = false; this.continuous = false; this.maxAlternatives = 1; this.onresult = this.onerror = this.onend = this.onstart = this.onspeechstart = this.onspeechend = this.onaudiostart = this.onsoundstart = null; this._final = []; this._fev = []; this._ev = null; }
     // v226: one owner at a time. A new start ends the previous owner cleanly (it used to wait for ever), and stop/abort
     // from a recogniser that no longer owns the mic do nothing (they used to kill whoever was listening).
     SR.prototype.start = function () {
       var prev = active;
       if (prev && prev !== this) { try { R.cancel(); } catch (e) {} active = null; try { if (prev.onerror) prev.onerror({ error: "aborted" }); } catch (e) {} try { if (prev.onend) prev.onend({}); } catch (e) {} }
-      active = this; this._final = []; this._fev = []; this._ev = null; jsSid++; floor = seen; R.start(this.lang || "es-US", !!this.interimResults, !!this.continuous);
+      active = this; this._final = []; this._fev = []; this._ev = null; jsSid++; floor = seen; R.start(this.lang || "fr-FR", !!this.interimResults, !!this.continuous);
     };
     SR.prototype.stop = function () { if (active === this) R.stop(); };
     SR.prototype.abort = function () { if (active === this) R.cancel(); };

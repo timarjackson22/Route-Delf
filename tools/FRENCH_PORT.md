@@ -57,13 +57,12 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   @langle/fr-en, versions and checksums fixed in `make_dict.py` (run by hand, only to refresh). `dictionary.py` puts the lessons' meanings on top and writes dictdata/fr-en.json (32,700 words, most used first: the index is the rank)
   and fr-xp.json (13,900 expressions). engine_texts.js / engine_texts_x.js, embedded by engine_texts.py: look-up, sentences, French page furniture, glossary, quiz, AI questions, expressions with the verb conjugated or words
   in between. The engine's own functions stay under the name …0. Level estimate: fitted on 221 graded texts of the app; 189 land within one level, sentence length does most of the work, so dialogues score low.
-  Android: the app's offline translator (TranslateBridge.java) reads Spanish. The page ignores it until a build has `AndroidTR.lang()` = "fr"; until then sentences go to MyMemory (fr → en), as on the web.
+  Android: the app's offline translator (TranslateBridge.java) reads French since Route DELF has its own app (`AndroidTR.lang()` = "fr"); on the web sentences go to MyMemory (fr → en).
 - ✅ Videos (#videos): a short list of 43, A1 to C1, all readable along (the owner, December 2026: «too many, and a lot don't have captions»; there were 145). `videos.py` says the rule and how it was checked:
   32 videos have French subtitles in the picture (seen on still frames), 11 songs have timed lyrics as long as the video (`LYRICS`: the LRCLIB number; the page takes that version, not the first one found).
   Before you add a video, check it the same way; `python3 tools/fr/check_videos.py` asks YouTube and LRCLIB again. YouTube's own subtitles are switched on only for videos the learner adds. The word being sung moves at
   about 0.3 s a syllable from the start of its line (it used to crawl through the music between two lines). Lyrics of another length than the video (a learner's own song) say so and offer «Tap when the singing starts».
   Nobody has played them for this list: levels are estimates, the tasks are open. Informal words for lyrics and Words › Informal: `slang.py`. Nothing yet for the exam, the news, sport, Switzerland or C2: none found with French subtitles.
-  Android, for phase 6: CaptionBridge.java still asks YouTube for the «es» captions (two places) and names Ruta DELE's address.
 - ✅ Video call with Profe (`engine_vcall.py`, `VC_FLAG = true`) and the French of his chat (`engine_chat.py`): what he says, the commands he hears (répète, plus lentement, raccroche…), names, goodbyes, «je ne comprends pas»
   (simpler French → the key word in English → English → an easier question), when to correct, thinking aloud (France / Québec), mouth shapes from French sounds (`g2fr`), subtitles with the French space before «! ?».
   A mistake that can't be heard (mangé / manger, ses / ces) is not corrected in a call: the spelling is the phone's.
@@ -80,7 +79,10 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   drills (`tCur.drill`, `tCur.trd`) stay off. Test: `node tools/fr/check_drill.js`.
 - ✅ Two voices in one sentence (`engine_aloud.js` / `.py`): every word gets a weight, French or English, and the split of the text that costs least wins (`faSplit`); read-aloud, page view and
   Profe's voice all use it. A word read by the wrong voice: give it a weight in `FA_F`, `FA_E` or `FA_0`. Test: `node tools/fr/check_aloud.js`.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face, engine_drill, engine_aloud (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- ✅ The Android app (`android/`, package `app.routedelf`): its own app, installed next to Ruta DELE, with its own data, name and icon («Ç»; web icons too). French for speech, voices, captions and the offline
+  translator; «Ok prof» listens with Vosk's small French model (release tag `vosk`, put there by the `vosk-model` workflow, which first runs `tools/fr/vosk_wake_test.py`). A push to main that touches `android/`
+  builds `route-delf.apk` into the release `apk`; run the workflow on a branch for a test build (`apk-test`). The user agent keeps `RutaDELEApp`: the shared engine looks for it. `engine_android.py` points the page to this app.
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face, engine_drill, engine_aloud, engine_android (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French»)
@@ -97,8 +99,8 @@ Nothing: every module has French content.
   answer missing from a sentence's list is refused unless the learner has the AI second look.
 - Written spelling is checked against the app's own dictionary. The full French Hunspell dictionary (npm `dictionary-fr`, MPL 2.0) was tried: 4 s and 460 MB in nspell, too heavy for a phone.
   gramdata/es.* and nspell are no longer loaded.
-- Android: the APK still carries Ruta DELE's package name; a separate French app comes in phase 6.
+- Android: built by GitHub, not yet tried on a real phone (microphone, voices, AI, captions).
 
 ## Order of work
 1. ✅ Engine in French + A1 lessons. 2. ✅ A1 practice. 3. ✅ DELF / DALF papers. 4. ✅ A2 → C2 lessons and practice. 5. ✅ Library.
-6. A native-level read-through of all content by a person. 7. Android app.
+6. A native-level read-through of all content by a person. 7. ✅ Android app.

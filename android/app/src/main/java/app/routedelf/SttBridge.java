@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.content.Context;
 import android.content.Intent;
@@ -22,7 +22,7 @@ public class SttBridge {
     final WebView web;
     final Handler main = new Handler(Looper.getMainLooper());
     SpeechRecognizer rec;
-    String lang = "es-US";
+    String lang = "fr-FR";
     boolean interim = true, continuous = false, active = false, pending = false, ended = true;
     // each start() is a new session: late events from the previous one (a delayed end, an error from cancelling it) are ignored
     int sid = 0; boolean stale = false, ready = false, retried = false;
@@ -66,7 +66,7 @@ public class SttBridge {
         main.post(() -> web.evaluateJavascript("window.__astt && __astt.ev('" + type + "'," + a + "," + s + ")", null));
     }
 
-    /** this version understands "en-US|es-US" (several languages, auto-switching on Android 14+) */
+    /** this version understands "en-US|fr-FR" (several languages, auto-switching on Android 14+) */
     @JavascriptInterface
     public boolean multiLang() { return true; }
 
@@ -240,7 +240,7 @@ public class SttBridge {
     @JavascriptInterface
     public void start(final String lang, final boolean interim, final boolean continuous) {
         main.post(() -> {
-            this.lang = lang == null || lang.isEmpty() ? "es-US" : lang;
+            this.lang = lang == null || lang.isEmpty() ? "fr-FR" : lang;
             if (!this.lang.equals(langChecked) && rec != null && this.ended) { langChecked = this.lang; warm(); } // v418: report what the service offers for these languages
             this.interim = interim;
             this.continuous = continuous;
@@ -371,7 +371,7 @@ public class SttBridge {
                 js("note", "error " + e + (ready ? " after open" : " before open") + (useOwn && (e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) ? " · no second pass: " + (noRecover.isEmpty() ? (!ready ? "not open" : !lastPartial.isEmpty() ? "words already heard" : "skipped") : noRecover) : "")); // v328: every native error is in Session vitals; v410: why the kept audio was not sent again
                 // v338: no connection to Google's servers: the phone's offline recogniser, now and for the next 5 minutes
                 if ((e == SpeechRecognizer.ERROR_NETWORK || e == SpeechRecognizer.ERROR_NETWORK_TIMEOUT || e == SpeechRecognizer.ERROR_SERVER) && active && !offline && offlineBroken && netTries < 6) {
-                    netTries++; js("note", "network error " + e + ": the offline recogniser has no Spanish here, trying online again (" + netTries + ")");
+                    netTries++; js("note", "network error " + e + ": the offline recogniser has no French here, trying online again (" + netTries + ")");
                     if (!lastPartial.isEmpty()) { js("final", lastPartial); lastPartial = ""; }
                     main.postDelayed(() -> { if (sid == my && active) listenOnce(); }, 400L + 300L * netTries);
                     return;
@@ -447,7 +447,7 @@ public class SttBridge {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         if (android.os.Build.VERSION.SDK_INT >= 33 && !bias.isEmpty()) i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, new ArrayList<>(bias));
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        // "en-US|es-US": listen for the first language and, on Android 14+, also detect and switch to the others
+        // "en-US|fr-FR": listen for the first language and, on Android 14+, also detect and switch to the others
         // (hands-free commands are often English while practice is Spanish; the Spanish recogniser turned «level A1» into «Levy One»)
         String[] langs = lang.split("\\|"); String primary = langs[0];
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, primary);

@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.Manifest;
 import android.media.AudioFormat;
@@ -111,7 +111,7 @@ public class SongBridge {
             mac.init(new SecretKeySpec(secret.trim().getBytes(StandardCharsets.UTF_8), "HmacSHA1"));
             String sig = Base64.encodeToString(mac.doFinal(toSign.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
             String h = host.trim().replaceAll("^https?://", "").replaceAll("/.*$", "");
-            String bd = "----rutadele" + ts;
+            String bd = "----routedelf" + ts;
             c = (HttpURLConnection) new URL("https://" + h + "/v1/identify").openConnection();
             c.setConnectTimeout(10000); c.setReadTimeout(15000);
             c.setDoOutput(true); c.setRequestMethod("POST");

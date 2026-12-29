@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.app.Activity;
 import android.app.NotificationManager;

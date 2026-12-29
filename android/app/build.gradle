@@ -1,10 +1,10 @@
 plugins { id 'com.android.application' }
 def vc = (System.getenv("VERSION_CODE") ?: "1") as Integer
 android {
-    namespace 'app.rutadele'
+    namespace 'app.routedelf'
     compileSdk 35
     defaultConfig {
-        applicationId 'app.rutadele'
+        applicationId 'app.routedelf'  // its own app: installs next to Ruta DELE, with its own data
         minSdk 26
         targetSdk 34
         versionCode vc
@@ -36,7 +36,7 @@ dependencies {
     // Gemma 4 and other .litertlm models (the newer on-device engine)
     implementation 'com.google.ai.edge.litertlm:litertlm-android:0.19.1'  // pinned: 0.20+ is built for Java 25; CI uses JDK 21
     implementation 'com.google.mlkit:translate:17.0.3'
-    // "Ok Profe": a small offline wake-word listener (Vosk, Apache 2.0); its Spanish model is downloaded when hands-free is switched on
+    // "Ok Profe": a small offline wake-word listener (Vosk, Apache 2.0); its French model is downloaded when hands-free is switched on
     implementation 'net.java.dev.jna:jna:5.13.0@aar'
     implementation 'com.alphacephei:vosk-android:0.3.47@aar'
 }
