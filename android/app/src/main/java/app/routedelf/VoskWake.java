@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.content.Context;
 
@@ -23,29 +23,30 @@ import java.util.zip.ZipInputStream;
  * "Ok Profe" with a dedicated offline keyword listener (tools/PROFE_WAKE_BRIEF.md).
  * Best practice for wake words: a small on-device model streams the microphone continuously and only listens for the wake phrase;
  * full speech recognition starts only after it. Vosk (Apache 2.0) with a grammar: the wake phrases plus a few hundred everyday
- * Spanish words, so ordinary speech ("el profesor", "hoy profundizamos") is matched to those words rather than forced into "oye profe".
- * Tested on the real model in .github/workflows/vosk-model.yml. No restarts, no beeps, nothing leaves the phone.
+ * French words, so ordinary speech ("le professeur", "on en profite") is matched to those words rather than forced into "ok prof".
+ * Tested on the real model in .github/workflows/vosk-model.yml (tools/fr/vosk_wake_test.py). No restarts, no beeps, nothing leaves the phone.
  * The model (39 MB) is downloaded once from the app's GitHub release when hands-free is switched on.
  */
 final class VoskWake {
     interface Ev { void on(String type, String text); }
-    static final String URL_ES = "https://github.com/timarjackson22/Ruta-dele/releases/download/vosk/vosk-model-small-es.zip";
-    static final String[] LEADS = { "ok", "okey", "oye", "hola" };
-    static final String FILL = "de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o este sí porque esta entre cuando muy sin sobre también me hasta hay donde quien desde todo nos durante todos uno les ni contra otros ese eso ante ellos e esto mí antes algunos qué unos yo otro otras otra él tanto esa estos mucho quienes nada muchos cual poco ella estar estas algunas algo nosotros mi mis tú te ti tu tus ellas nosotras vosotros os mío mía tuyo suyo nuestro ser estoy estás está estamos están he has ha hemos han soy eres somos son era fue tengo tiene tenemos tienen hago hace voy vas va vamos van puedo puede quiero quiere sé sabe digo dice creo bien mal bueno buena hoy ayer mañana ahora luego después siempre nunca aquí allí casa tiempo día año vez cosa hombre mujer vida mundo parte gente café té agua comida trabajo oficina escuela clase lección examen pregunta respuesta palabra frase español inglés gracias perdón favor claro vale okay pues mira oiga hey ey profesor profesora profesión profesional profundo profundizamos profundizar perfecto perfecta prefiero preferir probé probar problema programa pronto propio proyecto fe pro padre madre hijo amigo ciudad país calle tarde noche hora minuto llegó llega vemos sal pasas pasa menú ir venir ver hablar comer leer escribir escuchar repetir siguiente anterior cómo tal";
+    static final String URL_FR = "https://github.com/timarjackson22/Route-Delf/releases/download/vosk/vosk-model-small-fr.zip";
+    static final String[] LEADS = { "ok", "okay", "dis", "salut", "bonjour", "allô" };
+    static final String[] NAMES = { "prof", "profe" }; // a French «Ok Profe» sounds like «ok prof»
+    static final String FILL = "de la que le les un une des et à en il elle on nous vous ils elles je tu ne pas plus pour par avec sans sur dans est es suis sommes êtes sont ai as a avons avez ont ce cette ces mon ma mes ton ta tes son sa ses notre votre leur qui quoi où quand comment pourquoi combien mais ou donc car si oui non bien mal bon bonne très trop peu beaucoup aussi encore toujours jamais déjà ici là maintenant demain hier matin soir nuit jour semaine mois an année temps heure minute maison travail bureau école cours classe leçon examen question réponse mot phrase français anglais merci pardon bonjour bonsoir salut allô monsieur madame ami amie famille père mère fils fille frère sœur ville pays rue café thé eau pain table porte chose homme femme vie monde professeur professeure profession professionnel professionnelle profond profonde profondeur profiter profite profil preuve preuves produit problème programme projet propre prochain proche près prêt prend prendre parfait parce voilà voici fait faire aller vais va veux peux dois dit dire voir voit parler parle écouter écoute regarder regarde manger lire écrire menu suivant répéter accord attends attendez alors après avant";
     static Model model; static boolean loading;
 
     final Context c; final Ev ev;
     SpeechService svc; Recognizer rec; boolean on; long lastWake;
     VoskWake(Context c, Ev ev) { this.c = c; this.ev = ev; }
 
-    static File dir(Context c) { return new File(c.getFilesDir(), "vosk-es"); }
+    static File dir(Context c) { return new File(c.getFilesDir(), "vosk-fr"); }
     static boolean ready(Context c) { return new File(dir(c), "ok").exists(); }
     static volatile String dl = "";
     static String state(Context c) { return ready(c) ? "ready" : dl.startsWith("progress") ? "downloading" : "missing"; }
 
     static String grammar() {
         JSONArray a = new JSONArray();
-        for (String l : LEADS) a.put(l + " profe");
+        for (String l : LEADS) for (String n : NAMES) a.put(l + " " + n);
         for (String w : FILL.split(" ")) if (!w.isEmpty()) a.put(w);
         a.put("[unk]");
         return a.toString();
@@ -56,9 +57,9 @@ final class VoskWake {
         if (dl.startsWith("progress")) return;
         dl = "progress:0";
         new Thread(() -> {
-            File tmp = new File(c.getCacheDir(), "vosk-es.zip");
+            File tmp = new File(c.getCacheDir(), "vosk-fr.zip");
             try {
-                HttpURLConnection h = (HttpURLConnection) new URL(URL_ES).openConnection(); h.setInstanceFollowRedirects(true); h.setConnectTimeout(20000); h.setReadTimeout(30000);
+                HttpURLConnection h = (HttpURLConnection) new URL(URL_FR).openConnection(); h.setInstanceFollowRedirects(true); h.setConnectTimeout(20000); h.setReadTimeout(30000);
                 int code = h.getResponseCode(); if (code / 100 == 3) { h = (HttpURLConnection) new URL(h.getHeaderField("Location")).openConnection(); code = h.getResponseCode(); }
                 if (code != 200) throw new Exception("HTTP " + code);
                 long len = h.getContentLengthLong(), got = 0; int last = -1;
@@ -66,7 +67,7 @@ final class VoskWake {
                     byte[] b = new byte[65536]; int n;
                     while ((n = in.read(b)) > 0) { out.write(b, 0, n); got += n; int p = len > 0 ? (int) (got * 100 / len) : 0; if (p != last && p % 5 == 0) { last = p; dl = "progress:" + p; ev.on("vosk", dl); } }
                 }
-                File d = dir(c), part = new File(c.getFilesDir(), "vosk-es.part"); del(part); part.mkdirs();
+                File d = dir(c), part = new File(c.getFilesDir(), "vosk-fr.part"); del(part); part.mkdirs();
                 try (ZipInputStream z = new ZipInputStream(new BufferedInputStream(new java.io.FileInputStream(tmp)))) {
                     ZipEntry e; byte[] b = new byte[65536];
                     while ((e = z.getNextEntry()) != null) {
@@ -112,20 +113,20 @@ final class VoskWake {
         } catch (Throwable t) { ev.on("vosk", "error:" + t.getMessage()); halt(); ev.on("state", "error"); }
     }
 
-    /** a lead word right before "profe" (within 0.6 s) is the wake phrase */
+    /** a lead word right before "prof" / "profe" (within 0.6 s) is the wake phrase */
     void check(String json) {
         if (!on) return;
         try {
             JSONObject o = new JSONObject(json); JSONArray r = o.optJSONArray("result"); String text = o.optString("text", "");
-            if (r == null || !text.contains("profe")) return;
+            if (r == null || !text.contains("prof")) return;
             JSONObject prev = null;
             for (int i = 0; i < r.length(); i++) {
                 JSONObject w = r.getJSONObject(i); String wd = w.optString("word");
                 if ("[unk]".equals(wd)) { prev = null; continue; }
-                if ("profe".equals(wd) && prev != null && isLead(prev.optString("word")) && w.optDouble("start") - prev.optDouble("end") < 0.6) {
+                if (("profe".equals(wd) || "prof".equals(wd)) && prev != null && isLead(prev.optString("word")) && w.optDouble("start") - prev.optDouble("end") < 0.6) {
                     double conf = Math.min(w.optDouble("conf", 1), prev.optDouble("conf", 1));
                     long now = System.currentTimeMillis(); if (now - lastWake < 2000) return; lastWake = now;
-                    ev.on("final", prev.optString("word") + " profe"); ev.on("vosk", "wake conf " + String.format(java.util.Locale.US, "%.2f", conf));
+                    ev.on("final", "ok profe"); ev.on("vosk", "wake conf " + String.format(java.util.Locale.US, "%.2f", conf));
                     return;
                 }
                 prev = w;

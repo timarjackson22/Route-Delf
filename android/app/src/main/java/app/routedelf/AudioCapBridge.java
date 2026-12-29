@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.Manifest;
 import android.app.Activity;
@@ -40,7 +40,7 @@ public class AudioCapBridge {
     final WebView web;
     final Handler main = new Handler(Looper.getMainLooper());
     volatile boolean running = false;
-    String lang = "es-ES";
+    String lang = "fr-FR";
     AudioRecord rec;
     ParcelFileDescriptor[] pipe;
     Thread pump;
@@ -67,7 +67,7 @@ public class AudioCapBridge {
             if (!running) skipOnDevice = online;
             if (!available()) { ev("state", "error:This needs Android 13 or newer with speech recognition."); return; }
             if (running) { ev("state", "listening"); return; }
-            if (language != null && language.matches("es(-[A-Z]{2})?")) lang = language;
+            if (language != null && language.matches("fr(-[A-Z]{2})?")) lang = language;
             if (a.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC2); return; }
             askProjection();
         });
@@ -79,7 +79,7 @@ public class AudioCapBridge {
         a.startActivityForResult(mpm.createScreenCaptureIntent(), REQ_PROJ);
     }
 
-    void onMic(boolean ok) { if (ok) askProjection(); else ev("state", "error:Ruta DELE needs the microphone permission to record the video's sound."); }
+    void onMic(boolean ok) { if (ok) askProjection(); else ev("state", "error:Route DELF needs the microphone permission to record the video's sound."); }
 
     void onProjection(int result, Intent data) {
         if (result != Activity.RESULT_OK || data == null) { ev("state", "error:Not allowed. Tap Captions from the audio again and choose Start."); return; }
@@ -114,7 +114,7 @@ public class AudioCapBridge {
             listen();
             ev("state", "listening");
         } catch (SecurityException e) {
-            ev("state", "error:Ruta DELE needs the microphone permission to record the video's sound."); end();
+            ev("state", "error:Route DELF needs the microphone permission to record the video's sound."); end();
         } catch (Exception e) {
             ev("state", "error:" + e.getMessage()); end();
         }
@@ -142,7 +142,7 @@ public class AudioCapBridge {
                 if (!running) return;
                 if (err == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) { ev("state", "error:Speech recognition isn't allowed."); end(); return; }
                 if (err == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || err == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE) {
-                    if (!skipOnDevice) { skipOnDevice = true; main.postDelayed(AudioCapBridge.this::listen, 150); return; } // Spanish not downloaded on the phone: use Google's online service
+                    if (!skipOnDevice) { skipOnDevice = true; main.postDelayed(AudioCapBridge.this::listen, 150); return; } // French not downloaded on the phone: use Google's online service
                     ev("state", "error:no-lang"); end(); return; }
                 main.postDelayed(AudioCapBridge.this::listen, err == SpeechRecognizer.ERROR_RECOGNIZER_BUSY ? 800 : 250);
             }

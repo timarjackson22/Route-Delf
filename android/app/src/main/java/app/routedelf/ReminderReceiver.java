@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.app.AlarmManager;
 import android.app.NotificationChannel;
@@ -20,7 +20,7 @@ import java.util.Locale;
 /** The daily practice reminder: shows a notification unless you already practised today, then sets the next one. */
 public class ReminderReceiver extends BroadcastReceiver {
     static final String CH = "daily";
-    static final String FIRE = "app.rutadele.REMIND";
+    static final String FIRE = "app.routedelf.REMIND";
 
     @Override
     public void onReceive(Context c, Intent i) {
@@ -28,7 +28,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         if (!p.getBoolean("on", false)) return;
         if (FIRE.equals(i.getAction())) {
             String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-            if (!today.equals(p.getString("done", ""))) show(c, p.getString("title", "Ruta DELE"), p.getString("text", "10 minutos de español hoy 💪"));
+            if (!today.equals(p.getString("done", ""))) show(c, p.getString("title", "Route DELF"), p.getString("text", "10 minutes de français aujourd'hui 💪"));
         }
         schedule(c); // the next one (also after a restart or an app update)
     }

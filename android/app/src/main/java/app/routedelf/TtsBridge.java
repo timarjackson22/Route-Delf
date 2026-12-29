@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.content.Intent;
 import android.media.AudioAttributes;
@@ -33,7 +33,7 @@ public class TtsBridge implements TextToSpeech.OnInitListener {
     int qNext = 0, qReps = 3, qGapMs = 1500;
     float qRate = 0.85f;
     boolean qEn = true;
-    String esLang = "es-US", enLang = "en-US", esVoice = "", enVoice = "";
+    String esLang = "fr-FR", enLang = "en-US", esVoice = "", enVoice = "";
     static final int CHUNK = 25;
 
     TtsBridge(MainActivity act, WebView web) {
@@ -158,10 +158,10 @@ public class TtsBridge implements TextToSpeech.OnInitListener {
     }
 
     /** Picks the voice for this language. Returns false when the phone has no voice for it: the caller then reports an
-     *  error instead of reading Spanish with an English voice (or the other way round). */
+     *  error instead of reading French with an English voice (or the other way round). */
     final java.util.HashMap<String, Voice> lastVoice = new java.util.HashMap<>();
     boolean setVoice(String name, String lang) {
-        String want = (lang == null || lang.isEmpty() ? "es-US" : lang);
+        String want = (lang == null || lang.isEmpty() ? "fr-FR" : lang);
         String wl = want.substring(0, Math.min(2, want.length())).toLowerCase(Locale.ROOT);
         if (name != null && !name.isEmpty()) {
             try {
@@ -173,17 +173,8 @@ public class TtsBridge implements TextToSpeech.OnInitListener {
         Voice keep = lastVoice.get(wl);
         if (keep != null) { try { if (tts.setVoice(keep) == TextToSpeech.SUCCESS) return true; } catch (Exception ignored) { } }
         int r = tts.setLanguage(Locale.forLanguageTag(want));
-        // v233: a Latin American country the engine has no voice for (es-PA, es-CO…) must not fall back to Spain's voice
-        if ("es".equals(wl) && !want.toUpperCase(Locale.ROOT).endsWith("-ES")) {
-            boolean spain = false; try { Voice cv = tts.getVoice(); spain = cv != null && "ES".equalsIgnoreCase(cv.getLocale().getCountry()); } catch (Exception ignored) { }
-            if (r == TextToSpeech.LANG_AVAILABLE || r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED || spain) {
-                for (String alt : new String[]{"es-US", "es-MX", "es-419"}) {
-                    int r2 = tts.setLanguage(Locale.forLanguageTag(alt));
-                    boolean sp2 = false; try { Voice cv = tts.getVoice(); sp2 = cv != null && "ES".equalsIgnoreCase(cv.getLocale().getCountry()); } catch (Exception ignored) { }
-                    if (r2 >= TextToSpeech.LANG_COUNTRY_AVAILABLE && !sp2) { r = r2; break; }
-                }
-            }
-        }
+        // a country the engine has no voice for (fr-CA on many phones): the voice of France rather than none
+        if ("fr".equals(wl) && (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED)) r = tts.setLanguage(Locale.FRANCE);
         if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) return false;
         try { Voice v = tts.getVoice(); if (v != null && !v.getLocale().getLanguage().toLowerCase(Locale.ROOT).startsWith(wl)) return false; } catch (Exception ignored) { }
         return true;
@@ -234,7 +225,7 @@ public class TtsBridge implements TextToSpeech.OnInitListener {
             Set<String> seen = new HashSet<>();
             for (Voice v : tts.getVoices()) {
                 String lang = v.getLocale().toLanguageTag();
-                if (!(lang.startsWith("es") || lang.startsWith("en"))) continue;
+                if (!(lang.startsWith("fr") || lang.startsWith("en"))) continue;
                 if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
                 // every distinct voice (Google has several per accent, male and female); skip legacy low-quality ones
                 if (seen.contains(v.getName())) continue;
@@ -264,7 +255,7 @@ public class TtsBridge implements TextToSpeech.OnInitListener {
     }
 
     /* v392 (Tab S9 FE log 9 Dec 09:10: 2.8–3.8 s of silence between the sentences of a lesson): the page asked for each sentence only
-       after the last one ended, so every switch between the Spanish and English online voices waited for the network. speakNext
+       after the last one ended, so every switch between the French and English online voices waited for the network. speakNext
        queues a sentence behind the one playing (QUEUE_ADD keeps its own voice, rate and pitch), so the engine prepares it meanwhile. */
     @JavascriptInterface
     public boolean queues() { return true; }
@@ -301,7 +292,7 @@ public class TtsBridge implements TextToSpeech.OnInitListener {
                 qGapMs = (int) Math.round(o.optDouble("gap", 1.5) * 1000);
                 qRate = (float) o.optDouble("rate", 0.85);
                 qEn = o.optBoolean("en", true);
-                esLang = o.optString("esLang", "es-US");
+                esLang = o.optString("esLang", "fr-FR");
                 enLang = o.optString("enLang", "en-US");
                 esVoice = o.optString("esVoice", "");
                 enVoice = o.optString("enVoice", "");

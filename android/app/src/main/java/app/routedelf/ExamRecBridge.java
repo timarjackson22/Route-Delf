@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.content.Intent;
 import android.media.AudioFormat;
@@ -41,7 +41,7 @@ public class ExamRecBridge {
     volatile boolean running = false;
     ByteArrayOutputStream pcm;
     final StringBuilder words = new StringBuilder();
-    String lang = "es-US";
+    String lang = "fr-FR";
     boolean stopping = false, failed = false, delivered = false, secondPass = false, skipOnDevice = false;
     int gen = 0;
 
@@ -62,7 +62,7 @@ public class ExamRecBridge {
     public void start(final String language) {
         main.post(() -> {
             if (running) return;
-            lang = language == null || language.isEmpty() ? "es-US" : language;
+            lang = language == null || language.isEmpty() ? "fr-FR" : language;
             if (!onDevice(a)) { ev("state", "error:no-ondevice"); return; }
             if (!a.hasMic()) { ev("state", "error:no-mic"); return; }
             gen++; words.setLength(0); pcm = new ByteArrayOutputStream(); stopping = false; failed = false; delivered = false; secondPass = false;

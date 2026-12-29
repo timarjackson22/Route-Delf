@@ -5260,7 +5260,7 @@ const VOICE = {"roleplays":[{"id":"rp-a1-01","u":2,"cat":"meeting people","t":"L
   function settingsView() {
     const seg = (act, cur, opts) => '<div class="seg2">' + opts.map(([v, n]) => '<button class="btn small" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (cur == v) + '">' + n + "</button>").join("") + "</div>";
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent), andr = /Android/i.test(navigator.userAgent), inApp = /RutaDELEApp/.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    const app2 = inApp || standalone ? [] : ios ? [uiRow({ ic: "app", t: "Add to Home Screen", sub: "In Safari: ⋯ → Share → Add to Home Screen. Route DELF then opens full screen, like an app.", href: "#ajustes", noChev: true })] : andr ? [uiRow({ ic: "app", t: "Get the Android app", sub: "Adds Profe’s on-device AI (free, works offline)", href: "https://github.com/timarjackson22/Ruta-dele/releases/download/apk/ruta-dele.apk", ext: true })] : [];
+    const app2 = inApp || standalone ? [] : ios ? [uiRow({ ic: "app", t: "Add to Home Screen", sub: "In Safari: ⋯ → Share → Add to Home Screen. Route DELF then opens full screen, like an app.", href: "#ajustes", noChev: true })] : andr ? [uiRow({ ic: "app", t: "Get the Android app", sub: "Adds Profe’s on-device AI (free, works offline)", href: "https://github.com/timarjackson22/Route-Delf/releases/download/apk/route-delf.apk", ext: true })] : [];
     app.innerHTML = '<div class="ui-page">' + uiTitle("Settings") +
       '<h2 class="ghead">Theme</h2><div class="pals" role="group" aria-label="Colour theme">' + [["", "Classic"]].concat(Object.keys(PALS).map((k) => [k, PALS[k].n])).map(([k, n]) => { const P = PALS[k]; return '<button type="button" class="pal" data-act="ui-pal" data-v="' + k + '" aria-pressed="' + ((UI.pal || "") === k) + '"><span class="pal-sw' + (P ? "" : " split") + '"' + (P ? ' style="--pb:' + P.bg + ";--ps:" + P.su + ";--pi:" + P.ink + ";--pt:" + P.ti + ";--pa:" + P.sa + '"' : "") + ">" + (P ? "<i></i><u></u><em></em>" : "") + "</span><small>" + n + "</small></button>"; }).join("") + "</div>" +
       '<p class="gfoot" style="margin-top:0">Swipe for more. Classic follows the Appearance setting below.</p>' +
@@ -19165,7 +19165,7 @@ const VOICE = {"roleplays":[{"id":"rp-a1-01","u":2,"cat":"meeting people","t":"L
     let form;
     if (ADD.tab === "link") form = '<label class="flabel" for="my-url">Web address of a French article</label><input id="my-url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.radiofrance.fr/…" value="' + esc(p.url || "") + '"><p class="muted small">Works with most news sites, blogs, Wikipedia and public Google Docs. The address is sent to the free reader service r.jina.ai when the site doesn’t allow apps to read it directly. Pages behind a login or paywall can’t be read: copy the text and paste it instead.</p>';
     else if (ADD.tab === "file") form = '<label class="flabel" for="my-file">Choose a file</label><input id="my-file" type="file" accept=".pdf,.docx,.txt,.md,.html,.htm,.srt,.vtt,application/pdf,text/plain,text/html,image/*"><p class="muted small">PDF (with real text, not scans), Word (.docx), web pages (.html), text (.txt) and subtitles (.srt). The file itself is read on your phone.</p>';
-    else if (ADD.tab === "photo") form = '<p class="muted small">Photograph pages of a book, a magazine, a letter or any document. Add several photos for several pages, in order. The text is read on your phone; nothing is uploaded.</p><div class="row"><label class="btn primary" for="my-cam">📷 Take a photo</label><label class="btn" for="my-pics">🖼 Choose photos</label></div><input id="my-cam" type="file" accept="image/*" capture="environment" hidden><input id="my-pics" type="file" accept="image/*" multiple hidden><p class="small" id="my-picl">' + esc(ADD.pics && ADD.pics.length ? ADD.pics.length + (ADD.pics.length > 1 ? " photos ready" : " photo ready") + " · tap Add" : "No photos yet") + '</p><p class="muted small">Tips: page flat and straight, good light, the text filling the picture.</p>' + (window.AndroidApp && !(typeof window.AndroidApp.photos === "function" && window.AndroidApp.photos()) ? '<p class="callout small" id="my-oldapk">Your Android app is an older version: these buttons open your files, not the camera or the photo album. <a href="https://github.com/timarjackson22/Ruta-dele/releases/download/apk/ruta-dele.apk">Download the updated app</a> and install it over this one (your progress stays).</p>' : "");
+    else if (ADD.tab === "photo") form = '<p class="muted small">Photograph pages of a book, a magazine, a letter or any document. Add several photos for several pages, in order. The text is read on your phone; nothing is uploaded.</p><div class="row"><label class="btn primary" for="my-cam">📷 Take a photo</label><label class="btn" for="my-pics">🖼 Choose photos</label></div><input id="my-cam" type="file" accept="image/*" capture="environment" hidden><input id="my-pics" type="file" accept="image/*" multiple hidden><p class="small" id="my-picl">' + esc(ADD.pics && ADD.pics.length ? ADD.pics.length + (ADD.pics.length > 1 ? " photos ready" : " photo ready") + " · tap Add" : "No photos yet") + '</p><p class="muted small">Tips: page flat and straight, good light, the text filling the picture.</p>' + (window.AndroidApp && !(typeof window.AndroidApp.photos === "function" && window.AndroidApp.photos()) ? '<p class="callout small" id="my-oldapk">Your Android app is an older version: these buttons open your files, not the camera or the photo album. <a href="https://github.com/timarjackson22/Route-Delf/releases/download/apk/route-delf.apk">Download the updated app</a> and install it over this one (your progress stays).</p>' : "");
     else form = '<label class="flabel" for="my-text">French text</label><textarea id="my-text" rows="10" placeholder="Collez votre texte ici…">' + esc(p.text || "") + "</textarea>";
     app.innerHTML = '<div class="stack"><p class="crumbs"><a href="#leer">Read &amp; Listen</a><span aria-hidden="true">›</span><span>Add your own</span></p><div><p class="eyebrow">My texts</p><h1>Add your own</h1><p class="lead2">Turn any French text you are reading (pasted text, photos of book pages, a PDF or Word file, or a web article) into a reading with audio, tap-to-translate, a glossary and questions. It goes to My texts, at the bottom of Read &amp; Listen.</p></div>' +
       '<section class="block"><div class="row">' + tabs + '</div><div class="myform">' + form +
@@ -21311,7 +21311,7 @@ const VOICE = {"roleplays":[{"id":"rp-a1-01","u":2,"cat":"meeting people","t":"L
   /* v236 automatic backup. In the Android app, Route DELF keeps ONE backup file in Downloads (ruta-dele-autobackup.json) up to date:
      once a day at most, only when something changed, and only when there's progress worth keeping. It survives deleting the app,
      so after a reinstall the learner restores everything from it (Home offers it once). Nothing leaves the phone. */
-  const AB_NAME = "ruta-dele-autobackup.json";
+  const AB_NAME = "route-delf-autobackup.json";
   function bkHasProgress() { try { return Object.keys(S.u || {}).length > 0 || Object.keys(S.k || {}).length > 0 || Object.keys(S.m || {}).length > 0 || !!S.last; } catch (e) { return false; } }
   const bkHash = (t) => { let h = 0; for (let i = 0; i < t.length; i += 7) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ":" + h; };
   async function bkAuto(force) {
@@ -21350,7 +21350,7 @@ const VOICE = {"roleplays":[{"id":"rp-a1-01","u":2,"cat":"meeting people","t":"L
     const url = location.origin + location.pathname + "#hoy";
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Route DELF//ES", "BEGIN:VEVENT", "UID:route-delf-daily@" + location.host, "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART:" + st, "DURATION:PT15M", "RRULE:FREQ=DAILY",
       "SUMMARY:🇪🇸 French practice · Route DELF", "DESCRIPTION:Your daily session: " + url, "URL:" + url, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:10 minutos de español", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-    const f = new File([ics], "ruta-dele-daily.ics", { type: "text/calendar" });
+    const f = new File([ics], "route-delf-daily.ics", { type: "text/calendar" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 2000);
   }
   // tell the Android reminder you've practised today, so it stays quiet
@@ -23119,13 +23119,13 @@ const VOICE = {"roleplays":[{"id":"rp-a1-01","u":2,"cat":"meeting people","t":"L
     if (a) try { const v = JSON.parse(window.AndroidApp.version() || "{}"); if (v.name) a.textContent = "Android app " + v.name + (v.updated ? " · installed or updated " + new Date(v.updated).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : ""); } catch (e) {}
   }
   // the Android app: is a newer version published? (GitHub's public release info; checked at start, at most every 4 hours, and in Settings)
-  const APK_URL = "https://github.com/timarjackson22/Ruta-dele/releases/download/apk/ruta-dele.apk";
+  const APK_URL = "https://github.com/timarjackson22/Route-Delf/releases/download/apk/route-delf.apk";
   function apkMine() { try { return JSON.parse(window.AndroidApp.version() || "{}"); } catch (e) { return {}; } }
   function apkCheck(force) {
     if (!(window.AndroidApp && window.AndroidApp.version)) return;
     let last = 0; try { last = +localStorage.getItem("ruta-apk-chk") || 0; } catch (e) {}
     if (!force && Date.now() - last < 4 * 3600e3) { apkShow(); return; }
-    fetch("https://api.github.com/repos/timarjackson22/Ruta-dele/releases/tags/apk", { cache: "no-store" }).then((r) => r.json()).then((j) => {
+    fetch("https://api.github.com/repos/timarjackson22/Route-Delf/releases/tags/apk", { cache: "no-store" }).then((r) => r.json()).then((j) => {
       const a = (j.assets || []).find((x) => /\.apk$/.test(x.name)); if (!a) return;
       try { window.lsSet("ruta-apk-chk", String(Date.now())); window.lsSet("ruta-apk-pub", a.updated_at); } catch (e) {}
       apkShow();
@@ -25913,9 +25913,9 @@ const VOICE = {"roleplays":[{"id":"rp-a1-01","u":2,"cat":"meeting people","t":"L
       if (a === "cr-profe") { s.req.push({ t: new Date().toISOString(), id: g.id, title: g.title }); crPut(s); crLog("Profe request", g.id, ""); }
       else crLog("brief drafted", g.id, "");
       const p = document.getElementById("cr-brief"); if (p) { p.hidden = false; p.textContent = txt; p.scrollIntoView({ behavior: "smooth", block: "center" }); } try { navigator.clipboard.writeText(txt); } catch (x) {} }
-    else if (a === "cr-csv") { const M = await crModel(), T = crTables(M), what = b.dataset.what, rows = (T.find((x) => x[0] === (what === "gaps" ? "Gaps" : "Register")) || [])[1], txt = crCSV(rows); crSave("ruta-dele-" + what + ".csv", new Blob([txt], { type: "text/csv" }), txt); crLog("export csv", what, ""); }
-    else if (a === "cr-xlsx") { const M = await crModel(); crSave("ruta-dele-curriculum.xlsx", crXlsx(crTables(M))); crLog("export xlsx", "", ""); }
-    else if (a === "cr-audit-dl") { const txt = JSON.stringify({ app: "ruta-dele", kind: "curriculum-audit", exported: new Date().toISOString(), log: s.log, issues: s.issues, val: s.val, req: s.req }, null, 1); crSave("ruta-dele-curriculum-audit.json", new Blob([txt], { type: "application/json" }), txt); crLog("export audit", "", ""); }
+    else if (a === "cr-csv") { const M = await crModel(), T = crTables(M), what = b.dataset.what, rows = (T.find((x) => x[0] === (what === "gaps" ? "Gaps" : "Register")) || [])[1], txt = crCSV(rows); crSave("route-delf-" + what + ".csv", new Blob([txt], { type: "text/csv" }), txt); crLog("export csv", what, ""); }
+    else if (a === "cr-xlsx") { const M = await crModel(); crSave("route-delf-curriculum.xlsx", crXlsx(crTables(M))); crLog("export xlsx", "", ""); }
+    else if (a === "cr-audit-dl") { const txt = JSON.stringify({ app: "ruta-dele", kind: "curriculum-audit", exported: new Date().toISOString(), log: s.log, issues: s.issues, val: s.val, req: s.req }, null, 1); crSave("route-delf-curriculum-audit.json", new Blob([txt], { type: "application/json" }), txt); crLog("export audit", "", ""); }
     else if (a === "cr-pack") { const M = await crModel(); app.innerHTML = crPack(M); scrollTo(0, 0); crLog("evidence pack", "", ""); }
     else if (a === "cr-print") { window.print(); }
   });

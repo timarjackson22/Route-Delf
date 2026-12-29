@@ -31,28 +31,28 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           gradle --no-daemon --stacktrace assembleRelease 2>&1 | tee -a ../build.log
       - name: Collect APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk ruta-dele.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk route-delf.apk
       - name: Publish test build (not the main branch)
         if: github.ref_name != 'main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-test
-          name: Ruta DELE for Android (test build)
+          name: Route DELF for Android (test build)
           prerelease: true
           make_latest: false
-          files: ruta-dele.apk
+          files: route-delf.apk
           body: Test build from ${{ github.ref_name }} (build ${{ github.run_number }}). Not the release.
       - name: Publish release
         if: github.ref_name == 'main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk
-          name: Ruta DELE for Android
+          name: Route DELF for Android
           make_latest: true
-          files: ruta-dele.apk
+          files: route-delf.apk
           body: |
-            Ruta DELE as an Android app (build ${{ github.run_number }}).
-            Download **ruta-dele.apk** on your phone and open it to install. The app loads the latest course content automatically.
+            Route DELF as an Android app (build ${{ github.run_number }}).
+            Download **route-delf.apk** on your phone and open it to install. The app loads the latest course content automatically.
       - name: Upload build log on failure
         if: failure()
         uses: softprops/action-gh-release@v2

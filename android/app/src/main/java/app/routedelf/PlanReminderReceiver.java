@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.app.AlarmManager;
 import android.app.NotificationChannel;
@@ -19,7 +19,7 @@ import org.json.JSONObject;
  *  The web app computes the list (quiet hours, time zone, per-day limit, opt-outs) and hands it over; this only schedules and shows it. */
 public class PlanReminderReceiver extends BroadcastReceiver {
     static final String CH = "plan";
-    static final String FIRE = "app.rutadele.PLAN_REMIND";
+    static final String FIRE = "app.routedelf.PLAN_REMIND";
     static final int MAX = 80;
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("rd-plan", 0); }
@@ -82,7 +82,7 @@ public class PlanReminderReceiver extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getActivity(c, 5000 + id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         nm.notify(100 + (id % 50), new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(android.R.drawable.ic_popup_reminder)
-                .setContentTitle(title == null ? "Ruta DELE" : title)
+                .setContentTitle(title == null ? "Route DELF" : title)
                 .setContentText(text)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
                 .setContentIntent(pi)

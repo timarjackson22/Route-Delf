@@ -1,4 +1,4 @@
-package app.rutadele;
+package app.routedelf;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -45,7 +45,7 @@ public class CaptureService extends Service {
         Notification n = new NotificationCompat.Builder(this, CH)
                 .setSmallIcon(android.R.drawable.ic_btn_speak_now)
                 .setContentTitle("Making captions from the video")
-                .setContentText("Ruta DELE is listening to the video it's playing")
+                .setContentText("Route DELF is listening to the video it's playing")
                 .setOngoing(true).build();
         ServiceCompat.startForeground(this, 42, n, Build.VERSION.SDK_INT >= 29 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION : 0);
         try {
