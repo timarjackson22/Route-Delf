@@ -90,7 +90,8 @@ Nothing: every module has French content.
 - After adding words to a list, run every French sentence of the app through `__safeIn(t, {peek: 1})`: «en retard» was once read as an English insult.
 
 ## Known gaps in the engine (French)
-- The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
+- The grammar checker (`tools/fr/engine.js`: A1–A2 rules in `frFixes`, B1–C1 rules in `frFixesUp`: subjunctive, si, que / qui / dont, participles, verbs with à / de, comparison, pronoun order,
+  calques of English) works by rules only: it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
   answer missing from a sentence's list is refused unless the learner has the AI second look.
 - Written spelling is checked against the app's own dictionary. The full French Hunspell dictionary (npm `dictionary-fr`, MPL 2.0) was tried: 4 s and 460 MB in nspell, too heavy for a phone.
   gramdata/es.* and nspell are no longer loaded.
