@@ -66,7 +66,7 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   Android, for phase 6: CaptionBridge.java still asks YouTube for the «es» captions (two places) and names Ruta DELE's address.
 - ✅ Video call with Profe (`engine_vcall.py`, `VC_FLAG = true`) and the French of his chat (`engine_chat.py`): what he says, the commands he hears (répète, plus lentement, raccroche…), names, goodbyes, «je ne comprends pas»
   (simpler French → the key word in English → English → an easier question), when to correct, thinking aloud (France / Québec), mouth shapes from French sounds (`g2fr`), subtitles with the French space before «! ?».
-  A mistake that can't be heard (mangé / manger, ses / ces) is not corrected in a call: the spelling is the phone's. The translation and verb drills don't run inside a call yet.
+  A mistake that can't be heard (mangé / manger, ses / ces) is not corrected in a call: the spelling is the phone's.
   `node tools/fr/check_call.js` proves what he understands: 72 cases, and every short sentence of Read & Listen must reach him unchanged. JS `\b` fails next to «é, à, ê»: use the letter classes at the top of the file.
   Not tested: a real microphone, real voices and a real AI's replies (the tests imitate the phone).
 - ✅ Profe's face goes with the voice (`engine_face.py`): the voice is chosen first, then the face (`pvFaceKey`): Luis–Ana, Diego–Carmen, Mateo–Sofía. Checked at start, when the phone's voice list changes, before a call opens
@@ -75,11 +75,14 @@ What is taught follows the DELF / DALF programme and the usual order of the grea
   Always the photo of a real person, never the drawn face (the owner, December 2026): the «Drawn» option is gone; while the moving photo loads, or without WebGL, the same photo is shown still. The drawn scene stays hidden: the photo's movements come from it.
   Never fall back to «p:luis» in new code: use `pvFaceKey()`. `node tools/fr/check_face.js` opens a call on 22 simulated phones and computers and compares face and voice.
 - ✅ Study plan, Today's quest, placement test: open, built from the French lessons.
-- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
+- ✅ Profe's drills (`engine_drill.js` / `.py`): «je veux pratiquer les verbes / le verbe aller au futur / la traduction» starts six questions in the chat or in a call. The app
+  marks them (no AI); commands: un indice, je ne sais pas, passe, répète, stop. A question of the learner's own goes to Profe, who then comes back to the exercise (`__frd.back`). The Spanish
+  drills (`tCur.drill`, `tCur.trd`) stay off. Test: `node tools/fr/check_drill.js`.
+- Engine changes: engine_guides, engine_words, engine_library, engine_conj, engine_grammar, engine_verbs, engine_exam, engine_oral, engine_biz, engine_texts, engine_videos, engine_chat, engine_vcall, engine_face, engine_drill (.py patches run by practice.py). A patch of a patch must also work on a page where the first one is
   already applied: if a text you replace was changed since the last commit, `git checkout index.html`, then rebuild twice and compare.
 
 ## Closed («Coming in French»)
-Nothing: every module has French content. Only the drills inside Profe's chat and call wait for theirs (see the gaps below).
+Nothing: every module has French content.
 
 ## Conduct policy and help lines (tools/fr/engine_safety.py)
 - What the learner says is recognised in French as well as English before any AI sees it. Help lines: France 3114, Canada 9-8-8, Belgium 0800 32 123,
@@ -89,7 +92,6 @@ Nothing: every module has French content. Only the drills inside Profe's chat an
 ## Known gaps in the engine (French)
 - The grammar checker knows mostly A1–A2 rules; it stays silent on what it doesn't know. The usage knowledge (synonyms) is off: a right
   answer missing from a sentence's list is refused unless the learner has the AI second look.
-- Profe's translation and verb drills (the app-run exercises in the chat) are off in French: a request goes to the AI, or to the practice page.
 - Written spelling is checked against the app's own dictionary. The full French Hunspell dictionary (npm `dictionary-fr`, MPL 2.0) was tried: 4 s and 460 MB in nspell, too heavy for a phone.
   gramdata/es.* and nspell are no longer loaded.
 - Read-aloud: a sentence that mixes English and French («Age uses avoir: elle a vingt ans») is read by one voice.
